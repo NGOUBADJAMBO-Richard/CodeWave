@@ -12,6 +12,7 @@ const pageFileMap = {
   legal: "legal.html",
   privacy: "privacy.html",
   cgv: "cgv.html",
+  cgu: "cgu.html",
   sitemap: "sitemap.html",
   social: "social.html",
 };

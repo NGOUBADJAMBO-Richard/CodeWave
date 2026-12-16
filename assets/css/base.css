@@ -1023,3 +1023,36 @@
     .hero-orb.orb-r2 i { animation-delay: -5s; }
     .section-deep > .hero-orb, .cta-animated > .hero-orb, .site-footer > .hero-orb { position: absolute; }
     @media (max-width: 767px) { .hero-orb.orb-sm { width: 44px; height: 44px; } .hero-orb.orb-page { width: 64px; height: 64px; } }
+
+    /* ==================== V2.2 : COULEURS AMPLIFIÉES ET PLUS DE MOUVEMENT ==================== */
+    :root { --bg: #EAF2FF; }
+    html { background-image: radial-gradient(1200px 700px at 8% -5%, rgba(0,209,255,0.32), transparent 60%), radial-gradient(1000px 700px at 100% 20%, rgba(11,95,255,0.26), transparent 60%), radial-gradient(900px 600px at 30% 100%, rgba(0,200,150,0.22), transparent 60%); background-attachment: fixed; }
+    .dark html, html.dark { background-image: radial-gradient(1200px 700px at 8% -5%, rgba(0,209,255,0.22), transparent 60%), radial-gradient(1000px 700px at 100% 20%, rgba(11,95,255,0.4), transparent 60%), radial-gradient(900px 600px at 30% 100%, rgba(0,200,150,0.16), transparent 60%); }
+    .aurora-1 { background: radial-gradient(circle, rgba(11,95,255,0.5) 0%, rgba(11,95,255,0.16) 40%, transparent 68%); }
+    .aurora-2 { background: radial-gradient(circle, rgba(0,209,255,0.5) 0%, rgba(0,209,255,0.14) 42%, transparent 68%); }
+    .aurora-3 { background: radial-gradient(circle, rgba(0,200,150,0.36) 0%, rgba(0,200,150,0.1) 42%, transparent 68%); }
+    .aurora-4 { background: radial-gradient(circle, rgba(124,58,237,0.26) 0%, rgba(11,95,255,0.1) 42%, transparent 68%); }
+    .dark .aurora-1 { background: radial-gradient(circle, rgba(11,95,255,0.6) 0%, rgba(11,95,255,0.2) 40%, transparent 68%); }
+    .dark .aurora-2 { background: radial-gradient(circle, rgba(0,209,255,0.38) 0%, rgba(0,209,255,0.1) 42%, transparent 68%); }
+    .dark .aurora-3 { background: radial-gradient(circle, rgba(0,200,150,0.3) 0%, rgba(0,200,150,0.08) 42%, transparent 68%); }
+    .dark .aurora-4 { background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, rgba(11,95,255,0.1) 42%, transparent 68%); }
+    .bg-waves { opacity: 0.13; } .dark .bg-waves { opacity: 0.26; }
+    .code-glyph { opacity: 0.16; } .dark .code-glyph { opacity: 0.2; }
+    /* Dégradé de titre animé */
+    .text-gradient { background-image: linear-gradient(90deg, #0B5FFF, #00A9E8, #00C896, #0B5FFF); background-size: 250% 100%; animation: gradFlow 6s linear infinite; }
+    .dark .text-gradient { background-image: linear-gradient(90deg, #00D1FF, #7FE7FF, #00C896, #00D1FF); background-size: 250% 100%; }
+    @keyframes gradFlow { to { background-position: 250% 0; } }
+    /* Sections colorées (portfolio, bandeaux) et cartes teintées */
+    section[style*="color-mix(in srgb, var(--card) 60%"] { background: linear-gradient(135deg, rgba(11,95,255,0.14), rgba(0,209,255,0.14) 50%, rgba(0,200,150,0.12)) !important; }
+    .card { background: linear-gradient(160deg, color-mix(in srgb, var(--glass) 100%, transparent), color-mix(in srgb, var(--card) 55%, rgba(0,209,255,0.12))); }
+    .dark .card { background: linear-gradient(160deg, rgba(11,95,255,0.22), rgba(10,31,68,0.6) 60%); }
+    .card:nth-child(3n+2) .icon-tile { background: linear-gradient(135deg, rgba(0,209,255,0.25), rgba(11,95,255,0.12)); }
+    .card:nth-child(3n) .icon-tile { background: linear-gradient(135deg, rgba(0,200,150,0.28), rgba(0,209,255,0.12)); }
+    .page-hero { background: linear-gradient(135deg, rgba(11,95,255,0.16), rgba(0,209,255,0.12) 55%, rgba(0,200,150,0.12)); }
+    .dark .page-hero { background: linear-gradient(135deg, rgba(11,95,255,0.32), rgba(10,31,68,0.2) 60%, rgba(0,209,255,0.12)); }
+    .hero-glow { background: radial-gradient(circle, rgba(0,209,255,0.4) 0%, rgba(11,95,255,0.18) 40%, transparent 68%); width: 760px; height: 760px; animation: auroraB 18s ease-in-out infinite alternate; }
+    .btn-primary { background-size: 200% 100%; background-image: linear-gradient(110deg, #0B5FFF 0%, #0098E6 50%, #0B5FFF 100%); animation: btnFlow 5s ease-in-out infinite alternate; }
+    @keyframes btnFlow { to { background-position: 100% 0; } }
+    .orb-page i, .orb-sm i { animation-name: orbFloat; }
+    .legal-body, .legal-section { position: relative; }
+    @media (prefers-reduced-motion: reduce) { .text-gradient, .btn-primary, .hero-glow { animation: none; } }

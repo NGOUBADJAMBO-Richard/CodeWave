@@ -226,6 +226,7 @@ function renderFooter() {
             ["legal", isEn ? "Legal notice" : "Mentions légales"],
             ["privacy", isEn ? "Privacy" : "Confidentialité"],
             ["cgv", isEn ? "Terms of sale" : "CGV"],
+            ["cgu", isEn ? "Terms of use" : "CGU"],
             ["sitemap", isEn ? "Sitemap" : "Plan du site"],
           ], "footer-col-wide")}
         </div>
@@ -982,12 +983,12 @@ function renderAbout() {
                   <source srcset="./assets/images/MGN-Richard.webp" type="image/webp" />
                   <img
                     src="./assets/images/MGN-Richard.jpg"
-                    alt="Portrait de M.G.N A. Richard"
+                    alt="Portrait de Richard NGOUBADJAMBO, fondateur de M.G.N CodeWave"
                     width="750"
-                    height="1125"
+                    height="865"
                     loading="lazy"
                     decoding="async"
-                    class="w-full aspect-[2/3] max-h-[560px] object-cover object-center"
+                    class="w-full aspect-[6/7] max-h-[560px] object-cover object-top"
                   />
                 </picture>
               </div>

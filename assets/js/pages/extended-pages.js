@@ -1066,6 +1066,34 @@ function renderPrivacy() {
   );
 }
 
+// ==================== CGU ====================
+function renderCGU() {
+  const sections = [
+    legalSection("1", "Objet", `<p>Les présentes conditions générales d'utilisation (CGU) encadrent l'accès et l'utilisation du site M.G.N CodeWave (agence web de Libreville, Gabon). Naviguer sur le site vaut acceptation des CGU. Les conditions de vente des prestations sont distinctes : voir les <button onclick="navigate('cgv')" class="text-blue-500 underline">CGV</button>.</p>`),
+    legalSection("2", "Accès au site", `<p>Le site est accessible gratuitement, 24 h/24, sauf maintenance ou panne. M.G.N CodeWave ne garantit pas une disponibilité continue et peut modifier ou suspendre tout ou partie du site sans préavis. Les frais de connexion restent à la charge de l'utilisateur.</p>`),
+    legalSection("3", "Usage autorisé", `<p>L'utilisateur s'engage à un usage conforme à la loi et à ces CGU. Sont interdits : tenter de perturber ou d'accéder sans droit au site, y envoyer du contenu illicite ou des messages automatisés (spam), collecter les données d'autres personnes, ou usurper une identité.</p>`),
+    legalSection("4", "Formulaires et messages", `<p>Les formulaires (devis, contact, newsletter) servent uniquement à répondre aux demandes. Les informations transmises doivent être exactes. Des protections anti-spam peuvent bloquer certains envois. Le traitement des données est décrit dans la <button onclick="navigate('privacy')" class="text-blue-500 underline">politique de confidentialité</button>.</p>`),
+    legalSection("5", "Propriété intellectuelle", `<p>Le logo, les textes, visuels, maquettes et le code du site sont la propriété de M.G.N CodeWave ou utilisés avec autorisation. Toute reproduction, même partielle, sans accord écrit préalable est interdite. Les projets présentés dans le portfolio restent la propriété de leurs clients respectifs.</p>`),
+    legalSection("6", "Liens externes", `<p>Le site peut renvoyer vers des sites tiers (WhatsApp, réseaux sociaux, GitHub). M.G.N CodeWave n'en contrôle pas le contenu et décline toute responsabilité à leur égard.</p>`),
+    legalSection("7", "Responsabilité", `<p>Les informations du site sont fournies à titre indicatif et peuvent évoluer. M.G.N CodeWave ne peut être tenue responsable des dommages indirects liés à l'utilisation du site. Seul un devis signé engage l'agence sur une prestation et un prix.</p>`),
+    legalSection("8", "Cookies", `<p>Les mesures d'audience ne sont activées qu'avec votre consentement, que vous pouvez modifier à tout moment depuis le pied de page. Voir la politique de confidentialité.</p>`),
+    legalSection("9", "Modification des CGU", `<p>Les CGU peuvent être mises à jour à tout moment ; la version en ligne fait foi, avec sa date de mise à jour.</p>`),
+    legalSection("10", "Droit applicable et contact", `<p>Les CGU sont soumises au droit gabonais. En cas de litige, une solution amiable est recherchée d'abord ; à défaut, les tribunaux compétents de Libreville sont seuls compétents. Contact : <a class="text-blue-500 underline" href="mailto:mgncodewave18@gmail.com">mgncodewave18@gmail.com</a>.</p>`),
+  ].join("");
+  return legalLayout(
+    "📋",
+    "Conditions générales d'utilisation",
+    "Les règles d'utilisation du site M.G.N CodeWave",
+    "16 Décembre 2026",
+    sections,
+    [
+      ["CGV", "cgv"],
+      ["Mentions légales", "legal"],
+      ["Politique de confidentialité", "privacy"],
+    ],
+  );
+}
+
 // ==================== CGV ====================
 function renderCGV() {
   const sections = [
@@ -1500,6 +1528,11 @@ function renderSitemap() {
           label: isEn ? "Terms & Conditions" : "CGV",
           desc: isEn ? "Sales conditions" : "Conditions générales de vente",
           page: "cgv",
+        },
+        {
+          label: isEn ? "Terms of use" : "CGU",
+          desc: isEn ? "Website terms of use" : "Conditions d'utilisation du site",
+          page: "cgu",
         },
         {
           label: isEn ? "Sitemap" : "Plan du site",

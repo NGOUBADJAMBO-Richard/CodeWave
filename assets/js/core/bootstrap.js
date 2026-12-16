@@ -36,6 +36,9 @@ function render() {
     case "privacy":
       pageContent = renderPrivacy();
       break;
+    case "cgu":
+      pageContent = renderCGU();
+      break;
     case "cgv":
       pageContent = renderCGV();
       break;
