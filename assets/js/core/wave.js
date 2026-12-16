@@ -277,6 +277,14 @@ function ensureBackgroundFx() {
     <div class="aurora aurora-2"></div>
     <div class="aurora aurora-3"></div>
     <div class="aurora aurora-4"></div>
+    <img class="bg-logo bg-logo-1" src="./assets/images/logo/mgn-v2-symbol-light-720.webp" alt="" width="720" height="341" decoding="async" />
+    <img class="bg-logo bg-logo-2" src="./assets/images/logo/mgn-v2-symbol-light-720.webp" alt="" width="720" height="341" decoding="async" />
+    <i class="bg-ball bg-ball-1"></i>
+    <i class="bg-ball bg-ball-2"></i>
+    <i class="bg-ball bg-ball-3"></i>
+    <i class="bg-ball bg-ball-4"></i>
+    <i class="bg-ball bg-ball-5"></i>
+    <i class="bg-ball bg-ball-6"></i>
     <svg class="bg-waves" viewBox="0 0 2880 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs><linearGradient id="bgw" x1="0" x2="1"><stop offset="0" stop-color="#0B5FFF"/><stop offset="0.55" stop-color="#00D1FF"/><stop offset="1" stop-color="#00C896"/></linearGradient></defs>
       <g class="bg-wave bg-wave-1"><path d="M0,520 C240,420 480,620 720,520 C960,420 1200,620 1440,520 C1680,420 1920,620 2160,520 C2400,420 2640,620 2880,520 L2880,900 L0,900Z" fill="url(#bgw)"/></g>

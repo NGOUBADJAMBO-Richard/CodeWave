@@ -1075,3 +1075,29 @@
     .hero-orb.orb-r1 { right: 3%; left: auto; top: 7%; }
     .section-deep .marquee-track li { color: #E2E8F0; }
     .section-deep, .section-deep p, .section-deep .step-card p { color: #D5DFF1; }
+
+    /* ==================== V2.4 : FOND TRÈS DYNAMIQUE (logo tournant, vagues, boules) ==================== */
+    .bg-logo { position: absolute; display: block; height: auto; max-width: none; pointer-events: none; user-select: none; will-change: transform; transform-origin: 50% 50%; }
+    .bg-logo-1 { width: min(150vmin, 1100px); right: -32vmin; top: -14vmin; opacity: 0.22; animation: bgSpin 70s linear infinite; }
+    .bg-logo-2 { width: min(95vmin, 700px); left: -26vmin; bottom: -14vmin; opacity: 0.16; animation: bgSpin 90s linear infinite reverse; }
+    .dark .bg-logo-1 { opacity: 0.2; } .dark .bg-logo-2 { opacity: 0.14; }
+    @keyframes bgSpin { to { transform: rotate(360deg); } }
+    @media (max-width: 767px) {
+      .bg-logo-1 { width: 130vmax; right: -60vmax; top: -10vmax; opacity: 0.18; }
+      .bg-logo-2 { width: 90vmax; left: -50vmax; bottom: -6vmax; opacity: 0.13; }
+    }
+    .bg-waves { opacity: 0.2; } .dark .bg-waves { opacity: 0.34; }
+    .bg-wave-1 { animation-duration: 22s; } .bg-wave-2 { animation-duration: 32s; } .bg-wave-3 { animation-duration: 16s; }
+    /* Boules lumineuses qui dérivent */
+    .bg-ball { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform;
+      background: radial-gradient(circle at 32% 28%, #fff 0%, #7FE7FF 16%, #00D1FF 38%, #0B5FFF 72%, rgba(11,95,255,0.6) 100%);
+      box-shadow: 0 0 30px 4px rgba(0,209,255,0.4), 0 0 90px 24px rgba(11,95,255,0.25); opacity: 0.85; animation: ballDrift 20s ease-in-out infinite alternate; }
+    .bg-ball-1 { width: 70px; height: 70px; left: 2%; top: 48%; }
+    .bg-ball-2 { width: 36px; height: 36px; left: 78%; top: 12%; animation-duration: 15s; animation-delay: -4s; background: radial-gradient(circle at 32% 28%, #fff, #7FF5D6 20%, #00C896 60%, #0B5FFF); }
+    .bg-ball-3 { width: 110px; height: 110px; left: 88%; top: 55%; animation-duration: 26s; animation-delay: -9s; opacity: 0.6; }
+    .bg-ball-4 { width: 28px; height: 28px; left: 20%; top: 70%; animation-duration: 13s; animation-delay: -2s; }
+    .bg-ball-5 { width: 54px; height: 54px; left: 55%; top: 84%; animation-duration: 18s; animation-delay: -7s; background: radial-gradient(circle at 32% 28%, #fff, #7FF5D6 20%, #00C896 60%, #0B5FFF); }
+    .bg-ball-6 { width: 20px; height: 20px; left: 42%; top: 30%; animation-duration: 11s; animation-delay: -5s; }
+    @keyframes ballDrift { 0% { transform: translate(0,0) scale(1); } 33% { transform: translate(60px,-90px) scale(1.12); } 66% { transform: translate(-50px,60px) scale(0.92); } 100% { transform: translate(40px,-40px) scale(1.06); } }
+    @media (max-width: 767px) { .bg-ball-1 { width: 44px; height: 44px; } .bg-ball-3 { width: 70px; height: 70px; } .bg-ball-5 { width: 36px; height: 36px; } }
+    @media (prefers-reduced-motion: reduce) { .bg-logo, .bg-ball { animation: none; } }
