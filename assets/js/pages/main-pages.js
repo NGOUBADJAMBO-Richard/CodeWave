@@ -472,7 +472,7 @@ function renderHome() {
 
     <!-- MÉTHODE (section sombre) -->
     <section class="section-deep wave-edges pt-28 pb-28">
-      <div class="hero-orb orb-sm orb-l" aria-hidden="true"><i></i></div>
+      <div class="hero-orb orb-sm orb-r1" aria-hidden="true"><i></i></div>
       <div class="hero-orb orb-sm orb-r2" aria-hidden="true"><i></i></div>
       ${waveSVG("#00D1FF")}
       <svg class="flow-waves" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path class="flow-pulse flow-pulse-1" d="M-100,160 C200,40 420,280 720,150 C1020,20 1220,280 1540,140"/><path class="flow-pulse flow-pulse-3" d="M-100,460 C220,340 440,580 740,450 C1040,320 1240,580 1540,440"/></svg>

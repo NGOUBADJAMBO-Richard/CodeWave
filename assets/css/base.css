@@ -1026,6 +1026,7 @@
 
     /* ==================== V2.2 : COULEURS AMPLIFIÉES ET PLUS DE MOUVEMENT ==================== */
     :root { --bg: #EAF2FF; }
+    .dark { --bg: #06132B; }
     html { background-image: radial-gradient(1200px 700px at 8% -5%, rgba(0,209,255,0.32), transparent 60%), radial-gradient(1000px 700px at 100% 20%, rgba(11,95,255,0.26), transparent 60%), radial-gradient(900px 600px at 30% 100%, rgba(0,200,150,0.22), transparent 60%); background-attachment: fixed; }
     .dark html, html.dark { background-image: radial-gradient(1200px 700px at 8% -5%, rgba(0,209,255,0.22), transparent 60%), radial-gradient(1000px 700px at 100% 20%, rgba(11,95,255,0.4), transparent 60%), radial-gradient(900px 600px at 30% 100%, rgba(0,200,150,0.16), transparent 60%); }
     .aurora-1 { background: radial-gradient(circle, rgba(11,95,255,0.5) 0%, rgba(11,95,255,0.16) 40%, transparent 68%); }
@@ -1056,3 +1057,21 @@
     .orb-page i, .orb-sm i { animation-name: orbFloat; }
     .legal-body, .legal-section { position: relative; }
     @media (prefers-reduced-motion: reduce) { .text-gradient, .btn-primary, .hero-glow { animation: none; } }
+
+    /* ==================== V2.3 : CONTRASTES (WCAG AA) ==================== */
+    :root { --muted: #3A4A68; --primary-fg: #0A4BD0; }
+    .dark { --muted: #C2CEE4; --primary-fg: #00D1FF; }
+    .badge-blue { background: rgba(11,95,255,0.14); color: var(--primary-fg); }
+    .marquee-track li { color: var(--fg); }
+    .tk-com { color: #8FA0BD; }
+    .nav-link { color: var(--fg); }
+    .nav-tag { color: var(--muted); }
+    .section-label { color: var(--primary-fg); }
+    .section-deep .section-label, .page-hero .section-label { color: var(--primary-fg); }
+    .section-deep .section-label { color: #00D1FF; }
+    .section-deep, .section-deep p { --muted: #C2CEE4; }
+    /* Voile léger sous les textes courants pour qu'ils ne dépendent pas des halos de couleur */
+    .page-hero p, .page .text-lg { text-shadow: 0 0 18px var(--bg); }
+    .hero-orb.orb-r1 { right: 3%; left: auto; top: 7%; }
+    .section-deep .marquee-track li { color: #E2E8F0; }
+    .section-deep, .section-deep p, .section-deep .step-card p { color: #D5DFF1; }
