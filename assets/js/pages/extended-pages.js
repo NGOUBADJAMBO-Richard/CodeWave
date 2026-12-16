@@ -203,8 +203,8 @@ function renderBlogDetail(postId) {
   const intro = isEn ? post.introEn : post.intro;
   const conclusion = isEn ? post.conclusionEn : post.conclusion;
   const catColors = {
-    Conseils: "#004AAD",
-    Tips: "#004AAD",
+    Conseils: "#0B5FFF",
+    Tips: "#0B5FFF",
     Tutoriels: "#0d9488",
     Tutorials: "#0d9488",
     Actualités: "#ea580c",
@@ -213,7 +213,7 @@ function renderBlogDetail(postId) {
     Entrepreneurship: "#7c3aed",
   };
   const cat = isEn ? post.categoryEn : post.category;
-  const catColor = catColors[cat] || "#004AAD";
+  const catColor = catColors[cat] || "#0B5FFF";
 
   // Related posts (3 others)
   const relatedIds = Object.keys(blogDetails)
@@ -302,10 +302,10 @@ function renderBlogDetail(postId) {
       </div>
 
       <!-- CTA inline -->
-      <div class="p-7 mb-12 text-center reveal" style="background:linear-gradient(135deg,#004AAD,#0062E6)">
+      <div class="p-7 mb-12 text-center reveal" style="background:linear-gradient(135deg,#0A1F44,#0B5FFF)">
         <p class="font-display font-700 text-white text-xl mb-2">${isEn ? "Ready to take action?" : "Prêt à passer à l'action ?"}</p>
         <p class="text-blue-100 mb-5">${isEn ? "Get a free quote and let's build your digital presence." : "Obtenez un devis gratuit et construisons votre présence digitale."}</p>
-        <button onclick="navigate('contact')" class="btn-primary" style="background:white;color:#004AAD;border-color:white">
+        <button onclick="navigate('contact')" class="btn-primary" style="background:white;color:#0B5FFF;border-color:white">
           ${isEn ? "Request Free Quote" : "Demander un Devis Gratuit"}
         </button>
       </div>
@@ -442,7 +442,7 @@ function renderCareers() {
       <div class="mb-12">
         <div class="flex items-center gap-3 mb-6">
           <h2 class="font-display font-700 text-xl" style="color:var(--fg)">${isEn ? "Freelance & Partnership" : "Freelance & Partenariat"}</h2>
-          <span class="badge" style="background:rgba(16,185,129,0.12);color:#10b981;color:color-mix(in srgb, #10b981 50%, var(--fg))">${careersData.freelance.length} ${isEn ? "positions" : "postes"}</span>
+          <span class="badge" style="background:rgba(16,185,129,0.12);color:#00C896;color:color-mix(in srgb, #00C896 50%, var(--fg))">${careersData.freelance.length} ${isEn ? "positions" : "postes"}</span>
         </div>
         <div class="grid md:grid-cols-3 gap-5">
           ${careersData.freelance.map((job, i) => renderJobCard(job, i, isEn)).join("")}
@@ -465,7 +465,7 @@ function renderCareers() {
         <div class="mb-4 flex justify-center" style="color:var(--primary-fg)">${lineIcon("mail", 40)}</div>
         <h3 class="font-display font-700 text-white text-2xl mb-3">${isEn ? "Don't see the right position?" : "Vous ne trouvez pas le poste idéal ?"}</h3>
         <p class="mb-6" style="color:#94a3b8">${isEn ? "Send us a spontaneous application! We're always looking for motivated talent." : "Envoyez-nous une candidature spontanée ! Nous sommes toujours à la recherche de talents motivés."}</p>
-        <a href="mailto:mgncodewave18@gmail.com?subject=Candidature Spontanée CodeWave" class="btn-primary" style="background:#004AAD;border-color:var(--primary-fg)">
+        <a href="mailto:mgncodewave18@gmail.com?subject=Candidature Spontanée CodeWave" class="btn-primary" style="background:#0B5FFF;border-color:var(--primary-fg)">
           ${isEn ? "Send My Application" : "Envoyer Ma Candidature"} ${iconFromEmoji("✉", 16)} 
         </a>
       </div>
@@ -481,7 +481,7 @@ function renderJobCard(job, delay, isEn) {
       <div class="p-5">
         <div class="flex items-start justify-between mb-3">
           <div class="text-3xl">${iconFromEmoji(job.icon, 28)}</div>
-          <span class="badge" style="background:${isCDI ? "rgba(0,74,173,0.1)" : "rgba(16,185,129,0.1)"};color:${isCDI ? "var(--primary-fg)" : "color-mix(in srgb, #10b981 50%, var(--fg))"}">${job.type}</span>
+          <span class="badge" style="background:${isCDI ? "rgba(11,95,255,0.1)" : "rgba(16,185,129,0.1)"};color:${isCDI ? "var(--primary-fg)" : "color-mix(in srgb, #00C896 50%, var(--fg))"}">${job.type}</span>
         </div>
         <h3 class="font-display font-700 text-base mb-0.5" style="color:var(--fg)">${isEn ? job.titleEn || job.title : job.title}</h3>
         <p class="text-xs mb-3" style="color:var(--muted)">${job.subtitle}</p>
@@ -576,7 +576,7 @@ function renderJobDetail(jobId) {
               .map(
                 (r) => `
               <li class="flex items-start gap-3 text-sm" style="color:var(--muted)">
-                <span class="flex-shrink-0 mt-0.5" aria-hidden="true" style="color:#10b981">✓</span>${r}
+                <span class="flex-shrink-0 mt-0.5" aria-hidden="true" style="color:#00C896">✓</span>${r}
               </li>
             `,
               )
@@ -696,7 +696,7 @@ function legalSection(num, title, content, accent) {
   <div id="section-${num}" data-toc-title="${title}" class="legal-section reveal mb-0" style="border-bottom:1px solid var(--border)">
     <div class="py-8">
       <div class="flex items-start gap-4">
-        <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center text-xs font-display font-700" style="background:rgba(0,74,173,0.08);color:var(--primary-fg)">${num}</span>
+        <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center text-xs font-display font-700" style="background:rgba(11,95,255,0.08);color:var(--primary-fg)">${num}</span>
         <div class="flex-1">
           <h2 class="font-display font-700 text-lg mb-3" style="color:var(--fg)">${title}</h2>
           <div class="text-sm leading-relaxed space-y-3" style="color:var(--muted)">${content}</div>
@@ -905,8 +905,8 @@ function renderPrivacy() {
       "4",
       "Partage de vos données",
       `
-      <div class="card p-5 mb-3" style="border-left:3px solid #10b981">
-        <p class="font-700 text-sm mb-1" aria-hidden="true" style="color:#10b981">✓ Nous ne vendons jamais vos données personnelles.</p>
+      <div class="card p-5 mb-3" style="border-left:3px solid #00C896">
+        <p class="font-700 text-sm mb-1" aria-hidden="true" style="color:#00C896">✓ Nous ne vendons jamais vos données personnelles.</p>
         <p>Nous pouvons les partager uniquement avec :</p>
       </div>
       <p class="mb-3"><strong style="color:var(--fg)">Transferts hors Union européenne :</strong> Formspree et GitHub sont établis aux États-Unis. En nous écrivant via ce site, vos données y transitent. Si vous préférez l'éviter, écrivez-nous directement sur WhatsApp au +241 66 19 89 18 ou par e-mail.</p>
@@ -920,7 +920,7 @@ function renderPrivacy() {
       `
       <div class="card overflow-hidden">
         <table class="w-full text-sm">
-          <thead><tr style="background:rgba(0,74,173,0.05)"><th class="text-left p-3 font-display font-700" style="color:var(--fg)">Type de données</th><th class="text-left p-3 font-display font-700" style="color:var(--fg)">Durée</th></tr></thead>
+          <thead><tr style="background:rgba(11,95,255,0.05)"><th class="text-left p-3 font-display font-700" style="color:var(--fg)">Type de données</th><th class="text-left p-3 font-display font-700" style="color:var(--fg)">Durée</th></tr></thead>
           <tbody>
             ${[
               ["Données clients actifs", "Durée relation + 5 ans"],
@@ -931,7 +931,7 @@ function renderPrivacy() {
             ]
               .map(
                 ([t, d], i) => `
-              <tr style="border-top:1px solid var(--border)${i % 2 === 0 ? ";background:rgba(0,74,173,0.02)" : ""}"><td class="p-3" style="color:var(--fg)">${t}</td><td class="p-3 font-600" style="color:var(--primary-fg)">${d}</td></tr>
+              <tr style="border-top:1px solid var(--border)${i % 2 === 0 ? ";background:rgba(11,95,255,0.02)" : ""}"><td class="p-3" style="color:var(--fg)">${t}</td><td class="p-3 font-600" style="color:var(--primary-fg)">${d}</td></tr>
             `,
               )
               .join("")}
@@ -1031,7 +1031,7 @@ function renderPrivacy() {
       </div>
       <p class="mt-4">Vous pouvez revenir sur votre choix à tout moment : <button type="button" onclick="openConsent()" class="text-blue-500 underline">gérer mes cookies</button>.</p>`
         : `
-      <div class="card p-5 mb-3" style="border-left:3px solid #10b981">
+      <div class="card p-5 mb-3" style="border-left:3px solid #00C896">
         <p class="font-700 text-sm mb-1" style="color:var(--fg)">Ce site ne dépose aucun cookie.</p>
         <p>Nous n'utilisons ni outil de mesure d'audience, ni traceur publicitaire, ni bouton de réseau social traçant. C'est pourquoi aucun bandeau de consentement ne vous est présenté : il n'y a rien à consentir.</p>
       </div>
@@ -1083,7 +1083,7 @@ function renderCGV() {
       `
       <div class="space-y-4">
         <div><p class="font-600 mb-1" style="color:var(--fg)">2.1 Devis</p><p>Tout devis est gratuit, sans engagement et valable <strong style="color:var(--fg)">30 jours</strong> à compter de sa date d'émission. Passé ce délai, le Prestataire se réserve le droit de modifier les tarifs.</p></div>
-        <div><p class="font-600 mb-1" style="color:var(--fg)">2.2 Commande ferme après</p><ul class="space-y-1 ml-4">${["Signature du devis par le Client", "Réception de l'acompte initial (généralement 50%)", "Fourniture des éléments nécessaires (textes, images, etc.)"].map((i) => `<li class="flex items-start gap-2"><span aria-hidden="true" style="color:#10b981">✓</span>${i}</li>`).join("")}</ul></div>
+        <div><p class="font-600 mb-1" style="color:var(--fg)">2.2 Commande ferme après</p><ul class="space-y-1 ml-4">${["Signature du devis par le Client", "Réception de l'acompte initial (généralement 50%)", "Fourniture des éléments nécessaires (textes, images, etc.)"].map((i) => `<li class="flex items-start gap-2"><span aria-hidden="true" style="color:#00C896">✓</span>${i}</li>`).join("")}</ul></div>
       </div>`,
     ),
     legalSection(
@@ -1111,7 +1111,7 @@ function renderCGV() {
         </div>
         <div><p class="font-600 mb-2" style="color:var(--fg)">3.3 Moyens acceptés</p>
           <div class="flex flex-wrap gap-2">
-            ${["Virement bancaire", "Airtel Money", "Moov Money", "Espèces (Libreville)"].map((m) => `<span class="px-3 py-1.5 text-sm" style="background:rgba(0,74,173,0.06);border:1px solid rgba(0,74,173,0.15);color:var(--fg)">${m}</span>`).join("")}
+            ${["Virement bancaire", "Airtel Money", "Moov Money", "Espèces (Libreville)"].map((m) => `<span class="px-3 py-1.5 text-sm" style="background:rgba(11,95,255,0.06);border:1px solid rgba(11,95,255,0.15);color:var(--fg)">${m}</span>`).join("")}
           </div>
         </div>
         <div class="card p-4" style="border-left:3px solid #ef4444"><p class="font-600 text-sm mb-1" style="color:#ef4444;color:color-mix(in srgb, #ef4444 60%, var(--fg))">${iconFromEmoji("⚠", 16)} Retard de paiement</p><p class="text-xs">Tout retard entraîne la suspension des travaux. Pénalités de 10% du montant dû après relance sans réponse.</p></div>
@@ -1122,7 +1122,7 @@ function renderCGV() {
       "Obligations du client",
       `
       <ul class="space-y-2">
-        ${["Fournir tous les éléments nécessaires (textes, images, logos) dans les délais convenus", "S'assurer que les contenus fournis ne violent aucun droit de propriété intellectuelle", "Répondre aux demandes de validation dans un délai de 7 jours ouvrés", "Effectuer les paiements selon l'échéancier convenu", "Informer le Prestataire de toute modification souhaitée dans les meilleurs délais"].map((i) => `<li class="flex items-start gap-3"><span class="flex-shrink-0 mt-0.5 w-5 h-5 flex items-center justify-center text-xs" style="background:rgba(0,74,173,0.08);color:var(--primary-fg)">→</span>${i}</li>`).join("")}
+        ${["Fournir tous les éléments nécessaires (textes, images, logos) dans les délais convenus", "S'assurer que les contenus fournis ne violent aucun droit de propriété intellectuelle", "Répondre aux demandes de validation dans un délai de 7 jours ouvrés", "Effectuer les paiements selon l'échéancier convenu", "Informer le Prestataire de toute modification souhaitée dans les meilleurs délais"].map((i) => `<li class="flex items-start gap-3"><span class="flex-shrink-0 mt-0.5 w-5 h-5 flex items-center justify-center text-xs" style="background:rgba(11,95,255,0.08);color:var(--primary-fg)">→</span>${i}</li>`).join("")}
       </ul>
       <p class="mt-3 text-xs px-4 py-2" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);color:#d97706;color:color-mix(in srgb, #d97706 60%, var(--fg))">${iconFromEmoji("⚠", 16)} Tout retard dans la fourniture des éléments par le Client entraîne un report proportionnel du délai de livraison.</p>`,
     ),
@@ -1131,7 +1131,7 @@ function renderCGV() {
       "Obligations du prestataire",
       `
       <ul class="space-y-2">
-        ${["Réaliser les prestations conformément aux spécifications du devis accepté", "Respecter les délais de livraison convenus (sauf cas de force majeure)", "Livrer un site web fonctionnel, testé et optimisé", "Former le Client à l'utilisation de son site web", "Assurer un support technique selon les modalités convenues", "Maintenir la confidentialité des informations du Client"].map((i) => `<li class="flex items-start gap-3"><span aria-hidden="true" style="color:#10b981">✓</span>${i}</li>`).join("")}
+        ${["Réaliser les prestations conformément aux spécifications du devis accepté", "Respecter les délais de livraison convenus (sauf cas de force majeure)", "Livrer un site web fonctionnel, testé et optimisé", "Former le Client à l'utilisation de son site web", "Assurer un support technique selon les modalités convenues", "Maintenir la confidentialité des informations du Client"].map((i) => `<li class="flex items-start gap-3"><span aria-hidden="true" style="color:#00C896">✓</span>${i}</li>`).join("")}
       </ul>`,
     ),
     legalSection(
@@ -1139,7 +1139,7 @@ function renderCGV() {
       "Délais et livraison",
       `
       <div class="card overflow-hidden mb-3">
-        <div class="p-4" style="background:rgba(0,74,173,0.04)"><p class="font-600 text-sm" style="color:var(--fg)">Délais indicatifs par type de projet</p></div>
+        <div class="p-4" style="background:rgba(11,95,255,0.04)"><p class="font-600 text-sm" style="color:var(--fg)">Délais indicatifs par type de projet</p></div>
         <table class="w-full text-sm">
           <tbody>
             ${[
@@ -1151,7 +1151,7 @@ function renderCGV() {
             ]
               .map(
                 ([t, d], i) =>
-                  `<tr style="border-top:1px solid var(--border)${i % 2 === 0 ? ";background:rgba(0,74,173,0.01)" : ""}"><td class="p-3" style="color:var(--fg)">${t}</td><td class="p-3 font-700 text-right" style="color:var(--primary-fg)">${d}</td></tr>`,
+                  `<tr style="border-top:1px solid var(--border)${i % 2 === 0 ? ";background:rgba(11,95,255,0.01)" : ""}"><td class="p-3" style="color:var(--fg)">${t}</td><td class="p-3 font-700 text-right" style="color:var(--primary-fg)">${d}</td></tr>`,
               )
               .join("")}
           </tbody>
@@ -1194,7 +1194,7 @@ function renderCGV() {
       `
       <div class="grid md:grid-cols-2 gap-3">
         <div class="card p-5"><p class="font-700 mb-2" style="color:var(--fg)">${iconFromEmoji("🛡", 16)} Garantie 30 jours</p><p class="text-xs">CodeWave garantit le bon fonctionnement du site pendant 30 jours après livraison. Couvre uniquement les bugs liés à la réalisation initiale.</p></div>
-        <div class="card p-5"><p class="font-700 mb-2" style="color:var(--fg)">${iconFromEmoji("🔧", 16)} Maintenance mensuelle</p><p class="text-xs mb-2">Au-delà, contrat disponible à <strong style="color:var(--primary-fg)">${priceLabel("maintenance", "fr")}</strong> incluant :</p><ul class="text-xs space-y-1">${["Mises à jour techniques", "Sauvegardes régulières", "Support technique prioritaire", "Corrections de bugs"].map((i) => `<li class="flex items-center gap-1"><span aria-hidden="true" style="color:#10b981">✓</span>${i}</li>`).join("")}</ul></div>
+        <div class="card p-5"><p class="font-700 mb-2" style="color:var(--fg)">${iconFromEmoji("🔧", 16)} Maintenance mensuelle</p><p class="text-xs mb-2">Au-delà, contrat disponible à <strong style="color:var(--primary-fg)">${priceLabel("maintenance", "fr")}</strong> incluant :</p><ul class="text-xs space-y-1">${["Mises à jour techniques", "Sauvegardes régulières", "Support technique prioritaire", "Corrections de bugs"].map((i) => `<li class="flex items-center gap-1"><span aria-hidden="true" style="color:#00C896">✓</span>${i}</li>`).join("")}</ul></div>
       </div>`,
     ),
     legalSection(
@@ -1275,7 +1275,7 @@ function renderSitemap() {
     {
       icon: "🏠",
       title: isEn ? "Main Pages" : "Pages principales",
-      color: "#004AAD",
+      color: "#0B5FFF",
       items: [
         {
           label: isEn ? "Home" : "Accueil",
@@ -1563,7 +1563,7 @@ function renderSitemap() {
       <!-- Stats summary -->
       <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
         ${[
-          ["10", isEn ? "Main pages" : "Pages principales", "#004AAD"],
+          ["10", isEn ? "Main pages" : "Pages principales", "#0B5FFF"],
           ["12", isEn ? "Portfolio details" : "Détails portfolio", "#8b5cf6"],
           ["7", isEn ? "Blog articles" : "Articles blog", "#0d9488"],
           ["4", isEn ? "Legal pages" : "Pages légales", "#64748b"],
@@ -1740,8 +1740,8 @@ function renderSocial() {
       </div>
 
       <!-- Community CTA banner -->
-      <div class="card p-8 md:p-12 text-center reveal" style="background:linear-gradient(135deg,#004AAD08,#8b5cf608);border:1px solid rgba(0,74,173,0.15)">
-        <div class="mb-4 flex justify-center" style="color:#60A5FA">${lineIcon("pin", 40)}</div>
+      <div class="card p-8 md:p-12 text-center reveal" style="background:linear-gradient(135deg,#0B5FFF08,#8b5cf608);border:1px solid rgba(11,95,255,0.15)">
+        <div class="mb-4 flex justify-center" style="color:#00D1FF">${lineIcon("pin", 40)}</div>
         <h2 class="font-display font-700 text-2xl md:text-3xl mb-3" style="color:var(--fg)">${isEn ? "Proud digital ambassador\nof Gabon" : "Ambassadeurs digitaux\nfiers du Gabon"}</h2>
         <p class="max-w-lg mx-auto mb-6" style="color:var(--muted)">${isEn ? "Every share, every follow, every recommendation helps us grow and support more Gabonese businesses in their digital transformation." : "Chaque partage, chaque abonnement, chaque recommandation nous aide à grandir et à accompagner davantage d'entreprises gabonaises dans leur transformation digitale."}</p>
         <div class="flex flex-wrap gap-3 justify-center">

@@ -13,24 +13,24 @@
     -->
     <style>
       :root {
-        --bg: #f4f3f3; --fg: #0f172a; --muted: #475569;
-        --card: #ffffff; --border: #e2e8f0; --primary: #004aad;
+        --bg: #F4F7FB; --fg: #1B2A47; --muted: #5B6B86;
+        --card: #ffffff; --border: #DCE5F2; --primary: #0B5FFF;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #1e293b; --fg: #f1f5f9; --muted: #94a3b8;
-          --card: #0f172a; --border: #334155; --primary: #60a5fa;
+          --bg: #06132B; --fg: #F4F7FB; --muted: #A9B8D3;
+          --card: #0A1F44; --border: #1E3A6B; --primary: #00D1FF;
         }
       }
       * { box-sizing: border-box; }
       body {
         margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
         padding: 2rem 1rem; background: var(--bg); color: var(--fg);
-        font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
         line-height: 1.6;
       }
       main { width: 100%; max-width: 34rem; text-align: center; }
-      .mark { width: 64px; height: 64px; margin: 0 auto 1.75rem; display: block; }
+      .mark { width: 96px; height: auto; margin: 0 auto 1.75rem; display: block; }
       .code {
         display: inline-block; margin-bottom: 1rem; padding: 5px 12px;
         font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -43,7 +43,7 @@
       a.btn {
         display: inline-flex; align-items: center; justify-content: center;
         min-height: 48px; padding: 0 1.4rem; font-weight: 700; text-decoration: none;
-        border: 2px solid var(--primary); transition: opacity 0.2s;
+        border: 2px solid var(--primary); border-radius: 999px; transition: opacity 0.2s;
       }
       a.btn:hover { opacity: 0.85; }
       .btn-fill { background: var(--primary); color: #fff; }
@@ -56,15 +56,7 @@
   </head>
   <body>
     <main>
-      <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="M.G.N CodeWave">
-        <rect width="64" height="64" rx="14" fill="#0B1220" />
-        <g fill="none" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M7.5 43V21l6 11 6-11v22" stroke="#E2E8F0" />
-          <path d="M38 26A8.5 8.5 0 1 0 40.5 32H33.5" stroke="#3B82F6" />
-          <path d="M44.5 43V21l12 22V21" stroke="#E2E8F0" />
-        </g>
-        <path d="M8 51.5c6-3.5 10.5 3.5 16 0s10.5-3.5 16 0 10.5 3.5 16 0" fill="none" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round" />
-      </svg>
+      <img class="mark" src="data:image/webp;base64,UklGRgYNAABXRUJQVlA4WAoAAAAQAAAAXwAALAAAQUxQSHcGAAABl+agbSRJWqe0/Em/dwgiIg8/5J7mJeSEua5ck3KpRC4tj4UgIootT5H/Jhy0jSRJVeva5+74M97jENH/SHQbrRxslMar6OfzMnwmSbbK/P0E1rZtOyRJXtJ1v28k28bY1WNbjVnbtm3btm3bVo89sbbGNqoi3vtDvBGZGRETwBSFN2w5apfl4ZaL/3DO6Q42s441J99l7+XcccMVf7voglugqM1s7/Tok3cj63O3kcKsxLq73G1PsAD+vn37eRDTDEIxt575BUl2ivGILevQjFg5x8J8kMGOEc796a+vZIbV7dwRYzACSPPsvyszXrGcFEVrSrHgsnM/qzClyIUgUAvBrFuFNYNFYwQgZ4C0ML7wFWg6IZx6eS/REE1DSMO1eEqC0SApk5WBavCDV1VMOfKrkGgAVoaQ2EjSVMwyJdwmAKfeF95GmFJk00JINk0jQAISK8doCmYRDjJIbrGLD3842FOCpxamVXSUWTRkYpklOMogEBiwuAkx7VhvPhnlxMSLBhO5txyTFxJN+VbkacmDpzq1THM0QF1EfzGSMpbJqLoNMfWYHjxXAe5kgzNiOKDzcABgAQYBWNWtzDDU6x9fB1AngWxhQAyKNjFeCiADwjkWKmYpP35FLRAdU0JCskWzGFBkGC1CAsmiYzWPZxDrAx9YFXRXLyYBWDmKgqIxGCEkkEEt87cx4ycF092846zgBqI1HkUB4z5NSQJnzG3zdJVy7vJ9JjXHP/VO/2VSn3VcRX+Ao8gqkL/9djoGJSZV2P7PInWL1REHX3m/+y1FXWy977wTQ98YkACUu/UO3CGxcYCEuayluPX7Mt1TvGuK/9m2ZOQuSHr/uwMSTYFM9rbb6Sh2fO7newGRiu25oJ/eECYIadtqJ37Pon7qApYStBiRve0O3IHRPksHMgLdnIv8MtZ0DvWazSlQAYv6VhcBNjmahhvm6WhuMfPJCAjXZyKHp+BucOdoQYUYyV2QaBXZHtem4DbHq65BBCxIxdk5fbSobXeI1RGH1IHWIe7SWY104xWIdmvhryBbuec1IncvAWy3WHeho1kEahGSkLAA7CWP7HfjQmREs+796jkNXb53EFlnVG9Z69AGjGkXIIxoKsj657zcYv3xmmgMhlCdMAcQ7hgtT0GAwLZDWn1iEh0F47asaDVg/grOpHhxGZMwMkq9exFBXLsfotHx7oFOYMa4S7vI8DfazwAkECjdabUDDtetHtRdRKwOOaQOTGj6ZN0t73jDxQQgcf4tweRjtfaEJAi+ZS/L5AWkcDcmlghG7uC6g+3434ujcPzn74sEzoi7CJAu2zFYZCVDSFvXOkwgbKdbwOQdQ4tBSvzHhVWfRbIbthaO3L+OOCZtSEFCABKhXnlyEu0KAGv7xMAV9OsEpBT4VcqBbYsHEThnPiAJhFK8M0CVLttbgCQksncRHYWTWPfrt/WpxL8vIeDQ56JvHvrzUIOQQUIXHM4//tqrbRsgpM3LLEhpuLQW2ICBWB1yaB3bCtbtSY+t5efjpjED1j3z2xeU537l0UPO2P2EOpCVwPGqhz3wyfORfKjKOxMBdt1TAoEwmBTvQrsiR//gmyp46UWP14Wf3JMBDPc5eK8IsUhbx7UaloFU/G3HIVggEO8k0rz/KDUkQMJp8xqHnOCh55Rvg943yqPDF8qfbyMUNKNIHmwmNBACHG0wTdVH7qKQOSaIvAyktSckkZWWvKYsXzAsOKD88WKtfktZPi0GhRgEEOqDNi2o0VpLaohQLzuWguyGDiDqcCfRqviB8ud3gR6PKl9PhAedUb6YSLs4JlpdLLAaYnOIyi3IHXDS/nXMSfFT5Q+PIATeX96DHtzztPJ13Tw8ik5gEBCqQ+fqSP6vSritip+no7T2PWX5pMi608/ZGa14XVm+cBTUgVBvmlsIbRZYgFL/RETrL2OiPXHlCVYbgieX5eu5c/kRWPSZcvs9mVQcUlg5A6IZvGXkDt+/LygX6h0PT4GuIXDSL37ACy98LFpxwec3UWiicBgtTQtQNXdgHWi/bb99DGqYLUxcsOvc8EflQUQOXkrBxKo2bnLDBlkANcchOkZW1ArJAIeucpiECEs/8MmBBASmKHZdKYzBgO0BO/fdqYarzqcoQo/luycxeQgQAYKY8vhWejFEi+xN/3LNxBd972f/vvG6fy5m2mKm4srTLr7pxpuUpPqmS37/0wUmBABWUDggaAYAABAcAJ0BKmAALQA+YSqQRiQioaEsdJuggAwJbAC7MoRwN5h+Lv4ufIJTf6b98t1CJr2FfzPuq+BfqV8wD9J/1d67Xmi/bH1zPSB6AH8m/1HWGegB+1Xpk/sV8DX7WftT8Af69f9vrAOA528fF6uY6dFZAzvxs/U3sC/rJ1lfQx/aVmD5mpxpPtZjoyBp/ZVTJbvl8PWeLfaOAacW6Jj/vKSN5iNj1ptI6sFZ4MNq0WQlKWwKelFFZ+Q0fg+/vK15PZnvehKUI6CcXf0lgitX/rP6WSi7/D7fi2eFan1/ZQHcS3qSSC4bg2gAAP7+mhcXql7uOxF7yoXw0rN0453H5qWY06JaXPUJ6wiH/VzM9UVFgbEydRHF8FNFVhTOaAJcKsGSHYSP/DnL/iZ147Mi/9rWlyuDLL3MyuxEzJcW7KaQxNRUlauwMXwoG9AgrkW0hgAVmsTcgAhEh93jglq7u5uNyGxCamYaI9MZEQKLQQPD0JHEhlnGpSx8wpDsn/KnEY6K6xOWA7VSIah+nnopCRIYot1bbl+hCYTaZ4pM7NH2qYcqSt1J8DAU4gqpk5jSc1em73fdlWe+//uA2MlwUoMv2LgkZ1Tf/6fXCh5KTBKqm/PsbWi9iwSgXkcGctSNb1ncB0b/wRcqElWCvWRMna34+4noyQGLF5m/bpJr1zyYq9MKv+LmVjQdzP6QJsJGvoNALwx1x+Z7dex6NnvedM/zeiArS8rzm4q+Ezi7GaeXZD5GqHXM51GbByCdfCV1WRCs3+om8aajlyppJU2iqJ/HLik9vf3o/x9IpdUmMxNgp68aKUyS4uR1PV6R9y0us00o57IAp82xrCp5dNGRtQ1Gd/eXvSNhirDKxS5zJ8kKyUhR1OAel/jl9UHE/9Wf+F/+biSgGeZ3NeFSuikrf+HemTIv0SYBB2AwKcrKdTCwX2OWkhby0lqmYDJOAf5a1Wfdg3Grr1ZUm5jhonNvobH/vsLNZykQCOFHpE7rqEYea363t/7ueviC/Cz5Ccin3ykocypCknSyaBf4fsjkL+30rnylz7w4huTMT93YsjjYB5Fme9HpLEofuERS+Rfqw+mnmqxW9+3mCbCtM6g7tX98SwNYvdRrQ8Ch7DnsyoeeoQw0PCG4zx99XrQD+gnFjD3qJmwnCWxXX+4ASJ+HZ1FD/yAad6DIpO++m9vaRbV3iPF41iMNq1RoXpnfv1D3mZjUjkfLUo7Q3grWZwv5RkrmOQPMb9JV+kjdi5PUJ535Rl00JsAJNZ8y0oIIsO/GnVEkxrn3hQXq14wRwxBS/f0RaVAKO+BPlrxbU58x1JINTs3iNfPAsMTPyxDiO4mc/+vd80bNzUAQtsFWULib8Z4Vuly4eFN+BojnUy8DNUCqfnjUxK5Nfr00GEFWAjzESyL7UaE3+n7lhHb3pi7Que/BcckZosZUpwXTn0JECkpDbnWItL8QS/Niz5PgR8O2ipy6iWiflU1N5Aenp/yyEUbPReTMQkK9TTUDy2nTdrxcK5C27UcmcgbXQqeb3tdRrVAStBG3qE+1SsM20STAh6OtJtdQcTPEsui2MmWxfZ4OYbwWYNhIVCitrZr8ZBui5CGmNwLLs7wiemErX0XNXdt9xJVeM2wG555KvC99SgOE6C4Do2MoUqWrHqBO3Mp6j1foHLyB37P5PSPZV3/Q4J5+sv9X//Ov3/zv//2+cqO/t2AekcTfRKbBUJY8dxn7yh+MR9BTZ6IH8N8jfmHn8ON7huvpwHx9FVrEXFcbGYbs6saAxTdCStLt37VahWQJ8ObpHPL4chU3mj1N+wEVMq0zJZdZl92esnJLcqjABRg+ndckenqTRQJ/l7BfAO7FP8LuCdLyIyy6RDlzp2903Qix+ETQoJXX1UKD/7E+PngY5JOzsVs3rS0qOhYhgKNiZdknrjCcelO1XrrdxQbgc94LZsCQ8w4BYn6TF6kcunpyJQP40zCoo44fL3CY3mc4FnpcmWYnHruh8deqFAjpAr+1yRyCl1pZaPv5Ezwh1OobK5RxiSRnAvHZ2FIams7zGFCL5/25O7xQ7szz1dA+DFVdhlGP+Ki2RhKAEOcgG33A0V2F1XoJVAtRGJ++tN7LohLMpdQX9zS8kaz1t3kG+Bj5Q987nqWiJD9afdkXmJoqyiPTjMKpGzvmS+tUc55rVC8mpNftc4AA" width="96" height="45" alt="M.G.N CodeWave" />
 
       <span class="code">ERREUR 404</span>
       <h1>Cette page n'existe pas</h1>

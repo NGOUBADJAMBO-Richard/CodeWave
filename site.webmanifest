@@ -4,8 +4,8 @@
   "description": "Agence web gabonaise: sites vitrines, e-commerce, SEO et maintenance.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#004AAD",
+  "background_color": "#0A1F44",
+  "theme_color": "#0A1F44",
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",
@@ -18,12 +18,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./assets/icons/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
     }
   ],
   "scope": "./",

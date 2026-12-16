@@ -1,8 +1,8 @@
 // ==================== SVG WAVE BG ====================
 // Les ondes sont l'ADN visuel de la charte. Deux couches dérivent lentement en sens opposés
 // (animation CSS .wave-drift, coupée si l'utilisateur réduit les animations).
-// `color` : trait des ondes ("#004AAD" sur fond clair, "white" sur fond bleu ou sombre).
-function waveSVG(color = "#004AAD") {
+// `color` : trait des ondes ("#0B5FFF" sur fond clair, "white" sur fond bleu ou sombre).
+function waveSVG(color = "#0B5FFF") {
   return `<div class="wave-bg" aria-hidden="true">
     <svg width="100%" height="100%" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <g class="wave-drift" fill="none" stroke="${color}">
@@ -275,6 +275,9 @@ function ensureBackgroundFx() {
     <div class="aurora aurora-1"></div>
     <div class="aurora aurora-2"></div>
     <div class="aurora aurora-3"></div>
+    <div class="aurora aurora-4"></div>
+    <img class="bg-logo bg-logo-1" src="./assets/images/logo/mgn-v2-symbol-light-720.webp" alt="" width="720" height="341" decoding="async" />
+    <img class="bg-logo bg-logo-2" src="./assets/images/logo/mgn-v2-symbol-light-720.webp" alt="" width="720" height="341" decoding="async" />
     ${glyphs.map(([g, x, y], i) => `<span class="code-glyph" style="left:${x}%;top:${y}%;--g:${i}">${g.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`).join("")}
     <svg class="flow-waves" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       ${waves.map((d) => `<path class="flow-base" d="${d}"/>`).join("")}
