@@ -934,16 +934,79 @@
     .dark .aurora-2 { background: radial-gradient(circle, rgba(0,209,255,0.20) 0%, rgba(0,209,255,0.06) 42%, transparent 68%); }
     .dark .aurora-3 { background: radial-gradient(circle, rgba(11,95,255,0.24) 0%, rgba(11,95,255,0.07) 42%, transparent 68%); }
     .dark .aurora-4 { background: radial-gradient(circle, rgba(0,200,150,0.16) 0%, rgba(0,200,150,0.05) 42%, transparent 68%); }
-    .bg-logo { position: absolute; display: block; height: auto; max-width: none; pointer-events: none; user-select: none; will-change: transform; transform-origin: 50% 50%; }
-    .bg-logo-1 { width: min(150vmin, 1100px); right: -32vmin; top: -14vmin; opacity: 0.16; animation: bgSpin 120s linear infinite; }
-    .bg-logo-2 { width: min(95vmin, 700px); left: -26vmin; bottom: -14vmin; opacity: 0.12; animation: bgSpin 150s linear infinite reverse; }
-    .dark .bg-logo-1 { opacity: 0.15; }
-    .dark .bg-logo-2 { opacity: 0.1; }
-    @keyframes bgSpin { to { transform: rotate(360deg); } }
-    @media (max-width: 767px) {
-      .bg-logo-1 { width: 130vmax; right: -60vmax; top: -10vmax; opacity: 0.14; }
-      .bg-logo-2 { width: 90vmax; left: -50vmax; bottom: -6vmax; opacity: 0.1; }
-      .dark .bg-logo-1 { opacity: 0.13; } .dark .bg-logo-2 { opacity: 0.09; }
+    @media (prefers-reduced-motion: reduce) { .aurora-4 { animation: none; } }
+
+
+    /* ==================== V2.1 : VERRE, PROFONDEUR, VAGUES ANIMÉES ==================== */
+    /* Inspiration : panneaux de verre arrondis, halos lumineux, pilules, orbe central (maquette UI/UX fournie). */
+    /* Le ruban qui tourne est remplacé par des vagues dégradées bleu -> cyan -> vert qui ondulent (translateX, GPU). */
+    .bg-waves { position: absolute; left: 0; bottom: 0; width: 200%; height: 62vh; min-height: 360px; opacity: 0.16; transform: translateZ(0); }
+    .dark .bg-waves { opacity: 0.2; }
+    .bg-wave { will-change: transform; }
+    .bg-wave-1 { animation: waveX 38s linear infinite; }
+    .bg-wave-2 { animation: waveX 56s linear infinite reverse; opacity: 0.55; }
+    .bg-wave-3 { animation: waveX 28s linear infinite; opacity: 0.9; }
+    @keyframes waveX { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .bg-wave { animation: none; } }
+
+    /* Cartes en verre profond : fond translucide, flou, reflet interne, ombres en couches */
+    :root {
+      --glass: rgba(255,255,255,0.72);
+      --glass-edge: rgba(255,255,255,0.9);
+      --depth: 0 1px 0 var(--glass-edge) inset, 0 -1px 0 rgba(11,95,255,0.06) inset, 0 2px 4px rgba(10,31,68,0.04), 0 14px 30px -10px rgba(10,31,68,0.16), 0 40px 70px -30px rgba(11,95,255,0.28);
     }
-    /* Pas de rotation si l'utilisateur réduit les animations : le logo reste visible, immobile. */
-    @media (prefers-reduced-motion: reduce) { .bg-logo, .aurora-4 { animation: none; } }
+    .dark {
+      --glass: rgba(10,31,68,0.55);
+      --glass-edge: rgba(255,255,255,0.14);
+      --depth: 0 1px 0 var(--glass-edge) inset, 0 -24px 40px -24px rgba(0,209,255,0.08) inset, 0 2px 4px rgba(0,0,0,0.3), 0 18px 40px -12px rgba(0,0,0,0.6), 0 50px 90px -35px rgba(11,95,255,0.5);
+    }
+    .card { background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: var(--depth);
+      border-color: color-mix(in srgb, var(--glass-edge) 60%, var(--border)); border-radius: 24px; transform-style: preserve-3d; }
+    .card:hover { transform: translateY(-6px) perspective(900px) rotateX(1.5deg); box-shadow: var(--depth), 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+    .step-card { box-shadow: var(--depth); border-radius: 24px; }
+    .card.bento-feature { background: linear-gradient(150deg, #0B2F6E 0%, #0A1F44 55%, #06132B 100%); box-shadow: var(--depth), 0 0 60px -10px rgba(11,95,255,0.45); }
+    .card.bento-feature::before { background: radial-gradient(closest-side, rgba(0,209,255,0.4), transparent); }
+
+    /* Cadre « fenêtre » : grands panneaux en verre pour les blocs d'accroche */
+    .glass-frame, .hero-panel, .code-editor, .offer-panel, .site-nav { box-shadow: var(--depth); }
+    .code-editor { border-radius: 24px; background: linear-gradient(160deg, rgba(10,31,68,0.92), rgba(6,19,43,0.96)); border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 40px 80px -24px rgba(11,95,255,0.55), 0 0 0 6px rgba(255,255,255,0.04); }
+    .site-nav { background: color-mix(in srgb, var(--glass) 100%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-color: var(--glass-edge); }
+    .site-nav.nav-scrolled { background: var(--glass); }
+    .nav-more-panel { border-radius: 20px; background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: var(--depth); border-top-width: 1px; }
+    .offer-panel { border-radius: 28px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-top-width: 1px; }
+    .chip { border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-left-width: 1px; box-shadow: var(--depth); }
+    .section-deep { box-shadow: 0 -1px 0 rgba(255,255,255,0.08) inset; }
+    .quote-input { border-radius: 14px; background: color-mix(in srgb, var(--card) 70%, transparent); }
+
+    /* Bordure lumineuse tournante sur les cartes au survol (@property : repli statique si non supporté) */
+    @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    @media (hover: hover) and (pointer: fine) {
+      .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+        background: conic-gradient(from var(--ang), transparent 0 55%, #0B5FFF, #00D1FF, #00C896, transparent 90%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spinAng 4s linear infinite; }
+      .card:hover::before { opacity: 1; }
+      .card.bento-feature::before { inset: 0; z-index: 1; height: auto; background: conic-gradient(from var(--ang), transparent 0 55%, #0B5FFF, #00D1FF, #00C896, transparent 90%); }
+    }
+    @keyframes spinAng { to { --ang: 360deg; } }
+
+    /* Orbe central lumineux dans le hero (sphère en dégradé de marque, halo, flottement) */
+    .hero-orb { position: absolute; right: 8%; top: 14%; width: 150px; height: 150px; pointer-events: none; z-index: 0; }
+    .hero-orb i { position: absolute; inset: 0; border-radius: 50%; animation: orbFloat 7s ease-in-out infinite;
+      background: radial-gradient(circle at 32% 28%, #fff 0%, #7FE7FF 14%, #00D1FF 34%, #0B5FFF 66%, #0A1F44 100%);
+      box-shadow: 0 0 40px 6px rgba(0,209,255,0.45), 0 0 120px 40px rgba(11,95,255,0.35), inset -12px -16px 30px rgba(10,31,68,0.55); }
+    .hero-orb::after { content: ""; position: absolute; inset: -30px; border-radius: 50%; border: 1px solid rgba(0,209,255,0.3); animation: orbRing 5s ease-in-out infinite; }
+    @keyframes orbFloat { 50% { transform: translateY(-16px) scale(1.04); } }
+    @keyframes orbRing { 0% { transform: scale(0.85); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+    @media (max-width: 1023px) { .hero-orb { width: 84px; height: 84px; right: 6%; top: 11%; } }
+    @media (prefers-reduced-motion: reduce) { .hero-orb i, .hero-orb::after, .card::before { animation: none; } }
+
+    /* Dynamisme : titres, chiffres, icônes */
+    .icon-tile { box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 8px 18px -8px rgba(11,95,255,0.5); }
+    .card:hover .icon-tile { transform: rotate(-6deg) scale(1.08); }
+    .hero-stats [data-count] { background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .dark .hero-stats [data-count] { background-image: linear-gradient(90deg, #00D1FF, #00C896); }
+    .marquee-track li { font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700; }
+    .reveal { transform: translateY(32px) scale(0.98); transition: opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { transform: none; } .card:hover { transform: none; } }

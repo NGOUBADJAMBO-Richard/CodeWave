@@ -276,8 +276,12 @@ function ensureBackgroundFx() {
     <div class="aurora aurora-2"></div>
     <div class="aurora aurora-3"></div>
     <div class="aurora aurora-4"></div>
-    <img class="bg-logo bg-logo-1" src="./assets/images/logo/mgn-v2-symbol-light-720.webp" alt="" width="720" height="341" decoding="async" />
-    <img class="bg-logo bg-logo-2" src="./assets/images/logo/mgn-v2-symbol-light-720.webp" alt="" width="720" height="341" decoding="async" />
+    <svg class="bg-waves" viewBox="0 0 2880 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="bgw" x1="0" x2="1"><stop offset="0" stop-color="#0B5FFF"/><stop offset="0.55" stop-color="#00D1FF"/><stop offset="1" stop-color="#00C896"/></linearGradient></defs>
+      <g class="bg-wave bg-wave-1"><path d="M0,520 C240,420 480,620 720,520 C960,420 1200,620 1440,520 C1680,420 1920,620 2160,520 C2400,420 2640,620 2880,520 L2880,900 L0,900Z" fill="url(#bgw)"/></g>
+      <g class="bg-wave bg-wave-2"><path d="M0,600 C240,520 480,690 720,600 C960,510 1200,690 1440,600 C1680,520 1920,690 2160,600 C2400,510 2640,690 2880,600 L2880,900 L0,900Z" fill="url(#bgw)"/></g>
+      <g class="bg-wave bg-wave-3" fill="none" stroke="url(#bgw)" stroke-width="2"><path d="M0,470 C240,370 480,570 720,470 C960,370 1200,570 1440,470 C1680,370 1920,570 2160,470 C2400,370 2640,570 2880,470"/><path d="M0,500 C240,400 480,600 720,500 C960,400 1200,600 1440,500 C1680,400 1920,600 2160,500 C2400,400 2640,600 2880,500"/></g>
+    </svg>
     ${glyphs.map(([g, x, y], i) => `<span class="code-glyph" style="left:${x}%;top:${y}%;--g:${i}">${g.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`).join("")}
     <svg class="flow-waves" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       ${waves.map((d) => `<path class="flow-base" d="${d}"/>`).join("")}

@@ -392,6 +392,7 @@ function renderHome() {
     <section class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb" aria-hidden="true"><i></i></div>
       <div class="relative max-w-6xl mx-auto px-4 md:px-8 w-full">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="min-w-0">
