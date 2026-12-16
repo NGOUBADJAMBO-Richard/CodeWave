@@ -731,7 +731,7 @@ function renderMentionsLegales() {
               "Site web",
               '<a href="https://ngoubadjambo-richard.github.io/CodeWave/" target="_blank" rel="noopener noreferrer" class="text-blue-500">https://ngoubadjambo-richard.github.io/CodeWave/</a>',
             ],
-            ["Directeur de publication", "M.G.N"],
+            ["Directeur de publication", "Richard NGOUBADJAMBO"],
           ]
             .map(
               ([k, v]) => `
