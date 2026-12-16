@@ -18,7 +18,9 @@ const pageFileMap = {
 
 function getCurrentFileName() {
   const file = window.location.pathname.split("/").pop().toLowerCase();
-  return file || "index.html";
+  if (!file) return "index.html";
+  // GitHub Pages sert aussi /services sans extension : on la rétablit pour retrouver la bonne page.
+  return file.includes(".") ? file : `${file}.html`;
 }
 
 function getCurrentPageFromPath() {
