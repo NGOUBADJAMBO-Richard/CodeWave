@@ -165,6 +165,7 @@ function renderFooter() {
 
   return `
   <footer class="site-footer wave-edge-top" style="margin-top:${["home", "contact"].includes(state.page) ? "-56px" : "6rem"}">
+    <div class="hero-orb orb-sm orb-r2" aria-hidden="true"><i></i></div>
     ${waveSVG("#00D1FF")}
     <svg class="flow-waves" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path class="flow-pulse flow-pulse-2" d="M-100,120 C200,40 420,220 720,110 C1020,20 1220,220 1540,100"/></svg>
 
@@ -470,6 +471,8 @@ function renderHome() {
 
     <!-- MÉTHODE (section sombre) -->
     <section class="section-deep wave-edges pt-28 pb-28">
+      <div class="hero-orb orb-sm orb-l" aria-hidden="true"><i></i></div>
+      <div class="hero-orb orb-sm orb-r2" aria-hidden="true"><i></i></div>
       ${waveSVG("#00D1FF")}
       <svg class="flow-waves" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path class="flow-pulse flow-pulse-1" d="M-100,160 C200,40 420,280 720,150 C1020,20 1220,280 1540,140"/><path class="flow-pulse flow-pulse-3" d="M-100,460 C220,340 440,580 740,450 C1040,320 1240,580 1540,440"/></svg>
       <div class="relative max-w-6xl mx-auto px-4 md:px-8">
@@ -527,6 +530,8 @@ function renderHome() {
 
     <!-- CTA BANNER -->
     <section class="py-20 text-center relative overflow-hidden cta-animated">
+      <div class="hero-orb orb-sm orb-l" aria-hidden="true"><i></i></div>
+      <div class="hero-orb orb-sm orb-r2" aria-hidden="true"><i></i></div>
       ${waveSVG("white")}
       <div class="relative max-w-2xl mx-auto px-4">
         <h2 class="font-display font-700 text-white mb-4 reveal" style="font-size:clamp(1.8rem,4vw,2.8rem)">${state.lang === "fr" ? "Prêt à transformer votre présence digitale ?" : "Ready to transform your digital presence?"}</h2>
@@ -946,6 +951,7 @@ function renderAbout() {
     <section class="page-hero relative overflow-hidden pt-32 pb-24 mb-12">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb orb-page" aria-hidden="true"><i></i></div>
     <div class="relative max-w-6xl mx-auto px-4 md:px-8">
       <div class="grid md:grid-cols-2 gap-16 items-center">
         <!-- Left: Text -->
@@ -1169,6 +1175,7 @@ function renderContact() {
     <section class="page-hero relative overflow-hidden pt-32 pb-28">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb orb-page" aria-hidden="true"><i></i></div>
     <div class="relative max-w-6xl mx-auto px-4 md:px-8">
       <div class="grid md:grid-cols-2 gap-16">
         <!-- Left: Info -->

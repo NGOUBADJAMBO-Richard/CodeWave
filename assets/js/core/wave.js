@@ -60,6 +60,7 @@ function renderPageHero({ label, title, sub, center = false, actions = "", facts
     <section class="page-hero relative overflow-hidden pt-32 pb-24 mb-12">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb orb-page" aria-hidden="true"><i></i></div>
       <div class="relative max-w-6xl mx-auto px-4 md:px-8 ${hasPanel ? "grid lg:grid-cols-12 gap-12 items-center" : ""} ${align ? "text-center" : ""}">
         <div class="${hasPanel ? "lg:col-span-7 min-w-0" : ""}">
           <p class="section-label mb-4">${label}</p>

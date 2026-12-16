@@ -22,6 +22,7 @@ function renderPortfolioDetail(projectId) {
     <section class="page-hero relative overflow-hidden pt-32 pb-24 mb-12" style="--project:${p.color}">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb orb-page" aria-hidden="true"><i></i></div>
       <div class="relative max-w-6xl mx-auto px-4 md:px-8 grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 min-w-0">
           <nav aria-label="${isEn ? "Breadcrumb" : "Fil d'Ariane"}" class="flex flex-wrap items-center gap-2 text-sm mb-6" style="color:var(--muted)">
@@ -630,6 +631,7 @@ function legalLayout(
     <section class="page-hero relative overflow-hidden mb-12">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb orb-page" aria-hidden="true"><i></i></div>
       <div class="relative max-w-6xl mx-auto px-4 md:px-8 pt-32 pb-24">
         <nav aria-label="Fil d'Ariane" class="flex items-center gap-2 text-sm mb-6" style="color:var(--muted)">
           <button onclick="navigate('home')" class="hover:text-blue-500 transition-colors">Accueil</button>
