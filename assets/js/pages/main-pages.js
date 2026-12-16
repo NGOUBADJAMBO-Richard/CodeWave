@@ -60,8 +60,8 @@ function renderNav() {
 
       <div class="flex items-center gap-2">
         <div class="lang-switch" role="group" aria-label="${fr ? "Langue" : "Language"}">
-          <button id="lang-fr" onclick="setLang('fr')" lang="fr" aria-label="Français" aria-pressed="${fr}" class="${fr ? "is-active" : ""}">FR</button>
-          <button id="lang-en" onclick="setLang('en')" lang="en" aria-label="English" aria-pressed="${!fr}" class="${!fr ? "is-active" : ""}">EN</button>
+          <button id="lang-fr" onclick="setLang('fr')" lang="fr" aria-label="FR, Français" aria-pressed="${fr}" class="${fr ? "is-active" : ""}">FR</button>
+          <button id="lang-en" onclick="setLang('en')" lang="en" aria-label="EN, English" aria-pressed="${!fr}" class="${!fr ? "is-active" : ""}">EN</button>
         </div>
         <button id="theme-toggle" onclick="toggleTheme()" class="nav-icon-btn" aria-label="${isDark ? (fr ? "Passer en mode clair" : "Switch to light mode") : fr ? "Passer en mode sombre" : "Switch to dark mode"}">
           ${isDark ? `<svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>` : `<svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`}

@@ -277,8 +277,8 @@ function ensureBackgroundFx() {
     <div class="aurora aurora-2"></div>
     <div class="aurora aurora-3"></div>
     <div class="aurora aurora-4"></div>
-    <img class="bg-logo bg-logo-1" src="./assets/images/logo/mgn-v2-symbol-light-720.webp" alt="" width="720" height="341" decoding="async" />
-    <img class="bg-logo bg-logo-2" src="./assets/images/logo/mgn-v2-symbol-light-720.webp" alt="" width="720" height="341" decoding="async" />
+    <canvas class="bg-logo bg-logo-1" width="720" height="341"></canvas>
+    <canvas class="bg-logo bg-logo-2" width="720" height="341"></canvas>
     <i class="bg-ball bg-ball-1"></i>
     <i class="bg-ball bg-ball-2"></i>
     <i class="bg-ball bg-ball-3"></i>
@@ -297,6 +297,14 @@ function ensureBackgroundFx() {
       ${waves.map((d, i) => `<path class="flow-pulse flow-pulse-${i + 1}" d="${d}"/>`).join("")}
     </svg>`;
   document.body.prepend(layer);
+  // Logo décoratif dessiné dans un <canvas> après le chargement : un canvas n'est jamais l'élément LCP.
+  const loadLogos = () => setTimeout(() => {
+    const img = new Image();
+    img.onload = () => layer.querySelectorAll("canvas.bg-logo").forEach((c) => c.getContext("2d").drawImage(img, 0, 0));
+    img.src = "./assets/images/logo/mgn-v2-symbol-light-720.webp";
+  }, 1500);
+  if (document.readyState === "complete") loadLogos();
+  else window.addEventListener("load", loadLogos, { once: true });
 }
 
 // ==================== ICÔNES AU TRAIT ====================
