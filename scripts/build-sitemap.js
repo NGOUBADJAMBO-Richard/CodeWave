@@ -11,7 +11,7 @@ const SITE_URL = "https://ngoubadjambo-richard.github.io/CodeWave/";
 const PAGES = [
   "index.html", "services.html", "formations.html", "portfolio.html", "blog.html", "careers.html",
   "about.html", "partnership.html", "contact.html", "social.html", "sitemap.html",
-  "legal.html", "privacy.html", "cgv.html",
+  "legal.html", "privacy.html", "cgv.html", "cgu.html",
 ];
 const DETAILS = [
   { file: "assets/js/data/content-portfolio.js", symbol: "portfolioDetails", page: "portfolio.html", param: "projet" },

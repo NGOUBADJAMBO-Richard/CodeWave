@@ -35,8 +35,8 @@ function renderNav() {
   <nav class="site-nav fixed top-3 left-0 right-0 z-50 mx-3 md:mx-auto md:max-w-6xl" aria-label="${fr ? "Navigation principale" : "Main navigation"}">
     <div class="px-3 md:px-5 py-2.5 flex items-center justify-between gap-3">
       <button onclick="navigate('home')" class="nav-brand shrink-0" aria-label="${fr ? "Retour à l'accueil" : "Back to home page"}">
-        <img src="./assets/images/logo/mgn-codewave-mark.svg" alt="" width="40" height="40" class="h-10 w-10" />
-        <span class="nav-wordmark"><strong>CodeWave</strong><span class="nav-tag">// studio digital</span></span>
+        <img src="./assets/images/logo/mgn-v2-symbol-${isDark ? "dark" : "light"}-96.webp" alt="" width="64" height="30" class="nav-logo" />
+        <span class="nav-wordmark"><strong>M.G.N <em>CodeWave</em></strong><span class="nav-tag">Solutions Digitales</span></span>
       </button>
 
       <div class="hidden lg:flex items-center gap-0.5">
@@ -78,9 +78,9 @@ function renderNav() {
     state.mobileMenuOpen
       ? `
   <div id="mobile-menu" class="mobile-menu lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-    ${waveSVG("#60A5FA")}
+    ${waveSVG("#00D1FF")}
     <div class="relative flex flex-col h-full px-6 pt-28 pb-8 max-w-lg mx-auto">
-      <p class="section-label mb-6" style="color:#60A5FA">navigation</p>
+      <p class="section-label mb-6" style="color:#00D1FF">navigation</p>
       <ul class="space-y-1">
         ${allMobile
           .map(
@@ -165,7 +165,8 @@ function renderFooter() {
 
   return `
   <footer class="site-footer wave-edge-top" style="margin-top:${["home", "contact"].includes(state.page) ? "-56px" : "6rem"}">
-    ${waveSVG("#60A5FA")}
+    <div class="hero-orb orb-sm orb-r2" aria-hidden="true"><i></i></div>
+    ${waveSVG("#00D1FF")}
     <svg class="flow-waves" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path class="flow-pulse flow-pulse-2" d="M-100,120 C200,40 420,220 720,110 C1020,20 1220,220 1540,100"/></svg>
 
     <div class="relative max-w-6xl mx-auto px-4 md:px-8 pt-28">
@@ -176,7 +177,7 @@ function renderFooter() {
       <!-- Accroche + appel à l'action (l'accueil a déjà son propre bandeau) -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 mb-14" style="border-bottom:1px solid rgba(255,255,255,0.08)">
         <div>
-          <p class="section-label mb-4" style="color:#60A5FA">${isEn ? "next project" : "prochain projet"}</p>
+          <p class="section-label mb-4" style="color:#00D1FF">${isEn ? "next project" : "prochain projet"}</p>
           <p class="font-display font-700 text-white leading-tight" style="font-size:clamp(1.9rem,4vw,3rem)">${isEn ? "Bring your ideas" : "Donnez vie"}<br><span class="text-gradient-light">${isEn ? "to life." : "à vos idées."}</span></p>
         </div>
         <div class="flex flex-wrap gap-3">
@@ -190,10 +191,10 @@ function renderFooter() {
         <!-- Marque + statut façon terminal -->
         <div class="lg:col-span-4 space-y-6">
           <div class="flex items-center gap-3">
-            <img src="./assets/images/logo/mgn-codewave-mark.svg" alt="Logo M.G.N CodeWave" width="48" height="48" loading="lazy" class="h-12 w-12" />
+            <img src="./assets/images/logo/mgn-v2-symbol-dark-96.webp" alt="Logo M.G.N CodeWave" width="96" height="45" loading="lazy" class="footer-logo" />
             <div>
               <p class="font-display font-700 text-white">M.G.N CodeWave</p>
-              <p class="footer-mono">// ${isEn ? "digital studio" : "studio digital"}</p>
+              <p class="footer-mono">${isEn ? "Digital Solutions" : "Solutions Digitales"}</p>
             </div>
           </div>
           <p class="text-sm leading-relaxed max-w-xs" style="color:#94a3b8">${t.tagline}</p>
@@ -225,6 +226,7 @@ function renderFooter() {
             ["legal", isEn ? "Legal notice" : "Mentions légales"],
             ["privacy", isEn ? "Privacy" : "Confidentialité"],
             ["cgv", isEn ? "Terms of sale" : "CGV"],
+            ["cgu", isEn ? "Terms of use" : "CGU"],
             ["sitemap", isEn ? "Sitemap" : "Plan du site"],
           ], "footer-col-wide")}
         </div>
@@ -326,7 +328,7 @@ function renderServicesBento({ st, isEn, arrow, rail = false, headingTag = "h3" 
               <p class="text-sm md:text-base leading-relaxed mb-8" style="color:#cbd5e1">${s.desc}</p>
               <div class="mt-auto pt-5" style="border-top:1px solid rgba(255,255,255,0.1)">
                 ${detail(s.offerId, true)}
-                <p class="mt-3 text-xs" style="color:#93C5FD">${isEn ? "Free quote within 24h" : "Devis gratuit sous 24 h"}</p>
+                <p class="mt-3 text-xs" style="color:#7FE7FF">${isEn ? "Free quote within 24h" : "Devis gratuit sous 24 h"}</p>
               </div>
             </div>
             <div class="bento-visual hidden md:block" aria-hidden="true">
@@ -357,7 +359,7 @@ function renderServicesBento({ st, isEn, arrow, rail = false, headingTag = "h3" 
           <span class="bento-cta-num" aria-hidden="true">+</span>
           <div class="relative">
             <p class="font-display font-700 text-2xl text-white leading-tight mb-2">${isEn ? "Something specific in mind?" : "Un besoin sur mesure&nbsp;?"}</p>
-            <p class="text-sm mb-6" style="color:#DBEAFE">${isEn ? "Tell us about it: free quote within 24h, no commitment." : "Décrivez-le-nous&nbsp;: devis gratuit sous 24&nbsp;h, sans engagement."}</p>
+            <p class="text-sm mb-6" style="color:#E0F7FF">${isEn ? "Tell us about it: free quote within 24h, no commitment." : "Décrivez-le-nous&nbsp;: devis gratuit sous 24&nbsp;h, sans engagement."}</p>
             <span class="inline-flex items-center gap-2 font-display font-700 text-sm uppercase tracking-wider text-white">${isEn ? "Let's talk" : "Parlons-en"} <span class="transition-transform group-hover:translate-x-1">${arrow}</span></span>
           </div>
         </a>
@@ -392,13 +394,14 @@ function renderHome() {
     <section class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb" aria-hidden="true"><i></i></div>
       <div class="relative max-w-6xl mx-auto px-4 md:px-8 w-full">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="min-w-0">
             <p class="section-label mb-5">${ht.label}</p>
             <h1 class="font-display font-700 leading-none mb-6" style="font-size:clamp(2.75rem,5.2vw,4.75rem); color:var(--fg)">
               ${headlineLines.map((line, i) => wordSpans(line, i * 2)).join("<br>")}<br>
-              <span class="hero-accent">${wordSpans(accentLine, headlineLines.length * 2, "text-gradient")}<svg class="hero-underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3,16 C50,4 100,22 150,12 C200,2 250,20 297,8" fill="none" stroke="#0062E6" stroke-width="5" stroke-linecap="round"/></svg></span>
+              <span class="hero-accent">${wordSpans(accentLine, headlineLines.length * 2, "text-gradient")}<svg class="hero-underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3,16 C50,4 100,22 150,12 C200,2 250,20 297,8" fill="none" stroke="#00D1FF" stroke-width="5" stroke-linecap="round"/></svg></span>
             </h1>
             <p class="text-base md:text-lg leading-relaxed mb-4 max-w-lg" style="color:var(--muted)">${ht.sub}</p>
             <p class="brand-promise mb-8">${ht.promise}</p>
@@ -425,12 +428,12 @@ function renderHome() {
               <div class="p-3 space-y-2">
                 <div class="mx-auto" style="width:40px;height:4px;background:var(--border);border-radius:2px"></div>
                 <div class="p-3 text-center" style="background:rgba(16,185,129,0.12)">
-                  <div class="mx-auto mb-1 flex items-center justify-center" style="width:28px;height:28px;border-radius:50%;background:#10b981;color:white">${lineIcon("check", 16)}</div>
+                  <div class="mx-auto mb-1 flex items-center justify-center" style="width:28px;height:28px;border-radius:50%;background:#00C896;color:white">${lineIcon("check", 16)}</div>
                   <div class="text-[10px] font-display font-700" style="color:var(--fg)">Mobile Money</div>
                 </div>
                 <div class="mock-line" style="width:85%"></div>
                 <div class="mock-line" style="width:60%"></div>
-                <div style="height:22px;background:linear-gradient(135deg,#004AAD,#0062E6)"></div>
+                <div style="height:22px;background:linear-gradient(135deg,#0A1F44,#0B5FFF)"></div>
               </div>
             </div>
             <div class="chip absolute -left-6 top-0 float-a">${lineIcon(chipIcons[0], 16)}${ht.chips[0]}</div>
@@ -449,8 +452,8 @@ function renderHome() {
     <section class="section-deep py-5" aria-label="${ht.techLabel}">
       <div class="marquee">
         <ul class="marquee-track">
-          ${techs.map((t) => `<li>${t}<span aria-hidden="true" style="color:#0062E6;margin-left:28px">◆</span></li>`).join("")}
-          ${techs.map((t) => `<li aria-hidden="true">${t}<span style="color:#0062E6;margin-left:28px">◆</span></li>`).join("")}
+          ${techs.map((t) => `<li>${t}<span aria-hidden="true" style="color:#00D1FF;margin-left:28px">◆</span></li>`).join("")}
+          ${techs.map((t) => `<li aria-hidden="true">${t}<span style="color:#00D1FF;margin-left:28px">◆</span></li>`).join("")}
         </ul>
       </div>
     </section>
@@ -469,7 +472,9 @@ function renderHome() {
 
     <!-- MÉTHODE (section sombre) -->
     <section class="section-deep wave-edges pt-28 pb-28">
-      ${waveSVG("#60A5FA")}
+      <div class="hero-orb orb-sm orb-r1" aria-hidden="true"><i></i></div>
+      <div class="hero-orb orb-sm orb-r2" aria-hidden="true"><i></i></div>
+      ${waveSVG("#00D1FF")}
       <svg class="flow-waves" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice"><path class="flow-pulse flow-pulse-1" d="M-100,160 C200,40 420,280 720,150 C1020,20 1220,280 1540,140"/><path class="flow-pulse flow-pulse-3" d="M-100,460 C220,340 440,580 740,450 C1040,320 1240,580 1540,440"/></svg>
       <div class="relative max-w-6xl mx-auto px-4 md:px-8">
         ${sectionHead({
@@ -486,7 +491,7 @@ function renderHome() {
           <li class="step-card p-6 reveal" style="transition-delay:${i * 90}ms">
             <div class="flex items-center justify-between mb-6">
               <span class="step-num" aria-hidden="true">0${i + 1}</span>
-              <span style="color:#60A5FA">${lineIcon(step.icon, 28)}</span>
+              <span style="color:#00D1FF">${lineIcon(step.icon, 28)}</span>
             </div>
             <h3 class="font-display font-700 text-lg mb-2 text-white">${step.title}</h3>
             <p class="step-cmd mb-3"><span aria-hidden="true">$ </span>${["devis --gratuit", "design --maquette", "npm run build", "git push --prod"][i]}</p>
@@ -526,12 +531,14 @@ function renderHome() {
 
     <!-- CTA BANNER -->
     <section class="py-20 text-center relative overflow-hidden cta-animated">
+      <div class="hero-orb orb-sm orb-l" aria-hidden="true"><i></i></div>
+      <div class="hero-orb orb-sm orb-r2" aria-hidden="true"><i></i></div>
       ${waveSVG("white")}
       <div class="relative max-w-2xl mx-auto px-4">
         <h2 class="font-display font-700 text-white mb-4 reveal" style="font-size:clamp(1.8rem,4vw,2.8rem)">${state.lang === "fr" ? "Prêt à transformer votre présence digitale ?" : "Ready to transform your digital presence?"}</h2>
         <p class="text-blue-100 mb-8 reveal">${state.lang === "fr" ? "Discutons de votre projet — réponse sous 24h garantie." : "Let's discuss your project — response within 24h guaranteed."}</p>
         <div class="flex flex-wrap gap-3 justify-center reveal">
-          <button onclick="navigate('contact')" class="btn-primary" style="background:white;color:#004AAD;border-color:white">${state.lang === "fr" ? "Demander un devis gratuit" : "Request a Free Quote"}</button>
+          <button onclick="navigate('contact')" class="btn-primary" style="background:white;color:#0B5FFF;border-color:white">${state.lang === "fr" ? "Demander un devis gratuit" : "Request a Free Quote"}</button>
           <a href="https://wa.me/24166198918" target="_blank" rel="noopener noreferrer" class="btn-outline" style="border-color:rgba(255,255,255,0.5);color:white">WhatsApp →</a>
         </div>
       </div>
@@ -598,7 +605,7 @@ function renderServices() {
               <p class="font-display font-700 text-lg mb-1" style="color:var(--fg)">${pkg.name}</p>
               <p class="text-xs uppercase tracking-wider mb-4" style="color:var(--muted)">${pkg.posts}</p>
               <ul class="space-y-2 mb-6">
-                ${pkg.items.map((item) => `<li class="flex items-center gap-2 text-sm" style="color:var(--muted)"><span aria-hidden="true" style="color:#10b981">✓</span>${item}</li>`).join("")}
+                ${pkg.items.map((item) => `<li class="flex items-center gap-2 text-sm" style="color:var(--muted)"><span aria-hidden="true" style="color:#00C896">✓</span>${item}</li>`).join("")}
               </ul>
               <div style="border-top:1px solid var(--border)" class="pt-4">
                 <p class="text-sm" style="color:var(--muted)">${state.lang === "fr" ? "Engagement mensuel, sans durée minimale" : "Monthly, no minimum commitment"}</p>
@@ -796,10 +803,10 @@ function renderPortfolio() {
       ${filtered.length === 0 ? `<div class="text-center py-16" style="color:var(--muted)">${state.lang === "fr" ? "Aucun projet dans cette catégorie." : "No projects in this category."}</div>` : ""}
 
       <!-- CTA -->
-      <div class="mt-16 p-8 text-center" style="background:linear-gradient(135deg,#004AAD,#0062E6)">
+      <div class="mt-16 p-8 text-center" style="background:linear-gradient(135deg,#0A1F44,#0B5FFF)">
         <h3 class="font-display font-700 text-white text-2xl mb-3">${state.lang === "fr" ? "Votre Projet Sera Le Prochain !" : "Your Project Is Next!"}</h3>
         <p class="text-blue-100 mb-6">${state.lang === "fr" ? "Discutons de votre idée et créons ensemble quelque chose d'extraordinaire." : "Let's discuss your idea and create something extraordinary together."}</p>
-        <button onclick="navigate('contact')" class="btn-primary" style="background:white;color:#004AAD;border-color:white">${t.cta}</button>
+        <button onclick="navigate('contact')" class="btn-primary" style="background:white;color:#0B5FFF;border-color:white">${t.cta}</button>
       </div>
     </div>
   </div>`;
@@ -814,7 +821,7 @@ function setPortfolioFilter(f) {
 // Couverture d'article générée : dégradé propre à la thématique, ondes de la charte, numéro de l'article.
 // Purement décorative (aria-hidden) : le titre et la thématique sont donnés en texte à côté.
 const ARTICLE_COVER_THEMES = {
-  Conseils: ["#003A8C", "#0062E6"],
+  Conseils: ["#003A8C", "#00D1FF"],
   Tutoriels: ["#0B5E57", "#0F9E8E"],
   Actualités: ["#8A2E0C", "#D9570F"],
   Entrepreneuriat: ["#4C1D95", "#7C3AED"],
@@ -871,7 +878,7 @@ function renderBlog() {
           <div class="md:w-2/5 min-h-[14rem] relative overflow-hidden">
             ${articleCover(featured, true)}
             <div class="absolute top-4 left-4">
-              <span class="badge" style="background:white;color:#004AAD">${state.lang === "fr" ? "Article à la une" : "Featured"}</span>
+              <span class="badge" style="background:white;color:#0B5FFF">${state.lang === "fr" ? "Article à la une" : "Featured"}</span>
             </div>
           </div>
           <div class="p-6 md:p-8 md:w-3/5 flex flex-col justify-center">
@@ -945,6 +952,7 @@ function renderAbout() {
     <section class="page-hero relative overflow-hidden pt-32 pb-24 mb-12">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb orb-page" aria-hidden="true"><i></i></div>
     <div class="relative max-w-6xl mx-auto px-4 md:px-8">
       <div class="grid md:grid-cols-2 gap-16 items-center">
         <!-- Left: Text -->
@@ -975,12 +983,12 @@ function renderAbout() {
                   <source srcset="./assets/images/MGN-Richard.webp" type="image/webp" />
                   <img
                     src="./assets/images/MGN-Richard.jpg"
-                    alt="Portrait de M.G.N A. Richard"
+                    alt="Portrait de Richard NGOUBADJAMBO, fondateur de M.G.N CodeWave"
                     width="750"
-                    height="1125"
+                    height="865"
                     loading="lazy"
                     decoding="async"
-                    class="w-full aspect-[2/3] max-h-[560px] object-cover object-center"
+                    class="w-full aspect-[6/7] max-h-[560px] object-cover object-top"
                   />
                 </picture>
               </div>
@@ -990,7 +998,7 @@ function renderAbout() {
                 <p class="leading-relaxed" style="color:var(--muted)">${t.visionary_desc}</p>
               </div>
             </div>
-            <div class="absolute -bottom-2 left-6 right-6 h-1" style="background:linear-gradient(90deg,#004AAD,transparent)"></div>
+            <div class="absolute -bottom-2 left-6 right-6 h-1" style="background:linear-gradient(90deg,#0B5FFF,transparent)"></div>
           </div>
         </div>
       </div>
@@ -1045,7 +1053,7 @@ function renderAbout() {
               ([year, desc, bg]) => `
             <div class="flex gap-4 items-start">
               <div class="w-16 text-right flex-shrink-0"><span class="font-display font-700 text-sm" style="color:var(--primary-fg)">${year}</span></div>
-              <div class="w-3 h-3 mt-1 flex-shrink-0 rounded-full ${bg}" style="background:#004AAD"></div>
+              <div class="w-3 h-3 mt-1 flex-shrink-0 rounded-full ${bg}" style="background:#0B5FFF"></div>
               <p class="text-sm" style="color:var(--muted)">${desc}</p>
             </div>
           `,
@@ -1101,7 +1109,7 @@ function renderPartnership() {
       </div>
 
       <!-- Profiles Section -->
-      <div class="mb-20" style="background:linear-gradient(135deg, var(--card) 0%, rgba(0,74,173,0.04) 100%); border:1px solid var(--border); padding:3rem; border-radius:8px;">
+      <div class="mb-20" style="background:linear-gradient(135deg, var(--card) 0%, rgba(11,95,255,0.04) 100%); border:1px solid var(--border); padding:3rem; border-radius:8px;">
         ${sectionHead({ index: "02", label: state.lang === "fr" ? "Profils" : "Profiles", title: t.section2.title, lead: t.section2.intro })}
 
         <div class="grid md:grid-cols-2 gap-4">
@@ -1124,14 +1132,14 @@ function renderPartnership() {
 
         <div class="grid md:grid-cols-4 gap-6 relative">
           <!-- Connector line (hidden on mobile) -->
-          <div class="hidden md:block absolute top-20 left-0 right-0 h-1" style="background:linear-gradient(90deg, #004AAD 0%, #0062E6 50%, #8b5cf6 100%); transform:translateY(-50%);"></div>
+          <div class="hidden md:block absolute top-20 left-0 right-0 h-1" style="background:linear-gradient(90deg, #0B5FFF 0%, #00D1FF 50%, #8b5cf6 100%); transform:translateY(-50%);"></div>
 
           ${t.section3.steps
             .map(
               (step, idx) => `
             <div class="relative reveal">
               <div class="flex flex-col items-center">
-                <div class="w-16 h-16 flex items-center justify-center font-display font-700 text-xl text-white mb-4 relative z-10" style="background:#004AAD; border-radius:50%; border:4px solid ${isDark ? "#1e293b" : "#f4f3f3"}">
+                <div class="w-16 h-16 flex items-center justify-center font-display font-700 text-xl text-white mb-4 relative z-10" style="background:#0B5FFF; border-radius:50%; border:4px solid ${isDark ? "#1e293b" : "#f4f3f3"}">
                   ${step.num}
                 </div>
                 <div class="card p-6 text-center">
@@ -1147,10 +1155,10 @@ function renderPartnership() {
       </div>
 
       <!-- Final CTA -->
-      <div class="text-center card p-10" style="background:linear-gradient(135deg, #004AAD 0%, #0062E6 100%); color:white; border:none;">
+      <div class="text-center card p-10" style="background:linear-gradient(135deg, #0B5FFF 0%, #00D1FF 100%); color:white; border:none;">
         <h3 class="font-display font-700 text-2xl mb-4">Rejoignez notre équipe d'experts</h3>
         <p class="mb-6 text-white/90">Ensemble, créons l'impact numérique du futur au Gabon.</p>
-        <a href="https://docs.google.com/forms/d/1viH1bGb7YTWTVj-i2xGllViKp3JVFsvm9FJEGXAdSZU/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display font-700 text-lg px-8 py-3" style="background:white;color:#004AAD; border-radius:4px; text-decoration:none; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        <a href="https://docs.google.com/forms/d/1viH1bGb7YTWTVj-i2xGllViKp3JVFsvm9FJEGXAdSZU/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display font-700 text-lg px-8 py-3" style="background:white;color:#0B5FFF; border-radius:4px; text-decoration:none; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
           Candidater maintenant
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </a>
@@ -1168,6 +1176,7 @@ function renderContact() {
     <section class="page-hero relative overflow-hidden pt-32 pb-28">
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orb orb-page" aria-hidden="true"><i></i></div>
     <div class="relative max-w-6xl mx-auto px-4 md:px-8">
       <div class="grid md:grid-cols-2 gap-16">
         <!-- Left: Info -->
@@ -1187,7 +1196,7 @@ function renderContact() {
               </div>
             </a>
             <div class="flex items-center gap-4 card p-4">
-              <div class="w-10 h-10 flex items-center justify-center" style="background:rgba(0,74,173,0.08); color:var(--primary-fg)">
+              <div class="w-10 h-10 flex items-center justify-center" style="background:rgba(11,95,255,0.08); color:var(--primary-fg)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div>
@@ -1196,7 +1205,7 @@ function renderContact() {
               </div>
             </div>
             <div class="flex items-center gap-4 card p-4">
-              <div class="w-10 h-10 flex items-center justify-center" style="background:rgba(0,74,173,0.08); color:var(--primary-fg)">
+              <div class="w-10 h-10 flex items-center justify-center" style="background:rgba(11,95,255,0.08); color:var(--primary-fg)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
               <div>
