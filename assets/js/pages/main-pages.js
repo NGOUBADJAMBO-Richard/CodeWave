@@ -382,11 +382,6 @@ function renderHome() {
   const accentLine = headlineLines.pop();
   const chipIcons = ["clock", "wallet", "tag"];
   const techs = ["React", "Flutter", "Node.js", "MongoDB", "WordPress", "Tailwind CSS", "SEO local", "Airtel Money", "Moov Money", "GitHub"];
-  const stats = [
-    [ht.stat1_n, ht.stat1_l],
-    [ht.stat2_n, ht.stat2_l],
-    [ht.stat3_n, ht.stat3_l],
-  ];
 
   return `
   <div class="page">
@@ -408,16 +403,6 @@ function renderHome() {
             <div class="hero-ctas flex flex-wrap gap-3">
               <button onclick="navigate('contact')" class="btn-primary">${ht.cta1} ${arrow}</button>
               <button onclick="navigate('portfolio')" class="btn-outline">${ht.cta2}</button>
-            </div>
-            <!-- Stats -->
-            <div class="hero-stats flex flex-wrap gap-x-8 gap-y-4 mt-12">
-              ${stats
-                .map(
-                  ([n, l], i) => `
-              ${i ? '<div aria-hidden="true" style="width:1px;background:var(--border)"></div>' : ""}
-              <div><p class="font-display font-700 text-3xl" style="color:var(--primary-fg)" data-count>${n}</p><p class="text-xs uppercase tracking-wider" style="color:var(--muted)">${l}</p></div>`,
-                )
-                .join("")}
             </div>
           </div>
 
@@ -768,15 +753,6 @@ function renderPortfolio() {
       ],
     })}
     <div class="max-w-6xl mx-auto px-4 md:px-8">
-
-      <!-- Stats bar -->
-      <div class="flex justify-center gap-8 mb-10 p-5 card">
-        <div class="text-center"><p class="font-display font-700 text-2xl" style="color:var(--primary-fg)">50+</p><p class="text-xs uppercase tracking-wider" style="color:var(--muted)">Projets</p></div>
-        <div style="width:1px;background:var(--border)"></div>
-        <div class="text-center"><p class="font-display font-700 text-2xl" style="color:var(--primary-fg)">20+</p><p class="text-xs uppercase tracking-wider" style="color:var(--muted)">${state.lang === "fr" ? "Clients" : "Clients"}</p></div>
-        <div style="width:1px;background:var(--border)"></div>
-        <div class="text-center"><p class="font-display font-700 text-2xl" style="color:var(--primary-fg)">100%</p><p class="text-xs uppercase tracking-wider" style="color:var(--muted)">${state.lang === "fr" ? "Satisfaction" : "Satisfaction"}</p></div>
-      </div>
 
       <!-- Filters -->
       <div class="flex flex-wrap gap-2 mb-10 justify-center">

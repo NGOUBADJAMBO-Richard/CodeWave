@@ -41,10 +41,6 @@ const portfolioDetails = {
       "Unifier 3 modules métiers distincts (e-commerce, livraison, location) dans une seule expérience mobile fluide, adaptée aux réalités de connectivité au Gabon.",
     challengeEn:
       "Unify 3 distinct business modules (e-commerce, delivery, rental) into a single smooth mobile experience, adapted to connectivity realities in Gabon.",
-    result:
-      "Application performante avec mode hors-ligne, temps de chargement < 2s, et adoption rapide par les premiers utilisateurs.",
-    resultEn:
-      "High-performance app with offline mode, loading time < 2s, and rapid adoption by early users.",
   },
   2: {
     title: "H2P Group",
@@ -82,10 +78,6 @@ const portfolioDetails = {
       "Créer une image de marque premium pour un cabinet RH naissant, tout en garantissant une lisibilité maximale des 6 offres de services très différentes.",
     challengeEn:
       "Create a premium brand image for a nascent HR firm, while ensuring maximum readability of the 6 very different service offerings.",
-    result:
-      "Site livré en 3 semaines avec 95+ score PageSpeed, design moderne distinguant H2P de tous les concurrents locaux.",
-    resultEn:
-      "Site delivered in 3 weeks with 95+ PageSpeed score, modern design setting H2P apart from all local competitors.",
   },
   3: {
     title: "MGN CodeWave",
@@ -123,10 +115,6 @@ const portfolioDetails = {
       "Créer une identité reconnaissable et mémorable qui allie technicité (dev) et créativité (design), positionnant CodeWave comme studio premium au Gabon.",
     challengeEn:
       "Create a recognizable and memorable identity that combines technical expertise (dev) and creativity (design), positioning CodeWave as a premium studio in Gabon.",
-    result:
-      "Système cohérent déployé sur tous les canaux, reconnaissance immédiate de la marque MGN CodeWave par les clients cibles.",
-    resultEn:
-      "Consistent system deployed across all channels, immediate brand recognition of MGN CodeWave by target clients.",
   },
   4: {
     title: "Portfolio Richard",
@@ -164,10 +152,6 @@ const portfolioDetails = {
       "Créer un portfolio qui reflète à la fois la personnalité du développeur et son niveau de compétence technique, sans être trop chargé.",
     challengeEn:
       "Create a portfolio that reflects both the developer's personality and technical skill level, without being overloaded.",
-    result:
-      "Portfolio consulté par +200 visiteurs uniques/mois, à l'origine de plusieurs opportunités de collaboration.",
-    resultEn:
-      "Portfolio visited by +200 unique visitors/month, source of several collaboration opportunities.",
   },
   5: {
     title: "Le Bon Waz",
@@ -205,10 +189,6 @@ const portfolioDetails = {
       "Intégrer les solutions de paiement mobile gabonaises (Airtel Money, Moov Money) dans un tunnel e-commerce fluide, avec fallback pour les zones à faible connectivité.",
     challengeEn:
       "Integrate Gabonese mobile payment solutions (Airtel Money, Moov Money) into a smooth e-commerce funnel, with fallback for low-connectivity areas.",
-    result:
-      "Plateforme opérationnelle avec taux de conversion de 4,2%, dépassant la moyenne e-commerce africaine.",
-    resultEn:
-      "Operational platform with 4.2% conversion rate, exceeding the African e-commerce average.",
   },
   6: {
     title: "Lampe à Mes Pieds",
@@ -246,10 +226,6 @@ const portfolioDetails = {
       "Retranscrire l'univers spirituel et serein de la marque dans un design digital qui invite à la contemplation sans sacrifier les conversions.",
     challengeEn:
       "Translate the brand's spiritual and serene universe into a digital design that invites contemplation without sacrificing conversions.",
-    result:
-      "Taux de rebond réduit de 40%, temps de session moyen de 3min45, identité visuelle saluée par la communauté cible.",
-    resultEn:
-      "Bounce rate reduced by 40%, average session time of 3min45, visual identity praised by the target community.",
   },
   7: {
     title: "English Fun Club",
@@ -306,10 +282,6 @@ const portfolioDetails = {
       "Rendre des concepts psychologiques complexes accessibles et engageants pour le grand public, avec une UX qui donne envie de partager ses résultats.",
     challengeEn:
       "Make complex psychological concepts accessible and engaging for the general public, with a UX that makes users want to share their results.",
-    result:
-      "Viral au Gabon avec +2000 tests passés en 1 mois, taux de partage social de 32%.",
-    resultEn:
-      "Viral in Gabon with +2000 tests taken in 1 month, social sharing rate of 32%.",
   },
   9: {
     title: "Projet Booki",
@@ -347,10 +319,6 @@ const portfolioDetails = {
       "Reproduire fidèlement une maquette complexe multi-breakpoints en HTML/CSS sans JavaScript, en respectant strictement les spécifications de design.",
     challengeEn:
       "Faithfully reproduce a complex multi-breakpoint mockup in HTML/CSS without JavaScript, strictly respecting design specifications.",
-    result:
-      "Score W3C 100%, responsive parfait sur tous les appareils, validation du module avec mention.",
-    resultEn:
-      "100% W3C score, perfect responsive on all devices, module validation with distinction.",
   },
   10: {
     title: "Grâce Déployée",
@@ -388,10 +356,6 @@ const portfolioDetails = {
       "Créer un espace digital chaleureux qui renforce le sentiment d'appartenance communautaire, accessible aux membres moins technophiles.",
     challengeEn:
       "Create a warm digital space that strengthens the sense of community belonging, accessible to less tech-savvy members.",
-    result:
-      "+180 membres actifs sur la plateforme, réduction de 60% des communications par SMS en faveur du site.",
-    resultEn:
-      "+180 active members on the platform, 60% reduction in SMS communications in favor of the site.",
   },
   11: {
     title: "API Airtel Money",
@@ -430,10 +394,6 @@ const portfolioDetails = {
       "Rendre une API complexe compréhensible pour des développeurs de tous niveaux opérant dans un contexte d'intégration paiement mobile en Afrique centrale.",
     challengeEn:
       "Make a complex API understandable for developers of all levels operating in a mobile payment integration context in Central Africa.",
-    result:
-      "Documentation utilisée par 8 équipes techniques, réduction du temps d'intégration de 3 jours à 4 heures.",
-    resultEn:
-      "Documentation used by 8 technical teams, reducing integration time from 3 days to 4 hours.",
   },
   12: {
     title: "LMS Platform",
@@ -471,10 +431,6 @@ const portfolioDetails = {
       "Construire un outil léger et rapide à déployer, qui centralise toute la prospection commerciale sans la lourdeur des CRM du marché.",
     challengeEn:
       "Build a lightweight, fast-to-deploy tool that centralizes all commercial prospecting without the heaviness of market CRMs.",
-    result:
-      "Taux de conversion des prospects augmenté de 28%, temps de suivi réduit de 3h à 30min par semaine.",
-    resultEn:
-      "Prospect conversion rate increased by 28%, follow-up time reduced from 3h to 30min per week.",
   },
   13: {
     title: "Portfolio Caleb",
@@ -486,12 +442,12 @@ const portfolioDetails = {
     category: "Portfolio",
     liveUrl: "https://ngoubadjambo-richard.github.io/Portfolio-Caleb/",
     description:
-      "Portfolio professionnel d'un développeur full-stack basé à Rabat. Présentation complète des compétences techniques en web/mobile, 10+ projets réalisés, parcours universitaire et expérience chez Altwork. Design moderne et responsif.",
+      "Portfolio professionnel d'un développeur full-stack basé à Rabat. Présentation complète des compétences techniques en web/mobile, projets réalisés, parcours universitaire et expérience chez Altwork. Design moderne et responsif.",
     descriptionEn:
-      "Professional portfolio of a full-stack developer based in Rabat. Complete presentation of web/mobile technical skills, 10+ completed projects, academic background and experience at Altwork. Modern and responsive design.",
+      "Professional portfolio of a full-stack developer based in Rabat. Complete presentation of web/mobile technical skills, completed projects, academic background and experience at Altwork. Modern and responsive design.",
     features: [
       "Présentation des compétences front-end et back-end",
-      "Galerie de 10+ projets filtrables",
+      "Galerie de projets filtrables",
       "Timeline de l'expérience professionnelle",
       "Parcours académique et formations",
       "Section des technologies maîtrisées",
@@ -499,7 +455,7 @@ const portfolioDetails = {
     ],
     featuresEn: [
       "Front-end and back-end skills showcase",
-      "Gallery of 10+ filterable projects",
+      "Gallery of filterable projects",
       "Timeline of professional experience",
       "Academic background and training",
       "Section of mastered technologies",
@@ -521,10 +477,6 @@ const portfolioDetails = {
       "Créer un portfolio qui reflète à la fois les compétences full-stack du développeur, son expérience académique et professionnelle, tout en restant simple et performant.",
     challengeEn:
       "Create a portfolio that reflects both the developer's full-stack skills, academic and professional experience, while remaining simple and high-performing.",
-    result:
-      "Portfolio consulté par des recruteurs et clients potentiels, source de plusieurs opportunités professionnelles et collaborations.",
-    resultEn:
-      "Portfolio visited by recruiters and potential clients, source of several professional opportunities and collaborations.",
   },
   14: {
     title: "Asaph Music",
