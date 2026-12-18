@@ -123,15 +123,9 @@ function renderPortfolioDetail(projectId) {
                 )
                 .join("")}
             </div>
-            ${
-              p.liveUrl
-                ? `
-              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary w-full justify-center mt-6 text-sm py-2">
-                ${isEn ? "View Live Project" : "Voir le projet"} →
-              </a>
-            `
-                : ""
-            }
+            <a href="${p.liveUrl || "./404.html"}" target="_blank" rel="noopener noreferrer" class="btn-primary w-full justify-center mt-6 text-sm py-2">
+              ${isEn ? "View Live Project" : "Voir le projet"} →
+            </a>
           </div>
 
           <!-- Stack card -->
