@@ -41,10 +41,6 @@ const portfolioDetails = {
       "Unifier 3 modules métiers distincts (e-commerce, livraison, location) dans une seule expérience mobile fluide, adaptée aux réalités de connectivité au Gabon.",
     challengeEn:
       "Unify 3 distinct business modules (e-commerce, delivery, rental) into a single smooth mobile experience, adapted to connectivity realities in Gabon.",
-    result:
-      "Application performante avec mode hors-ligne, temps de chargement < 2s, et adoption rapide par les premiers utilisateurs.",
-    resultEn:
-      "High-performance app with offline mode, loading time < 2s, and rapid adoption by early users.",
   },
   2: {
     title: "H2P Group",
@@ -82,10 +78,6 @@ const portfolioDetails = {
       "Créer une image de marque premium pour un cabinet RH naissant, tout en garantissant une lisibilité maximale des 6 offres de services très différentes.",
     challengeEn:
       "Create a premium brand image for a nascent HR firm, while ensuring maximum readability of the 6 very different service offerings.",
-    result:
-      "Site livré en 3 semaines avec 95+ score PageSpeed, design moderne distinguant H2P de tous les concurrents locaux.",
-    resultEn:
-      "Site delivered in 3 weeks with 95+ PageSpeed score, modern design setting H2P apart from all local competitors.",
   },
   3: {
     title: "MGN CodeWave",
@@ -123,10 +115,6 @@ const portfolioDetails = {
       "Créer une identité reconnaissable et mémorable qui allie technicité (dev) et créativité (design), positionnant CodeWave comme studio premium au Gabon.",
     challengeEn:
       "Create a recognizable and memorable identity that combines technical expertise (dev) and creativity (design), positioning CodeWave as a premium studio in Gabon.",
-    result:
-      "Système cohérent déployé sur tous les canaux, reconnaissance immédiate de la marque MGN CodeWave par les clients cibles.",
-    resultEn:
-      "Consistent system deployed across all channels, immediate brand recognition of MGN CodeWave by target clients.",
   },
   4: {
     title: "Portfolio Richard",
@@ -136,7 +124,7 @@ const portfolioDetails = {
     role: "Design & Développement",
     color: "#8b5cf6",
     category: "Portfolio",
-    liveUrl: "https://ngoubadjambo-richard.github.io/",
+    liveUrl: "https://ngoubadjambo-richard.github.io/Portfolio-Richard/",
     description:
       "Portfolio personnel de Richard Ngoubadjambo, développeur full-stack et fondateur de MGN CodeWave. Présentation des compétences, projets réalisés, parcours professionnel et canaux de contact direct.",
     descriptionEn:
@@ -164,10 +152,6 @@ const portfolioDetails = {
       "Créer un portfolio qui reflète à la fois la personnalité du développeur et son niveau de compétence technique, sans être trop chargé.",
     challengeEn:
       "Create a portfolio that reflects both the developer's personality and technical skill level, without being overloaded.",
-    result:
-      "Portfolio consulté par +200 visiteurs uniques/mois, à l'origine de plusieurs opportunités de collaboration.",
-    resultEn:
-      "Portfolio visited by +200 unique visitors/month, source of several collaboration opportunities.",
   },
   5: {
     title: "Le Bon Waz",
@@ -205,10 +189,6 @@ const portfolioDetails = {
       "Intégrer les solutions de paiement mobile gabonaises (Airtel Money, Moov Money) dans un tunnel e-commerce fluide, avec fallback pour les zones à faible connectivité.",
     challengeEn:
       "Integrate Gabonese mobile payment solutions (Airtel Money, Moov Money) into a smooth e-commerce funnel, with fallback for low-connectivity areas.",
-    result:
-      "Plateforme opérationnelle avec taux de conversion de 4,2%, dépassant la moyenne e-commerce africaine.",
-    resultEn:
-      "Operational platform with 4.2% conversion rate, exceeding the African e-commerce average.",
   },
   6: {
     title: "Lampe à Mes Pieds",
@@ -246,51 +226,25 @@ const portfolioDetails = {
       "Retranscrire l'univers spirituel et serein de la marque dans un design digital qui invite à la contemplation sans sacrifier les conversions.",
     challengeEn:
       "Translate the brand's spiritual and serene universe into a digital design that invites contemplation without sacrificing conversions.",
-    result:
-      "Taux de rebond réduit de 40%, temps de session moyen de 3min45, identité visuelle saluée par la communauté cible.",
-    resultEn:
-      "Bounce rate reduced by 40%, average session time of 3min45, visual identity praised by the target community.",
   },
   7: {
     title: "English Fun Club",
-    subtitle: "Plateforme e-learning anglais",
-    client: "English Fun Club",
-    deliverable: "Site web e-learning",
+    subtitle: "Apprentissage de l'anglais en ligne",
+    client: "English Fun Club — Justin PATOKI",
+    deliverable: "Site web de présentation",
     role: "Développement Frontend",
     color: "#ec4899",
     category: "Application",
-    liveUrl: null,
-    description:
-      "Plateforme d'apprentissage de l'anglais en ligne pour le marché gabonais. Cours interactifs, exercices gamifiés, suivi de progression et espace communautaire pour les apprenants.",
-    descriptionEn:
-      "Online English learning platform for the Gabonese market. Interactive courses, gamified exercises, progress tracking and community space for learners.",
-    features: [
-      "Cours audio/vidéo interactifs par niveaux",
-      "Exercices gamifiés et quiz adaptatifs",
-      "Tableau de bord progression personnalisé",
-      "Forum et espace d'échange entre apprenants",
-      "Certificats de completion téléchargeables",
-      "Mode hors-ligne pour les cours téléchargés",
-    ],
-    featuresEn: [
-      "Level-based interactive audio/video courses",
-      "Gamified exercises and adaptive quizzes",
-      "Personalized progress dashboard",
-      "Forum and learner exchange space",
-      "Downloadable completion certificates",
-      "Offline mode for downloaded courses",
-    ],
-    stack: ["React", "Node.js", "PostgreSQL", "AWS S3", "WebSockets"],
-    duration: "8 semaines",
-    year: "2024",
-    challenge:
-      "Concevoir une expérience d'apprentissage engageante qui fonctionne sur des connexions internet limitées, tout en intégrant des éléments de gamification motivants.",
-    challengeEn:
-      "Design an engaging learning experience that works on limited internet connections, while integrating motivating gamification elements.",
-    result:
-      "+350 apprenants inscrits en 3 mois, taux de complétion des cours de 68%, bien au-dessus de la moyenne e-learning (15%).",
-    resultEn:
-      "+350 learners enrolled in 3 months, course completion rate of 68%, well above the e-learning average (15%).",
+    liveUrl: "https://justin-patoki-site.vercel.app/",
+    description: "Site de présentation d'English Fun Club : découverte de la méthode, des cours proposés et accès à l'inscription en ligne.",
+    descriptionEn: "Presentation website for English Fun Club: the method, the courses on offer and access to online sign-up.",
+    features: ["Présentation de la plateforme et de ses atouts", "Cours général, anglais des affaires et conversation", "Inscription par formulaire en ligne", "Mise en page adaptée au mobile", "Page « À propos »"],
+    featuresEn: ["Platform and strengths overview", "General, business and conversational English courses", "Sign-up through an online form", "Mobile-friendly layout", "About page"],
+    stack: ["HTML/CSS", "JavaScript", "Bootstrap", "Vercel"],
+    challenge: "Présenter clairement plusieurs parcours d'anglais et orienter le visiteur vers l'inscription.",
+    challengeEn: "Present several English learning paths clearly and guide visitors to sign-up.",
+    result: "Site en ligne qui regroupe l'offre de cours et le lien d'inscription.",
+    resultEn: "Live website bringing together the course offer and the sign-up link.",
   },
   8: {
     title: "Découvre qui tu es",
@@ -328,10 +282,6 @@ const portfolioDetails = {
       "Rendre des concepts psychologiques complexes accessibles et engageants pour le grand public, avec une UX qui donne envie de partager ses résultats.",
     challengeEn:
       "Make complex psychological concepts accessible and engaging for the general public, with a UX that makes users want to share their results.",
-    result:
-      "Viral au Gabon avec +2000 tests passés en 1 mois, taux de partage social de 32%.",
-    resultEn:
-      "Viral in Gabon with +2000 tests taken in 1 month, social sharing rate of 32%.",
   },
   9: {
     title: "Projet Booki",
@@ -369,10 +319,6 @@ const portfolioDetails = {
       "Reproduire fidèlement une maquette complexe multi-breakpoints en HTML/CSS sans JavaScript, en respectant strictement les spécifications de design.",
     challengeEn:
       "Faithfully reproduce a complex multi-breakpoint mockup in HTML/CSS without JavaScript, strictly respecting design specifications.",
-    result:
-      "Score W3C 100%, responsive parfait sur tous les appareils, validation du module avec mention.",
-    resultEn:
-      "100% W3C score, perfect responsive on all devices, module validation with distinction.",
   },
   10: {
     title: "Grâce Déployée",
@@ -410,10 +356,6 @@ const portfolioDetails = {
       "Créer un espace digital chaleureux qui renforce le sentiment d'appartenance communautaire, accessible aux membres moins technophiles.",
     challengeEn:
       "Create a warm digital space that strengthens the sense of community belonging, accessible to less tech-savvy members.",
-    result:
-      "+180 membres actifs sur la plateforme, réduction de 60% des communications par SMS en faveur du site.",
-    resultEn:
-      "+180 active members on the platform, 60% reduction in SMS communications in favor of the site.",
   },
   11: {
     title: "API Airtel Money",
@@ -452,10 +394,6 @@ const portfolioDetails = {
       "Rendre une API complexe compréhensible pour des développeurs de tous niveaux opérant dans un contexte d'intégration paiement mobile en Afrique centrale.",
     challengeEn:
       "Make a complex API understandable for developers of all levels operating in a mobile payment integration context in Central Africa.",
-    result:
-      "Documentation utilisée par 8 équipes techniques, réduction du temps d'intégration de 3 jours à 4 heures.",
-    resultEn:
-      "Documentation used by 8 technical teams, reducing integration time from 3 days to 4 hours.",
   },
   12: {
     title: "LMS Platform",
@@ -493,10 +431,6 @@ const portfolioDetails = {
       "Construire un outil léger et rapide à déployer, qui centralise toute la prospection commerciale sans la lourdeur des CRM du marché.",
     challengeEn:
       "Build a lightweight, fast-to-deploy tool that centralizes all commercial prospecting without the heaviness of market CRMs.",
-    result:
-      "Taux de conversion des prospects augmenté de 28%, temps de suivi réduit de 3h à 30min par semaine.",
-    resultEn:
-      "Prospect conversion rate increased by 28%, follow-up time reduced from 3h to 30min per week.",
   },
   13: {
     title: "Portfolio Caleb",
@@ -508,12 +442,12 @@ const portfolioDetails = {
     category: "Portfolio",
     liveUrl: "https://ngoubadjambo-richard.github.io/Portfolio-Caleb/",
     description:
-      "Portfolio professionnel d'un développeur full-stack basé à Rabat. Présentation complète des compétences techniques en web/mobile, 10+ projets réalisés, parcours universitaire et expérience chez Altwork. Design moderne et responsif.",
+      "Portfolio professionnel d'un développeur full-stack basé à Rabat. Présentation complète des compétences techniques en web/mobile, projets réalisés, parcours universitaire et expérience chez Altwork. Design moderne et responsif.",
     descriptionEn:
-      "Professional portfolio of a full-stack developer based in Rabat. Complete presentation of web/mobile technical skills, 10+ completed projects, academic background and experience at Altwork. Modern and responsive design.",
+      "Professional portfolio of a full-stack developer based in Rabat. Complete presentation of web/mobile technical skills, completed projects, academic background and experience at Altwork. Modern and responsive design.",
     features: [
       "Présentation des compétences front-end et back-end",
-      "Galerie de 10+ projets filtrables",
+      "Galerie de projets filtrables",
       "Timeline de l'expérience professionnelle",
       "Parcours académique et formations",
       "Section des technologies maîtrisées",
@@ -521,7 +455,7 @@ const portfolioDetails = {
     ],
     featuresEn: [
       "Front-end and back-end skills showcase",
-      "Gallery of 10+ filterable projects",
+      "Gallery of filterable projects",
       "Timeline of professional experience",
       "Academic background and training",
       "Section of mastered technologies",
@@ -543,50 +477,81 @@ const portfolioDetails = {
       "Créer un portfolio qui reflète à la fois les compétences full-stack du développeur, son expérience académique et professionnelle, tout en restant simple et performant.",
     challengeEn:
       "Create a portfolio that reflects both the developer's full-stack skills, academic and professional experience, while remaining simple and high-performing.",
-    result:
-      "Portfolio consulté par des recruteurs et clients potentiels, source de plusieurs opportunités professionnelles et collaborations.",
-    resultEn:
-      "Portfolio visited by recruiters and potential clients, source of several professional opportunities and collaborations.",
   },
   14: {
-    title: "Asaph-music",
-    subtitle: "Plateforme musicale",
+    title: "Asaph Music",
+    subtitle: "École de musique chrétienne",
     client: "Asaph Music",
     deliverable: "Site web vitrine",
     role: "Design & Développement",
     color: "#db2777",
     category: "Site Vitrine",
     liveUrl: "https://asaph-music.vercel.app/",
-    description:
-      "Conception d'un site vitrine moderne pour Asaph Music afin de présenter l'univers artistique, valoriser les contenus musicaux et faciliter la prise de contact avec le public.",
-    descriptionEn:
-      "Design and development of a modern showcase website for Asaph Music to present the artistic universe, highlight music content and simplify audience contact.",
-    features: [
-      "Présentation de l'artiste et de l'identité visuelle",
-      "Mise en avant des contenus musicaux",
-      "Navigation fluide sur mobile et desktop",
-      "Section de contact rapide",
-      "Interface moderne et responsive",
-      "Déploiement optimisé sur Vercel",
-    ],
-    featuresEn: [
-      "Artist and visual identity presentation",
-      "Highlighted music content sections",
-      "Smooth navigation on mobile and desktop",
-      "Quick contact section",
-      "Modern responsive interface",
-      "Optimized deployment on Vercel",
-    ],
+    description: "Site vitrine d'Asaph Music, école de musique chrétienne à A.C Rabat : programmes de piano, guitare, batterie et chant, planning et inscription.",
+    descriptionEn: "Showcase website for Asaph Music, a Christian music school at A.C Rabat: piano, guitar, drums and vocal programmes, schedule and sign-up.",
+    features: ["Programmes détaillés par instrument", "Planning des séances du dimanche", "Formulaire d'inscription en ligne", "Contact par WhatsApp et e-mail", "Liens vers les chaînes et pages de l'école"],
+    featuresEn: ["Detailed programme for each instrument", "Sunday session schedule", "Online sign-up form", "WhatsApp and email contact", "Links to the school's channels and pages"],
     stack: ["HTML", "CSS", "JavaScript", "Vercel"],
-    duration: "1 semaine",
-    year: "2026",
-    challenge:
-      "Créer une présence web artistique forte, avec une expérience immersive tout en conservant des performances rapides.",
-    challengeEn:
-      "Build a strong artistic web presence with an immersive experience while keeping fast performance.",
-    result:
-      "Plateforme en ligne qui améliore la visibilité du projet musical et facilite les interactions avec les visiteurs.",
-    resultEn:
-      "Online platform that improves visibility of the music project and makes interactions with visitors easier.",
+    challenge: "Rendre lisibles, sur mobile, des programmes de formation détaillés pour plusieurs instruments.",
+    challengeEn: "Make detailed training programmes for several instruments easy to read on mobile.",
+    result: "Site en ligne qui rassemble programmes, planning et inscription au même endroit.",
+    resultEn: "Live website gathering programmes, schedule and sign-up in one place.",
+  },
+  15: {
+    title: "Quiz Culture Générale",
+    subtitle: "Jeu en ligne",
+    client: "M.G.N CodeWave",
+    deliverable: "Jeu web interactif",
+    role: "Design & Développement",
+    color: "#14b8a6",
+    category: "Application",
+    liveUrl: "https://jeu-ludique-s7h8.vercel.app/",
+    description: "Quiz de culture générale jouable dans le navigateur : questions tirées au hasard, niveaux de difficulté, minuteur et mode deux joueurs.",
+    descriptionEn: "General knowledge quiz played in the browser: random questions, difficulty levels, timer and two-player mode.",
+    features: ["Banque de questions mélangées à chaque partie", "Niveaux de difficulté avec minuteur", "Choix du thème et du nombre de questions", "Mode 2 joueurs en local", "Score affiché en temps réel"],
+    featuresEn: ["Question bank shuffled on each game", "Difficulty levels with timer", "Choice of theme and number of questions", "Local two-player mode", "Live score display"],
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    challenge: "Proposer un jeu complet et fluide sans serveur ni installation.",
+    challengeEn: "Deliver a complete, smooth game with no server or installation.",
+    result: "Jeu en ligne, jouable directement depuis un téléphone ou un ordinateur.",
+    resultEn: "Live game, playable directly from a phone or a computer.",
+  },
+  16: {
+    title: "Le Bon Waz — Institutionnel",
+    subtitle: "Site d'entreprise",
+    client: "Le Bon Waz",
+    deliverable: "Site web institutionnel",
+    role: "Développement Frontend",
+    color: "#10b981",
+    category: "Site Vitrine",
+    liveUrl: "https://le-bon-waz-institutionnel.vercel.app/",
+    description: "Site institutionnel de LE BON WAZ, entreprise gabonaise de solutions digitales, de mobilité et de logistique : présentation de l'entreprise, de ses pôles et demande de devis.",
+    descriptionEn: "Corporate website for LE BON WAZ, a Gabonese digital, mobility and logistics company: company overview, business units and quote request.",
+    features: ["Présentation de l'entreprise et de sa vision", "Fiches des différents pôles d'activité", "Demande de devis en ligne", "Références clients", "Mise en page adaptée au mobile"],
+    featuresEn: ["Company and vision overview", "Pages for each business unit", "Online quote request", "Client references", "Mobile-friendly layout"],
+    stack: ["HTML/CSS", "JavaScript", "Bootstrap", "Vercel"],
+    challenge: "Expliquer simplement une offre répartie sur de nombreux pôles d'activité.",
+    challengeEn: "Explain an offer spread across many business units in a simple way.",
+    result: "Site en ligne qui réunit l'ensemble des pôles et l'accès au devis.",
+    resultEn: "Live website bringing together all business units and the quote request.",
+  },
+  17: {
+    title: "Delta Manga Sécurité",
+    subtitle: "Entreprise de sécurité privée",
+    client: "Delta Manga Sécurité (DMS)",
+    deliverable: "Site web vitrine",
+    role: "Design & Développement",
+    color: "#64748b",
+    category: "Site Vitrine",
+    liveUrl: "https://www.dms-gabon.com/",
+    description: "Site vitrine de Delta Manga Sécurité, entreprise de sécurité et de gardiennage à Libreville : services, secteurs, actualités, contact et demande de devis.",
+    descriptionEn: "Showcase website for Delta Manga Sécurité, a security and guarding company in Libreville: services, sectors, news, contact and quote request.",
+    features: ["Présentation des cinq services de sécurité", "Pages secteurs, partenaires, actualités et carte", "Demande de devis et appel direct", "Bouton WhatsApp", "Référencement local et données structurées"],
+    featuresEn: ["Presentation of the five security services", "Sectors, partners, news and map pages", "Quote request and click-to-call", "WhatsApp button", "Local SEO and structured data"],
+    stack: ["HTML", "CSS", "JavaScript", "Cloudflare"],
+    challenge: "Inspirer confiance et permettre de joindre rapidement l'entreprise, depuis un mobile.",
+    challengeEn: "Build trust and let visitors reach the company quickly from a phone.",
+    result: "Site en ligne sur son propre nom de domaine, avec contact et devis accessibles depuis chaque page.",
+    resultEn: "Live website on its own domain, with contact and quote request within reach.",
   },
 };

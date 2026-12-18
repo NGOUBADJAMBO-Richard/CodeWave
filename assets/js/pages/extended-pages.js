@@ -86,11 +86,11 @@ function renderPortfolioDetail(projectId) {
               <h3 class="font-display font-700 text-base mb-3" style="color:var(--fg)">${isEn ? "The Challenge" : "Le défi"}</h3>
               <p class="text-sm leading-relaxed" style="color:var(--muted)">${challenge}</p>
             </div>
-            <div class="card p-6">
+            ${result ? `<div class="card p-6">
               <div class="w-10 h-10 flex items-center justify-center text-xl mb-4" style="background:rgba(16,185,129,0.1)">${iconFromEmoji("✅", 16)} </div>
               <h3 class="font-display font-700 text-base mb-3" style="color:var(--fg)">${isEn ? "The Result" : "Le résultat"}</h3>
               <p class="text-sm leading-relaxed" style="color:var(--muted)">${result}</p>
-            </div>
+            </div>` : ""}
           </div>
         </div>
 
@@ -110,6 +110,7 @@ function renderPortfolioDetail(projectId) {
                 [isEn ? "Duration" : "Durée", p.duration],
                 [isEn ? "Year" : "Année", p.year],
               ]
+                .filter(([, val]) => val)
                 .map(
                   ([label, val]) => `
                 <div>

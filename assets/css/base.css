@@ -838,12 +838,6 @@
 
       /* Hero : boutons pleine largeur, chiffres clés sur une seule ligne. */
       .hero-ctas > * { flex: 1 1 100%; }
-      .hero-stats.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 2.5rem; }
-      .hero-stats > [aria-hidden="true"] { display: none; }
-      .hero-stats > div + div + div { padding-left: 14px; border-left: 1px solid var(--border); }
-      .hero-stats > div:first-child { padding-right: 14px; }
-      .hero-stats [data-count] { font-size: 1.65rem; line-height: 1.15; }
-      .hero-stats p + p { font-size: 10px; letter-spacing: 0.06em; }
 
       /* Pied de page : listes resserrées (cibles tactiles de 44 px conservées), colonne « Légal » en deux colonnes. */
       .footer-list > * + * { margin-top: 0 !important; }
@@ -1004,8 +998,6 @@
     /* Dynamisme : titres, chiffres, icônes */
     .icon-tile { box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 8px 18px -8px rgba(11,95,255,0.5); }
     .card:hover .icon-tile { transform: rotate(-6deg) scale(1.08); }
-    .hero-stats [data-count] { background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .dark .hero-stats [data-count] { background-image: linear-gradient(90deg, #00D1FF, #00C896); }
     .marquee-track li { font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700; }
     .reveal { transform: translateY(32px) scale(0.98); transition: opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1); }
     .reveal.visible { transform: none; }
