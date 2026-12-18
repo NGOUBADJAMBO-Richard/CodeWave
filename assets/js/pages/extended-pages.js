@@ -6,6 +6,7 @@ function renderPortfolioDetail(projectId) {
     return `<div class="page pt-28 text-center"><p>Projet introuvable</p></div>`;
 
   const desc = isEn ? p.descriptionEn : p.description;
+  const image = portfolioProjects.find((x) => x.id === projectId)?.image;
   const features = isEn ? p.featuresEn : p.features;
   const challenge = isEn ? p.challengeEn : p.challenge;
   const result = isEn ? p.resultEn : p.result;
@@ -40,13 +41,14 @@ function renderPortfolioDetail(projectId) {
           <div class="project-hero-visual">
             <div class="phv-browser">
               <div class="phv-bar"><i></i><i></i><i></i><span></span></div>
+              ${image ? `<img src="${image}" alt="" width="800" height="363" style="display:block;width:100%;height:auto">` : `
               <div class="phv-body">
                 <div class="phv-nav"><b></b><span></span><span></span><span></span></div>
                 <div class="phv-hero"><strong>${p.title}</strong><span class="phv-line"></span><span class="phv-line short"></span><span class="phv-cta"></span></div>
                 <div class="phv-cols"><span></span><span></span><span></span></div>
-              </div>
+              </div>`}
             </div>
-            <div class="phv-phone"><span class="phv-notch"></span><div class="phv-screen"><b></b><span></span><span></span><span class="phv-cta"></span></div></div>
+            ${image ? "" : `<div class="phv-phone"><span class="phv-notch"></span><div class="phv-screen"><b></b><span></span><span></span><span class="phv-cta"></span></div></div>`}
           </div>
         </div>
       </div>
