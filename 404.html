@@ -95,5 +95,7 @@
         });
       })();
     </script>
+    <!-- Sur GitHub Pages le site vit sous /CodeWave/ : les liens racine doivent le porter. -->
+    <script>if (location.pathname.startsWith("/CodeWave/")) document.querySelectorAll('a[href^="/"]').forEach((a) => a.setAttribute("href", "/CodeWave" + a.getAttribute("href")));</script>
   </body>
 </html>

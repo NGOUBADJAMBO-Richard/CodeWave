@@ -641,6 +641,7 @@ const portfolioProjects = [
   },
   {
     id: 3,
+    image: "./assets/images/portfolio/mgn-codewave.webp",
     title: "MGN CodeWave",
     subtitle: "Studio digital",
     category: "Portfolio",
@@ -650,6 +651,7 @@ const portfolioProjects = [
   },
   {
     id: 4,
+    image: "./assets/images/portfolio/portfolio-richard.webp",
     title: "Portfolio Richard",
     subtitle: "Portfolio personnel",
     category: "Portfolio",
@@ -677,6 +679,7 @@ const portfolioProjects = [
   },
   {
     id: 7,
+    image: "./assets/images/portfolio/english-fun-club.webp",
     title: "English Fun Club",
     subtitle: "Plateforme e-learning",
     category: "Application",
@@ -731,6 +734,7 @@ const portfolioProjects = [
   },
   {
     id: 13,
+    image: "./assets/images/portfolio/portfolio-caleb.webp",
     title: "Portfolio Caleb",
     subtitle: "Portfolio développeur",
     category: "Portfolio",
@@ -740,6 +744,7 @@ const portfolioProjects = [
   },
   {
     id: 14,
+    image: "./assets/images/portfolio/asaph-music.webp",
     title: "Asaph Music",
     subtitle: "École de musique",
     category: "Site Vitrine",
@@ -749,6 +754,7 @@ const portfolioProjects = [
   },
   {
     id: 15,
+    image: "./assets/images/portfolio/quiz-culture-generale.webp",
     title: "Quiz Culture Générale",
     subtitle: "Jeu en ligne",
     category: "Application",
@@ -758,6 +764,7 @@ const portfolioProjects = [
   },
   {
     id: 16,
+    image: "./assets/images/portfolio/le-bon-waz.webp",
     title: "Le Bon Waz — Institutionnel",
     subtitle: "Site d'entreprise",
     category: "Site Vitrine",
@@ -767,6 +774,7 @@ const portfolioProjects = [
   },
   {
     id: 17,
+    image: "./assets/images/portfolio/delta-manga-securite.webp",
     title: "Delta Manga Sécurité",
     subtitle: "Sécurité privée",
     category: "Site Vitrine",

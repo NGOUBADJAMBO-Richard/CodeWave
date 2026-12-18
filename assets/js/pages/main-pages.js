@@ -690,6 +690,7 @@ function renderProjectCard(p, i, headingTag, extraClass = "") {
                 <path d="M-50,100 C50,50 100,150 200,100 C300,50 350,150 450,100" fill="none" stroke="${p.color}" stroke-width="1.5"/>
                 <path d="M-50,120 C50,70 100,170 200,120 C300,70 350,170 450,120" fill="none" stroke="${p.color}" stroke-width="1"/>
               </svg>
+              ${p.image ? `<img src="${p.image}" alt="${state.lang === "fr" ? "Capture d'écran du projet" : "Screenshot of"} ${p.title}" width="800" height="363" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-left-top">` : `
               <div aria-hidden="true" class="project-mock relative">
                 <div class="project-mock-bar"><i></i><i></i><i></i></div>
                 <div class="p-2.5 space-y-2">
@@ -698,7 +699,7 @@ function renderProjectCard(p, i, headingTag, extraClass = "") {
                   <div class="mock-line" style="width:80%"></div>
                   <div class="mock-line" style="width:55%"></div>
                 </div>
-              </div>
+              </div>`}
               <div class="absolute bottom-3 left-3">
                 <span class="badge" style="background:var(--card);${tint}">${p.category}</span>
               </div>
