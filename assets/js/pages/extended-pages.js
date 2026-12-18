@@ -110,6 +110,7 @@ function renderPortfolioDetail(projectId) {
                 [isEn ? "Duration" : "Durée", p.duration],
                 [isEn ? "Year" : "Année", p.year],
               ]
+                .filter(([, val]) => val)
                 .map(
                   ([label, val]) => `
                 <div>
