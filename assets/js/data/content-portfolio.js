@@ -50,7 +50,7 @@ const portfolioDetails = {
     role: "Développement Frontend",
     color: "#0ea5e9",
     category: "Site Vitrine",
-    liveUrl: "https://ngoubadjambo-richard.github.io/H2P-Gabon/index.html",
+    liveUrl: null,
     description:
       "Plateforme digitale complète pour H2P Group, cabinet spécialisé en recrutement, formations, coaching et consulting au Gabon. Site vitrine présentant les services d'optimisation de performance, gestion de paie, événementiel et accompagnement personnalisé.",
     descriptionEn:
@@ -95,7 +95,7 @@ const portfolioDetails = {
     features: [
       "Logo principal et déclinaisons (light/dark)",
       "Palette de couleurs primaires et secondaires",
-      "Typographie display (Syne) + corps (DM Sans)",
+      "Typographie Montserrat (titres) + Poppins (texte)",
       "Bibliothèque de composants UI réutilisables",
       "Guidelines responsive et accessibilité",
       "Templates de documents et présentations",
@@ -103,7 +103,7 @@ const portfolioDetails = {
     featuresEn: [
       "Main logo and variations (light/dark)",
       "Primary and secondary color palette",
-      "Display typography (Syne) + body (DM Sans)",
+      "Montserrat (headings) + Poppins (body) typography",
       "Reusable UI component library",
       "Responsive and accessibility guidelines",
       "Document and presentation templates",
@@ -365,8 +365,7 @@ const portfolioDetails = {
     role: "Technical Writing & Dev",
     color: "#dc2626",
     category: "Application",
-    liveUrl:
-      "https://ngoubadjambo-richard.github.io/CodeWave/portfolio/api-airtel.html",
+    liveUrl: null,
     description:
       "Documentation technique complète pour l'intégration de l'API de paiement Airtel Money au Gabon. Guide illustré avec exemples de code, cas d'usage, gestion d'erreurs et sandbox de test.",
     descriptionEn:

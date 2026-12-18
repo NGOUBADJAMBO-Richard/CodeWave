@@ -39,7 +39,7 @@ function renderPortfolioDetail(projectId) {
         <div class="lg:col-span-6 hidden md:block" aria-hidden="true">
           <div class="project-hero-visual">
             <div class="phv-browser">
-              <div class="phv-bar"><i></i><i></i><i></i><span>${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.ga</span></div>
+              <div class="phv-bar"><i></i><i></i><i></i><span></span></div>
               <div class="phv-body">
                 <div class="phv-nav"><b></b><span></span><span></span><span></span></div>
                 <div class="phv-hero"><strong>${p.title}</strong><span class="phv-line"></span><span class="phv-line short"></span><span class="phv-cta"></span></div>
@@ -128,11 +128,7 @@ function renderPortfolioDetail(projectId) {
                 ${isEn ? "View Live Project" : "Voir le projet"} →
               </a>
             `
-                : `
-              <div class="mt-6 p-3 text-xs text-center" style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);color:#ef4444;color:color-mix(in srgb, #ef4444 60%, var(--fg))">
-                ${iconFromEmoji("⚠", 16)} ${isEn ? "Live link temporarily unavailable" : "Lien indisponible temporairement"}
-              </div>
-            `
+                : ""
             }
           </div>
 
