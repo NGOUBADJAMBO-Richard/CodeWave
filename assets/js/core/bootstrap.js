@@ -27,6 +27,9 @@ function render() {
     case "careers":
       pageContent = renderCareers();
       break;
+    case "careers-detail":
+      pageContent = renderJobDetail(state.currentJobId);
+      break;
     case "partnership":
       pageContent = renderPartnership();
       break;

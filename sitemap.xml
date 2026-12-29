@@ -258,4 +258,52 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/blog.html?article=10&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/blog.html?article=10" />
   </url>
+  <url>
+    <loc>https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=fullstack</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=fullstack" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=fullstack&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=fullstack" />
+  </url>
+  <url>
+    <loc>https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=designer</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=designer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=designer&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=designer" />
+  </url>
+  <url>
+    <loc>https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=commercial</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=commercial" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=commercial&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=commercial" />
+  </url>
+  <url>
+    <loc>https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=backend</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=backend" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=backend&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=backend" />
+  </url>
+  <url>
+    <loc>https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=frontend</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=frontend" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=frontend&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=frontend" />
+  </url>
+  <url>
+    <loc>https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=qa</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=qa" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=qa&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=qa" />
+  </url>
+  <url>
+    <loc>https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=marketing</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=marketing&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=marketing" />
+  </url>
+  <url>
+    <loc>https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=admin</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=admin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=admin&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/careers.html?poste=admin" />
+  </url>
 </urlset>

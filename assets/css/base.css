@@ -1186,7 +1186,7 @@
     .quote-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--primary-fg); }
     .quote-more summary::before { content: "+"; margin-right: 8px; font-family: var(--font-code); font-size: 18px; }
     .quote-more[open] summary::before { content: "−"; }
-    #partner-form { scroll-margin-top: 110px; }
+    #partner-form, #apply-form { scroll-margin-top: 110px; }
 
     @media (prefers-reduced-motion: reduce) {
       .code-shape { animation: none; transform: rotate(var(--tilt)); }

@@ -1,5 +1,5 @@
 /**
- * Réception des formulaires du site M.G.N CodeWave (contact, partenariat, newsletter).
+ * Réception des formulaires du site M.G.N CodeWave (contact, partenariat, candidature, newsletter).
  * À déployer comme application Web Google Apps Script : voir README.md dans ce dossier.
  *
  * Aucun mot de passe : le script s'exécute dans le compte Google qui le déploie et n'écrit
@@ -47,6 +47,19 @@ var FORMS = {
       ["website", "Site web / LinkedIn", 300],
       ["clients", "Clients ou projets ciblés", 1000],
       ["partners", "Partenaires techniques actuels", 1000],
+    ],
+  },
+  application: {
+    tag: "Candidature",
+    title: "Nouvelle candidature",
+    detail: "position",
+    fields: [
+      ["position", "Poste", 160, true],
+      ["name", "Nom", 120, true],
+      ["email", "E-mail", 160, true],
+      ["phone", "Téléphone / WhatsApp", 40, true],
+      ["cv_link", "CV, LinkedIn ou portfolio", 300],
+      ["message", "Motivation", 5000, true],
     ],
   },
   newsletter: {

@@ -54,18 +54,20 @@ let state = {
   mobileMenuOpen: false,
 };
 
-// Fiches de détail adressables par URL (portfolio.html?projet=3, blog.html?article=2) :
+// Fiches de détail adressables par URL (portfolio.html?projet=3, blog.html?article=2, careers.html?poste=backend) :
 // liens depuis l'accueil, partages, indexation. Les données de détail ne sont chargées que sur leur page.
 const DETAIL_ROUTES = {
   portfolio: { param: "projet", page: "portfolio-detail", stateKey: "currentProjectId" },
   blog: { param: "article", page: "blog-detail", stateKey: "currentBlogId" },
+  careers: { param: "poste", page: "careers-detail", stateKey: "currentJobId", textId: true },
 };
 
 function applyDetailFromUrl() {
   const route = DETAIL_ROUTES[state.page];
   if (!route) return;
-  const id = Number(new URLSearchParams(window.location.search).get(route.param));
-  if (!Number.isInteger(id) || id <= 0) return;
+  const raw = new URLSearchParams(window.location.search).get(route.param);
+  const id = route.textId ? raw : Number(raw);
+  if (route.textId ? !id : !Number.isInteger(id) || id <= 0) return;
   state.page = route.page;
   state[route.stateKey] = id;
 }

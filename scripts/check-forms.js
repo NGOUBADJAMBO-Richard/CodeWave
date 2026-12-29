@@ -10,7 +10,7 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const SCRIPT = fs.readFileSync(path.join(ROOT, "docs/formulaires/Code.gs"), "utf8");
-const PAGES = fs.readFileSync(path.join(ROOT, "assets/js/pages/main-pages.js"), "utf8");
+const PAGES = ["main-pages.js", "extended-pages.js"].map((f) => fs.readFileSync(path.join(ROOT, "assets/js/pages", f), "utf8")).join("\n");
 
 function load() {
   const sent = [];
@@ -66,6 +66,13 @@ const contact = { form_type: "contact", _elapsed: "9000", name: "Awa", email: "a
   assert.strictEqual(sent.length, 3, "limite par adresse");
   for (let i = 0; i < 80; i += 1) post({ ...contact, email: `v${i}@example.com` });
   assert.strictEqual(sent.length, 60, "plafond quotidien");
+}
+{
+  const { sent, post } = load();
+  const application = { form_type: "application", _elapsed: "9000", position: "Développeur Backend (CDI)", name: "Awa", email: "awa@example.com", phone: "+241", message: "Motivée" };
+  assert.strictEqual(post(application).ok, true);
+  assert.strictEqual(sent[0].subject, "[Site · Candidature] Awa — Développeur Backend (CDI)");
+  assert.strictEqual(post({ ...application, position: "" }).ok, false, "poste obligatoire");
 }
 {
   // Chaque champ attendu par le script existe dans le formulaire du site.
