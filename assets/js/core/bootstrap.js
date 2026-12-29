@@ -27,6 +27,9 @@ function render() {
     case "careers":
       pageContent = renderCareers();
       break;
+    case "careers-detail":
+      pageContent = renderJobDetail(state.currentJobId);
+      break;
     case "partnership":
       pageContent = renderPartnership();
       break;
@@ -133,7 +136,7 @@ function pageStructuredData() {
         {
           "@context": "https://schema.org",
           "@type": "ItemList",
-          itemListElement: [bootcampMern, ...formationsCatalog].map((f, i) => ({
+          itemListElement: [academyProgram, bootcampMern, ...formationsCatalog].map((f, i) => ({
             "@type": "ListItem",
             position: i + 1,
             item: {
@@ -142,7 +145,8 @@ function pageStructuredData() {
               description: (f.summary || f.title).fr,
               provider: ORG_REF,
               inLanguage: "fr",
-              offers: offer(f.amount),
+              // Seule la formation ouverte annonce un prix aux moteurs de recherche.
+              offers: f === academyProgram ? offer(f.amount) : undefined,
             },
           })),
         },
@@ -157,6 +161,7 @@ function pageStructuredData() {
       if (!post) return [];
       const url = `${SITE_ROOT}blog.html?article=${state.currentBlogId}`;
       const published = isoDateFromEnglish(post.dateEn);
+      const modified = isoDateFromEnglish(post.updatedEn);
       return [
         {
           "@context": "https://schema.org",
@@ -167,6 +172,7 @@ function pageStructuredData() {
           author: { "@type": "Organization", name: post.author || "M.G.N CodeWave" },
           publisher: ORG_REF,
           ...(published ? { datePublished: published } : {}),
+          ...(modified ? { dateModified: modified } : {}),
           image: `${SITE_ROOT}assets/images/codewave-share-1200x630.jpg`,
         },
         breadcrumb([home, ["Blog", `${SITE_ROOT}blog.html`], [fr ? post.title : post.titleEn, url]]),

@@ -3,7 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://formspree.io https://*.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src 'self' https://www.youtube-nocookie.com" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://formspree.io https://script.google.com https://script.googleusercontent.com https://*.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src 'self' https://www.youtube-nocookie.com" />
+    <script>
+      try {
+        if (!sessionStorage.getItem("mgn-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          sessionStorage.setItem("mgn-intro", "1");
+          document.documentElement.classList.add("cw-intro");
+        }
+      } catch (e) {
+        /* Stockage indisponible : pas d'écran de chargement plutôt qu'un écran à chaque page. */
+      }
+    </script>
     <script>
       try {
         if (localStorage.getItem("mgn-theme") === "dark") document.documentElement.classList.add("dark");
@@ -42,14 +52,14 @@
     <meta name="theme-color" content="#0A1F44" />
     <link rel="preload" href="./assets/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./assets/css/fonts.css?v=202612181821" />
-    <link rel="stylesheet" href="./assets/css/base.css?v=202612181821" />
-    <link rel="stylesheet" href="./assets/css/tailwind.min.css?v=202612181821" />
+    <link rel="stylesheet" href="./assets/css/fonts.css?v=202612291922" />
+    <link rel="stylesheet" href="./assets/css/base.css?v=202612291922" />
+    <link rel="stylesheet" href="./assets/css/tailwind.min.css?v=202612291922" />
     <link rel="canonical" href="https://ngoubadjambo-richard.github.io/CodeWave/portfolio.html" />
     <link rel="alternate" hreflang="fr" href="https://ngoubadjambo-richard.github.io/CodeWave/portfolio.html" />
     <link rel="alternate" hreflang="en" href="https://ngoubadjambo-richard.github.io/CodeWave/portfolio.html?lang=en" />
     <link rel="alternate" hreflang="x-default" href="https://ngoubadjambo-richard.github.io/CodeWave/portfolio.html" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","LocalBusiness"],"@id":"https://ngoubadjambo-richard.github.io/CodeWave/#organization","name":"M.G.N CodeWave","alternateName":"M.G.N CodeWave — Solutions Digitales","url":"https://ngoubadjambo-richard.github.io/CodeWave/","logo":"https://ngoubadjambo-richard.github.io/CodeWave/assets/icons/icon-512.png","image":"https://ngoubadjambo-richard.github.io/CodeWave/assets/images/codewave-share-1200x630.jpg","description":"Agence web à Libreville : sites vitrines, e-commerce, SEO, maintenance et formations au développement web (CodeWave Academy).","slogan":"Donnez vie à vos idées, nous les transformons en solutions tangibles.","telephone":"+241 66 19 89 18","email":"mgncodewave18@gmail.com","founder":{"@type":"Person","name":"Richard NGOUBADJAMBO"},"address":{"@type":"PostalAddress","addressLocality":"Libreville","addressCountry":"GA"},"areaServed":{"@type":"Country","name":"Gabon"},"currenciesAccepted":"XAF","paymentAccepted":"Airtel Money, Moov Money, virement, espèces","sameAs":["https://www.linkedin.com/company/mgn-codewave","https://www.instagram.com/mgn_codewave","https://www.whatsapp.com/channel/0029VbCGslI5K3zaxdqRoX3U","https://github.com/NGOUBADJAMBO-Richard"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","LocalBusiness"],"@id":"https://ngoubadjambo-richard.github.io/CodeWave/#organization","name":"M.G.N CodeWave","alternateName":"M.G.N CodeWave — Solutions Digitales","url":"https://ngoubadjambo-richard.github.io/CodeWave/","logo":"https://ngoubadjambo-richard.github.io/CodeWave/assets/icons/icon-512.png","image":"https://ngoubadjambo-richard.github.io/CodeWave/assets/images/codewave-share-1200x630.jpg","description":"Agence web à Libreville : sites vitrines, e-commerce, SEO, maintenance et formations au développement web (CodeWave Academy).","slogan":"Donnez vie à vos idées, nous les transformons en solutions tangibles.","telephone":"+241 66 19 89 18","email":"mgncodewave18@gmail.com","founder":{"@type":"Person","name":"Richard NGOUBADJAMBO"},"address":{"@type":"PostalAddress","addressLocality":"Libreville","addressCountry":"GA"},"areaServed":{"@type":"Country","name":"Gabon"},"currenciesAccepted":"XAF","paymentAccepted":"Airtel Money, Moov Money, virement, espèces","sameAs":["https://www.linkedin.com/company/mgn-codewave","https://www.instagram.com/mgn_codewave","https://www.whatsapp.com/channel/0029VbCGslI5K3zaxdqRoX3U","https://github.com/mgncodewave","https://github.com/NGOUBADJAMBO-Richard"]}</script>
   </head>
   <body class="min-h-screen">
     <noscript>
@@ -60,6 +70,15 @@
         <p style="margin:0;font-size:.9rem;color:#475569">This site needs JavaScript. Enable it, or reach us on WhatsApp or by email.</p>
       </div>
     </noscript>
+    <!-- Écran de chargement : CSS seul, une fois par visite (classe cw-intro posée dans le <head>). -->
+    <div id="intro" aria-hidden="true">
+      <div class="intro-mark">
+        <div class="intro-logo"></div>
+        <svg viewBox="0 0 420 199" fill="none"><path pathLength="1" d="M22,186 L88,48 Q108,18 140,42 L205,118 Q222,136 246,120 L372,14" /><path pathLength="1" d="M250,122 L300,178 Q318,194 340,168 L410,86" /></svg>
+      </div>
+      <p class="intro-name">M.G.N <b>CodeWave</b></p>
+      <p class="intro-tag">Solutions Digitales</p>
+    </div>
     <div id="scroll-progress"></div>
     <div id="root"></div>
 
@@ -78,16 +97,16 @@
       </svg>
     </a>
 
-    <script defer src="./assets/js/data/content.js?v=202612181821"></script>
-    <script defer src="./assets/js/data/content-portfolio.js?v=202612181821"></script>
-    <script defer src="./assets/js/pages/extended-pages.js?v=202612181821"></script>
-    <script defer src="./assets/js/data/content-offers.js?v=202612181821"></script>
-    <script defer src="./assets/js/core/state.js?v=202612181821"></script>
-    <script defer src="./assets/js/core/wave.js?v=202612181821"></script>
-    <script defer src="./assets/js/pages/main-pages.js?v=202612181821"></script>
-    <script defer src="./assets/js/core/offer-modal.js?v=202612181821"></script>
-    <script defer src="./assets/js/core/consent.js?v=202612181821"></script>
-    <script defer src="./assets/js/core/bootstrap.js?v=202612181821"></script>
+    <script defer src="./assets/js/data/content.js?v=202612291922"></script>
+    <script defer src="./assets/js/data/content-portfolio.js?v=202612291922"></script>
+    <script defer src="./assets/js/pages/extended-pages.js?v=202612291922"></script>
+    <script defer src="./assets/js/data/content-offers.js?v=202612291922"></script>
+    <script defer src="./assets/js/core/state.js?v=202612291922"></script>
+    <script defer src="./assets/js/core/wave.js?v=202612291922"></script>
+    <script defer src="./assets/js/pages/main-pages.js?v=202612291922"></script>
+    <script defer src="./assets/js/core/offer-modal.js?v=202612291922"></script>
+    <script defer src="./assets/js/core/consent.js?v=202612291922"></script>
+    <script defer src="./assets/js/core/bootstrap.js?v=202612291922"></script>
   </body>
 </html>
 

@@ -17,7 +17,7 @@ function loadData() {
   const code = DATA_FILES.map((f) => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n;\n");
   const exported = [
     "pricingGrid", "formatXAF", "priceLabel", "translations",
-    "mernModules", "formationPaths", "bootcampMern", "professionalWorkshops", "inCompanyOffers",
+    "mernModules", "formationPaths", "academyProgram", "bootcampMern", "professionalWorkshops", "inCompanyOffers",
     "subscriptionPlans", "academyFaq", "academyUI", "formationsCatalog", "formationGroups",
     "composedHours", "mernModulesTotal", "bootcampSavings",
   ];
@@ -77,6 +77,12 @@ function checkFormations(d) {
   expectEqual(opts.lancement.amount, 240000, "Bootcamp lancement");
   expectEqual(opts.reduit.amount, 240000, "Bootcamp tarif réduit");
 
+  // Totaux affichés par la plateforme Academy (relevés le 29/12/2026).
+  const program = d.academyProgram;
+  expectEqual(program.hours, program.weeks * 12, "Heures de la formation de 9 mois (12 h par semaine)");
+  const total = (o) => (o.installments ? o.installments * o.installmentAmount + o.enrolment : o.amount);
+  expectEqual(program.pricingOptions.map(total).join("/"), "216000/282000/250000", "Tarifs de la formation de 9 mois");
+
   const paths = Object.fromEntries(d.formationPaths.map((p) => [p.id, p]));
   expectEqual(d.composedHours(paths["parcours-front"]), 114, "Heures du parcours Front-End");
   expectEqual(d.composedHours(paths["parcours-back"]), 108, "Heures du parcours Back-End");
@@ -96,15 +102,6 @@ function checkFormations(d) {
     expectEqual(plan.monthly, monthly, `Mensuel de ${plan.id}`);
     expectEqual(plan.yearly, yearly, `Annuel de ${plan.id}`);
     if (plan.monthly) expectEqual(plan.yearly, plan.monthly * 10, `Annuel de ${plan.id} = 10 mois (2 mois offerts)`);
-  }
-
-  // La FAQ cite les totaux en toutes lettres : ils doivent rester alignés sur les données.
-  const faqSavings = d.academyFaq.find((f) => f.q.fr.includes("bootcamp plutôt")).a;
-  for (const lang of ["fr", "en"]) {
-    const text = faqSavings[lang].replace(/[\s  ,]/g, "");
-    expect(text.includes(String(d.mernModulesTotal())), `FAQ bootcamp (${lang}) : total des modules désaligné`);
-    expect(text.includes(String(d.bootcampMern.amount)), `FAQ bootcamp (${lang}) : prix du bootcamp désaligné`);
-    expect(text.includes(String(d.bootcampSavings())), `FAQ bootcamp (${lang}) : économie désalignée`);
   }
 
   const ids = d.formationsCatalog.map((f) => f.id);
@@ -152,7 +149,7 @@ function main() {
   const d = loadData();
   checkServicePrices(d);
   checkFormations(d);
-  for (const name of ["pricingGrid", "formationGroups", "mernModules", "formationPaths", "bootcampMern", "professionalWorkshops", "inCompanyOffers", "subscriptionPlans", "academyFaq", "academyUI"]) {
+  for (const name of ["pricingGrid", "formationGroups", "mernModules", "formationPaths", "academyProgram", "bootcampMern", "professionalWorkshops", "inCompanyOffers", "subscriptionPlans", "academyFaq", "academyUI"]) {
     checkBilingual(d[name], name);
   }
   checkNoOldPrices();

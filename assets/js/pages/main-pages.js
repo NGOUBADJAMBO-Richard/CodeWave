@@ -243,12 +243,11 @@ function renderFooter() {
           </div>
           <div>
             <p class="footer-col-title">Newsletter</p>
-            <form action="https://formspree.io/f/mpweqqzz" method="POST" onsubmit="handleNewsletterSubmit(event)" class="footer-cli">
-              <input type="hidden" name="_subject" value="Inscription newsletter">
-              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <form onsubmit="handleNewsletterSubmit(event)" class="footer-cli">
+              ${formHiddenFields("newsletter", "Inscription newsletter")}
               <label for="newsletter-email" class="sr-only">${isEn ? "Your email" : "Votre email"}</label>
               <span class="ft-prompt" aria-hidden="true">&gt;</span>
-              <input id="newsletter-email" name="email" type="email" required autocomplete="email" placeholder="${isEn ? "your@email.com" : "votre@email.com"}">
+              <input id="newsletter-email" name="email" type="email" maxlength="160" required autocomplete="email" placeholder="${isEn ? "your@email.com" : "votre@email.com"}">
               <button type="submit" aria-label="${isEn ? "Subscribe" : "S'inscrire"}">${lineIcon("code", 16)}</button>
             </form>
             <p class="text-xs mt-2" style="color:#94a3b8">${isEn ? "Web tips every month. No spam." : "Conseils web chaque mois. Sans spam."}</p>
@@ -278,7 +277,8 @@ function renderFooter() {
         <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="back-to-top">${isEn ? "Back to top" : "Haut de page"} <svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div>
     </div>
-  </footer>`;
+  </footer>
+  <button type="button" class="scroll-ring" onclick="window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' })" aria-label="${isEn ? "Back to top" : "Revenir en haut"}">${lineIcon("arrow", 18)}</button>`;
 }
 
 // ==================== HOME PAGE ====================
@@ -367,6 +367,9 @@ function renderServicesBento({ st, isEn, arrow, rail = false, headingTag = "h3" 
 `;
 }
 
+// Projets de la scène d'accueil, dans l'ordre : ceux qui ont une vraie capture d'écran.
+const HOME_PROJECT_IDS = [18, 17, 16, 7, 14];
+
 function renderHome() {
   const t = translations[state.lang];
   const ht = t.hero;
@@ -374,7 +377,7 @@ function renderHome() {
   const pt = t.portfolio;
 
   // Cinq projets : le premier à la une (2 colonnes) remplit exactement la grille, sans case vide.
-  const featuredProjects = portfolioProjects.slice(0, 5);
+  const featuredProjects = HOME_PROJECT_IDS.map((id) => portfolioProjects.find((p) => p.id === id));
   const isEn = state.lang === "en";
   const arrow = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
   // Dernière ligne du titre mise en valeur (dégradé + onde qui se dessine).
@@ -390,6 +393,7 @@ function renderHome() {
       <canvas class="wave-field" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-orb" aria-hidden="true"><i></i></div>
+      <div class="hero-shapes" aria-hidden="true">${renderCodeShapes()}</div>
       <div class="relative max-w-6xl mx-auto px-4 md:px-8 w-full">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="min-w-0">
@@ -491,25 +495,21 @@ function renderHome() {
     <!-- ACADEMY (renvoi vers la page Formations) -->
     <div class="max-w-6xl mx-auto px-4 md:px-8 pt-16">${renderServicesTrainings()}</div>
 
-    <!-- PORTFOLIO PREVIEW -->
-    <section class="py-20" style="background:color-mix(in srgb, var(--card) 60%, transparent); border-top:1px solid var(--border); border-bottom:1px solid var(--border)">
-      <div class="max-w-6xl mx-auto px-4 md:px-8">
-        ${sectionHead({
-          index: "03",
-          label: pt.label,
-          title: pt.title,
-          lead: pt.sub,
-          action: `<button onclick="navigate('portfolio')" class="btn-outline">${isEn ? "View all projects" : "Voir tous les projets"} ${arrow}</button>`,
-        })}
-        <div class="snap-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          ${featuredProjects
-            .map(
-              (p, i) => renderProjectCard(p, i, "h3", i === 0 ? "project-feature md:col-span-2" : ""),
-            )
-            .join("")}
-        </div>
-        <div class="text-center mt-10">
-          <button onclick="navigate('contact')" class="btn-primary">${pt.cta} <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <!-- PROJETS : scène de nuit, panneaux qui s'empilent au défilement -->
+    <section class="night-scene py-24" aria-labelledby="projects-title">
+      <div class="night-sky" aria-hidden="true">
+        <i class="night-moon"></i>
+        ${renderCodeShapes()}
+        <svg class="night-sea" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0,90 C240,30 480,150 720,90 C960,30 1200,150 1440,90 V220 H0Z"/><path d="M0,130 C240,80 480,190 720,130 C960,80 1200,190 1440,130 V220 H0Z"/><path d="M0,170 C240,130 480,215 720,170 C960,130 1200,215 1440,170 V220 H0Z"/></svg>
+      </div>
+      <div class="relative max-w-6xl mx-auto px-4 md:px-8">
+        ${sectionHead({ index: "03", label: pt.label, title: pt.title, lead: pt.sub, dark: true, id: "projects-title" })}
+        <ol class="showcase">
+          ${featuredProjects.map((p, i) => renderShowcasePanel(p, i, featuredProjects.length)).join("")}
+        </ol>
+        <div class="flex flex-wrap gap-3 justify-center mt-12">
+          <button onclick="navigate('portfolio')" class="btn-primary">${isEn ? "View all projects" : "Voir tous les projets"} ${arrow}</button>
+          <button onclick="navigate('contact')" class="btn-outline night-outline">${pt.cta}</button>
         </div>
       </div>
     </section>
@@ -662,23 +662,54 @@ function renderQuoteMethod() {
       </section>`;
 }
 
-// Les formations ont leur propre page : un simple renvoi, sans dupliquer les prix.
+// Les formations ont leur page et leur plateforme : un simple renvoi, sans dupliquer les prix.
 function renderServicesTrainings() {
   const isEn = state.lang === "en";
   return `
       <div class="card p-6 md:p-8 mb-12 reveal flex flex-col md:flex-row md:items-center justify-between gap-6" style="border-top:3px solid var(--primary)">
         <div>
           <p class="section-label mb-2">CodeWave Academy</p>
-          <h3 class="font-display font-700 text-xl mb-2" style="color:var(--fg)">${isEn ? "Want to learn instead?" : "Envie d'apprendre à le faire vous-même ?"}</h3>
-          <p class="text-sm" style="color:var(--muted)">${isEn ? "FullStack MERN bootcamp, React and Node.js modules, WordPress, SEO and AI workshops — small groups, hands-on." : "Bootcamp FullStack MERN, modules React et Node.js, ateliers WordPress, SEO et IA — petits groupes, 70 % de pratique."}</p>
+          <h3 class="font-display font-700 text-xl mb-2" style="color:var(--fg)">${isEn ? "Our training platform is open" : "Notre plateforme de formation est ouverte"}</h3>
+          <p class="text-sm" style="color:var(--muted)">${isEn ? "Become an application developer in 9 months, 100% online and starting from scratch: web, Flutter and AI. Coming soon: a FullStack MERN bootcamp, modules and workshops." : "Devenez développeur d'applications en 9 mois, 100 % en ligne et en partant de zéro : web, Flutter et IA. À venir : bootcamp FullStack MERN, modules et ateliers."}</p>
         </div>
-        <button onclick="navigate('formations')" class="btn-primary whitespace-nowrap">${isEn ? "See our courses" : "Voir les formations"} →</button>
+        <div class="flex flex-col gap-3">
+          <a href="${ACADEMY_PLATFORM_URL}" target="_blank" rel="noopener noreferrer" class="btn-primary justify-center whitespace-nowrap">${isEn ? "Discover the Academy" : "Découvrir l'Academy"}</a>
+          <button onclick="navigate('formations')" class="btn-outline justify-center whitespace-nowrap">${isEn ? "See our courses" : "Voir les formations"}</button>
+        </div>
       </div>`;
 }
 
 // Carte projet partagée (accueil et page Portfolio). Vrai lien : clavier, nouvel onglet, partage ;
 // le clic ouvre la fiche sur place quand ses données sont chargées.
 // `extraClass` : variantes de mise en page (ex. projet à la une sur l'accueil).
+// Symboles de code en relief (décor) : l'épaisseur vient d'ombres superposées, sans image ni 3D.
+function renderCodeShapes() {
+  return ["&lt;/&gt;", "{ }", "[ ]", "( )"].map((glyph, i) => `<b class="code-shape code-shape-${i + 1}">${glyph}</b>`).join("");
+}
+
+// Panneau de projet plein écran de l'accueil.
+function renderShowcasePanel(p, i, total) {
+  const isEn = state.lang === "en";
+  return `
+          <li class="showcase-item" style="--i:${i}">
+            <article class="showcase-panel" style="--tint:${p.color}">
+              <div class="showcase-text">
+                <p class="showcase-count"><b>${i + 1}</b> ${isEn ? "of" : "sur"} ${total} <span>${p.category}</span></p>
+                <h3 class="font-display font-700">${p.title}</h3>
+                <p>${p.subtitle}</p>
+                <ul>${p.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>
+                <a href="./portfolio.html?projet=${p.id}" onclick="event.preventDefault(); navigateToPortfolioDetail(${p.id})" class="btn-primary">${isEn ? "View project" : "Voir le projet"} ${lineIcon("arrow", 16)}</a>
+              </div>
+              <div class="showcase-shot">
+                <div class="showcase-frame">
+                  <div class="project-mock-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                  ${p.image ? `<img src="${p.image}" alt="${isEn ? "Screenshot of" : "Capture d'écran du projet"} ${p.title}" width="800" height="363" loading="lazy" decoding="async">` : `<div class="showcase-blank" aria-hidden="true">${p.title}</div>`}
+                </div>
+              </div>
+            </article>
+          </li>`;
+}
+
 function renderProjectCard(p, i, headingTag, extraClass = "") {
   const tint = `color:${p.color};color:color-mix(in srgb, ${p.color} 50%, var(--fg))`;
   return `
@@ -859,7 +890,7 @@ function renderBlog() {
             </div>
           </div>
           <div class="p-6 md:p-8 md:w-3/5 flex flex-col justify-center">
-            <span class="badge badge-blue mb-3">${isEn ? featured.categoryEn : featured.category}</span>
+            <span class="badge badge-blue mb-3 self-start">${isEn ? featured.categoryEn : featured.category}</span>
             <h2 class="font-display font-700 text-xl md:text-2xl leading-tight mb-3 group-hover:text-blue-600 transition-colors" style="color:var(--fg)">${isEn ? featured.titleEn : featured.title}</h2>
             <p class="text-sm leading-relaxed mb-4" style="color:var(--muted)">${isEn ? featured.excerptEn : featured.excerpt}</p>
             <div class="flex items-center gap-4 text-xs" style="color:var(--muted)">
@@ -1061,8 +1092,7 @@ function renderPartnership() {
         [String(t.section2.profiles.length), isEn ? "profiles we are looking for" : "profils recherchés"],
         [String(t.section3.steps.length), isEn ? "steps to get started" : "étapes pour démarrer"],
       ],
-      // Adresse publique du formulaire (l'ancienne pointait vers la vue d'édition du propriétaire).
-      actions: `<a href="https://docs.google.com/forms/d/1viH1bGb7YTWTVj-i2xGllViKp3JVFsvm9FJEGXAdSZU/viewform" target="_blank" rel="noopener noreferrer" class="btn-primary">${t.cta} ${lineIcon("link", 16)}</a>
+      actions: `<a href="#partner-form" class="btn-primary">${t.cta} ${lineIcon("arrow", 16)}</a>
           <p class="w-full text-sm" style="color:var(--muted)">${t.ctaSub}</p>`,
     })}
     <div class="max-w-6xl mx-auto px-4 md:px-8">
@@ -1131,18 +1161,88 @@ function renderPartnership() {
         </div>
       </div>
 
-      <!-- Final CTA -->
-      <div class="text-center card p-10" style="background:linear-gradient(135deg, #0B5FFF 0%, #00D1FF 100%); color:white; border:none;">
-        <h3 class="font-display font-700 text-2xl mb-4">Rejoignez notre équipe d'experts</h3>
-        <p class="mb-6 text-white/90">Ensemble, créons l'impact numérique du futur au Gabon.</p>
-        <a href="https://docs.google.com/forms/d/1viH1bGb7YTWTVj-i2xGllViKp3JVFsvm9FJEGXAdSZU/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display font-700 text-lg px-8 py-3" style="background:white;color:#0B5FFF; border-radius:4px; text-decoration:none; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
-          Candidater maintenant
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
+      ${renderPartnerForm()}
     </div>
   </div>`;
+}
+
+// Un champ de formulaire. `options` en fait une liste ; `rows`, une zone de texte.
+function formField({ prefix, name, label, required = false, type = "text", placeholder = "", autocomplete = "off", maxlength = 160, options, rows }) {
+  const id = `${prefix}-${name}`;
+  const attrs = `id="${id}" name="${name}" ${required ? "required" : ""} class="quote-input${rows ? " resize-none" : ""}"`;
+  const control = options
+    ? `<select ${attrs}><option value="">${state.lang === "en" ? "Choose…" : "Choisir…"}</option>${options.map((o) => `<option>${o}</option>`).join("")}</select>`
+    : rows
+      ? `<textarea ${attrs} rows="${rows}" maxlength="${maxlength}" placeholder="${placeholder}"></textarea>`
+      : `<input ${attrs} type="${type}" maxlength="${maxlength}" autocomplete="${autocomplete}" placeholder="${placeholder}">`;
+  return `<div><label for="${id}" class="quote-label">${label}${required ? " *" : ""}</label>${control}</div>`;
+}
+
+function renderPartnerForm() {
+  const isEn = state.lang === "en";
+  const field = (options) => formField({ prefix: "partner", ...options });
+  const row = (...fields) => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${fields.map(field).join("")}</div>`;
+  return `
+      <section id="partner-form" class="max-w-3xl mx-auto" aria-labelledby="partner-form-title">
+        <div class="card p-6 md:p-8 quote-card">
+          <div class="quote-head">
+            <div>
+              <p class="section-label mb-2">${isEn ? "Application" : "Candidature"}</p>
+              <h2 id="partner-form-title" class="font-display font-700 text-xl" style="color:var(--fg)">${isEn ? "Let's talk about your partnership" : "Parlons de votre partenariat"}</h2>
+            </div>
+          </div>
+          <p class="text-sm mb-6" style="color:var(--muted)">${isEn ? "Fields marked with * are required." : "Les champs marqués d'une * sont obligatoires."}</p>
+          <form onsubmit="handlePartnerSubmit(event)" class="space-y-4">
+            ${formHiddenFields("partnership", "Demande de partenariat (site web)")}
+            ${row(
+              { name: "name", label: isEn ? "Full name" : "Nom complet", required: true, autocomplete: "name", maxlength: 120 },
+              { name: "company", label: isEn ? "Company" : "Entreprise", required: true, autocomplete: "organization" },
+            )}
+            ${row(
+              { name: "role", label: isEn ? "Job title" : "Poste", autocomplete: "organization-title", maxlength: 120 },
+              { name: "city", label: isEn ? "City" : "Ville", autocomplete: "address-level2", maxlength: 80 },
+            )}
+            ${row(
+              { name: "email", label: "Email", type: "email", required: true, autocomplete: "email" },
+              { name: "phone", label: isEn ? "Phone / WhatsApp" : "Téléphone / WhatsApp", type: "tel", required: true, autocomplete: "tel", placeholder: "+241…", maxlength: 40 },
+            )}
+            ${row(
+              {
+                name: "partner_type",
+                label: isEn ? "Type of partnership" : "Type de partenariat",
+                required: true,
+                options: isEn
+                  ? ["Client referral (commission)", "Joint project development", "Technical subcontracting", "Service exchange", "Sponsorship / events", "Other"]
+                  : ["Référence client (commission)", "Co-développement de projets", "Sous-traitance technique", "Échange de services", "Sponsoring / événementiel", "Autre"],
+              },
+              { name: "sector", label: isEn ? "Industry" : "Secteur d'activité", required: true },
+            )}
+            ${field({
+              name: "message",
+              label: isEn ? "Your proposal and expectations" : "Votre proposition et vos attentes",
+              required: true,
+              rows: 5,
+              maxlength: 5000,
+              placeholder: isEn ? "Why work together, what you bring, what you expect from us…" : "Pourquoi collaborer, ce que vous apportez, ce que vous attendez de nous…",
+            })}
+            <details class="quote-more">
+              <summary>${isEn ? "Add details (optional)" : "Ajouter des précisions (facultatif)"}</summary>
+              <div class="space-y-4 pt-4">
+                ${row(
+                  { name: "size", label: isEn ? "Team size" : "Taille de l'entreprise", maxlength: 80, placeholder: isEn ? "Number of employees" : "Nombre d'employés" },
+                  { name: "experience", label: isEn ? "Years of experience" : "Années d'expérience", maxlength: 40 },
+                )}
+                ${field({ name: "website", label: isEn ? "Website / LinkedIn" : "Site web / LinkedIn", autocomplete: "url", maxlength: 300 })}
+                ${field({ name: "clients", label: isEn ? "Target clients or projects" : "Clients ou projets ciblés", rows: 2, maxlength: 1000 })}
+                ${field({ name: "partners", label: isEn ? "Existing technical partners" : "Partenaires techniques actuels", rows: 2, maxlength: 1000 })}
+              </div>
+            </details>
+            <button type="submit" class="btn-primary w-full justify-center">${isEn ? "Send my application" : "Envoyer ma demande"} ${lineIcon("arrow", 16)}</button>
+            <p class="quote-note">${isEn ? "Your details are only used to answer you." : "Vos informations servent uniquement à vous répondre."} <a href="./privacy.html" class="underline">${isEn ? "Privacy policy" : "Politique de confidentialité"}</a></p>
+          </form>
+          <div id="partner-status" role="status" aria-live="polite" class="mt-4"></div>
+        </div>
+      </section>`;
 }
 
 function renderContact() {
@@ -1203,30 +1303,26 @@ function renderContact() {
             <span class="quote-badge">${lineIcon("clock", 15)} ${isEn ? "Reply within 24h" : "Réponse sous 24 h"}</span>
           </div>
           <p class="text-sm mb-6" style="color:var(--muted)">${isEn ? "The more precise this brief, the more accurate your quote. Fields marked with * are required." : "Plus ce brief est précis, plus votre devis sera juste. Les champs marqués d'une * sont obligatoires."}</p>
-          <form
-          action="https://formspree.io/f/mpweqqzz"
-          method="POST"
-          onsubmit="handleFormSubmit(event)" class="space-y-4">
-            <input type="hidden" name="_subject" value="${isEn ? "New quote brief (website)" : "Nouvelle fiche devis (site web)"}">
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+            ${formHiddenFields("contact", "Nouvelle fiche devis (site web)")}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="contact-name" class="quote-label">${t.name} *</label>
-              <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="${t.name}" class="quote-input">
+              <input id="contact-name" name="name" type="text" maxlength="120" required autocomplete="name" placeholder="${t.name}" class="quote-input">
             </div>
             <div>
               <label for="contact-email" class="quote-label">${t.email} *</label>
-              <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="${t.email}" class="quote-input">
+              <input id="contact-email" name="email" type="email" maxlength="160" required autocomplete="email" placeholder="${t.email}" class="quote-input">
             </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="contact-company" class="quote-label">${isEn ? "Company" : "Entreprise"}</label>
-              <input id="contact-company" name="company" type="text" autocomplete="organization" placeholder="${isEn ? "Optional" : "Facultatif"}" class="quote-input">
+              <input id="contact-company" name="company" type="text" maxlength="160" autocomplete="organization" placeholder="${isEn ? "Optional" : "Facultatif"}" class="quote-input">
             </div>
             <div>
               <label for="contact-phone" class="quote-label">${isEn ? "Phone / WhatsApp" : "Téléphone / WhatsApp"}</label>
-              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="+241…" class="quote-input">
+              <input id="contact-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+241…" class="quote-input">
             </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1264,10 +1360,10 @@ function renderContact() {
             </div>
             <div>
               <label for="contact-message" class="quote-label">${isEn ? "Your project" : "Votre projet"} *</label>
-              <textarea id="contact-message" name="message" rows="5" required placeholder="${isEn ? "What you sell, who your clients are, what the site must achieve, examples you like…" : "Ce que vous vendez, à qui, ce que le site doit accomplir, des exemples que vous aimez…"}" class="quote-input resize-none"></textarea>
+              <textarea id="contact-message" name="message" rows="5" maxlength="5000" required placeholder="${isEn ? "What you sell, who your clients are, what the site must achieve, examples you like…" : "Ce que vous vendez, à qui, ce que le site doit accomplir, des exemples que vous aimez…"}" class="quote-input resize-none"></textarea>
             </div>
             <button type="submit" class="btn-primary w-full justify-center">${isEn ? "Send my brief" : "Envoyer ma fiche devis"} <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
-            <p class="quote-note">${isEn ? "Your details are used to answer you, and never shared." : "Vos informations servent uniquement à vous répondre, et ne sont jamais transmises à des tiers."}</p>
+            <p class="quote-note">${isEn ? "Your details are only used to answer you, and never sold." : "Vos informations servent uniquement à vous répondre, et ne sont jamais vendues."}</p>
           </form>
           <div id="form-status" role="status" aria-live="polite" class="mt-4"></div>
           <ul class="quote-reassure">
@@ -1282,25 +1378,38 @@ function renderContact() {
   </div>`;
 }
 
-// ==================== ENVOI DES FORMULAIRES (Formspree) ====================
-const FORM_TIMEOUT_MS = 15000;
+// ==================== ENVOI DES FORMULAIRES (Gmail via Apps Script, sinon Formspree) ====================
+const FORM_TIMEOUT_MS = 20000;
+const FORM_URL = FORMS_ENDPOINT || "https://formspree.io/f/mpweqqzz";
 
-// Envoie un formulaire à son action Formspree. Ne vide le formulaire qu'en cas de succès confirmé :
+// Type lu par le script, objet pour Formspree, et champ piège invisible contre les robots.
+function formHiddenFields(type, subject) {
+  return `<input type="hidden" name="form_type" value="${type}">
+            <input type="hidden" name="_subject" value="${subject}">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">`;
+}
+
+// Ne vide le formulaire qu'en cas de succès confirmé :
 // sur une connexion instable, la saisie n'est jamais perdue.
 async function submitForm(form, statusEl, messages) {
   const button = form.querySelector("[type=submit]");
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FORM_TIMEOUT_MS);
+  // Encodage « simple » : pas de requête CORS préalable, qu'Apps Script ne gère pas.
+  const body = new URLSearchParams(new FormData(form));
+  body.set("_elapsed", String(Math.round(performance.now())));
   button.disabled = true;
   statusEl.innerHTML = `<p style="color:var(--muted)">${messages.sending}</p>`;
   try {
-    const response = await fetch(form.action, {
+    const response = await fetch(FORM_URL, {
       method: "POST",
-      body: new FormData(form),
+      body,
       headers: { Accept: "application/json" },
       signal: controller.signal,
     });
-    if (!response.ok) throw new Error(`Formspree HTTP ${response.status}`);
+    // Apps Script répond toujours 200 : seul « ok » confirme l'envoi.
+    const result = response.ok ? await response.json() : {};
+    if (!result.ok) throw new Error(`HTTP ${response.status} ${result.error || ""}`);
     statusEl.innerHTML = `<p class="p-4 font-display font-700" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:var(--fg)">${messages.success}</p>`;
     form.reset();
   } catch (error) {
@@ -1319,6 +1428,16 @@ function handleFormSubmit(e) {
     sending: isEn ? "Sending…" : "Envoi en cours…",
     success: isEn ? "✓ Message sent! We'll reply within 24h." : "✓ Message envoyé ! Nous vous répondons sous 24h.",
     error: isEn ? "Your message could not be sent (connection or server issue). Your text is still here: try again, or write to us on" : "Votre message n'a pas pu partir (connexion ou serveur). Votre texte est conservé : réessayez, ou écrivez-nous sur",
+  });
+}
+
+function handlePartnerSubmit(e) {
+  e.preventDefault();
+  const isEn = state.lang === "en";
+  submitForm(e.target, document.getElementById("partner-status"), {
+    sending: isEn ? "Sending…" : "Envoi en cours…",
+    success: isEn ? "✓ Application sent! We will get back to you." : "✓ Demande envoyée ! Nous revenons vers vous.",
+    error: isEn ? "Your application could not be sent (connection or server issue). Your text is still here: try again, or write to us on" : "Votre demande n'a pas pu partir (connexion ou serveur). Votre texte est conservé : réessayez, ou écrivez-nous sur",
   });
 }
 

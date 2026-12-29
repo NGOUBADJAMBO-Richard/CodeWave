@@ -1,3 +1,10 @@
+// Plateforme CodeWave Academy, liée depuis l'accueil, Services et Formations.
+const ACADEMY_PLATFORM_URL = "https://codewave-academy.mgncodewave18.workers.dev/";
+
+// Adresse publique (/exec) du script Google qui transmet les formulaires à Gmail : docs/formulaires/README.md.
+// Vide : les formulaires passent par Formspree.
+const FORMS_ENDPOINT = "https://script.google.com/macros/s/AKfycbybKMqDjQ3uk0JNLmDbh9G659A6jm7iwC6VLJJs7SQLs-wu_hzob4Ze2QtfwkIswiaE/exec";
+
 // ==================== GRILLE TARIFAIRE (XAF) ====================
 // Source unique des prix des prestations : cartes, grille complète et messages WhatsApp en dérivent.
 // Pour changer un prix, modifier uniquement `amount` ici.
@@ -327,7 +334,7 @@ const translations = {
       },
       cta: "Remplir le formulaire de partenariat",
       ctaSub:
-        "Le formulaire s’ouvre dans un nouvel onglet (Google Forms).",
+        "Trois minutes suffisent, sans quitter le site.",
     },
     contact: {
       label: "Contact",
@@ -590,7 +597,7 @@ const translations = {
         ],
       },
       cta: "Fill in the Partnership Form",
-      ctaSub: "The form opens in a new tab (Google Forms).",
+      ctaSub: "It takes three minutes, without leaving the site.",
     },
     contact: {
       label: "Contact",
@@ -621,6 +628,16 @@ const translations = {
 
 // ==================== DATA ====================
 const portfolioProjects = [
+  {
+    id: 18,
+    image: "./assets/images/portfolio/codewave-academy.webp",
+    title: "CodeWave Academy",
+    subtitle: "Plateforme de formation en ligne",
+    category: "Application",
+    tags: ["Application web (PWA)", "Formation"],
+    url: "https://ngoubadjambo-richard.github.io/CodeWave/portfolio.html?projet=18",
+    color: "#0B5FFF",
+  },
   {
     id: 1,
     title: "Waz'UP",
@@ -786,17 +803,59 @@ const portfolioProjects = [
 
 const blogPosts = [
   {
+    id: 8,
+    title: "CodeWave Academy ouvre : devenir développeur d'applications en 9 mois",
+    titleEn: "CodeWave Academy is open: become an app developer in 9 months",
+    category: "Actualités",
+    categoryEn: "News",
+    date: "29 décembre 2026",
+    dateEn: "December 29, 2026",
+    read: "1",
+    featured: true,
+    url: "https://ngoubadjambo-richard.github.io/CodeWave/blog.html?article=8",
+    excerpt: "Notre plateforme de formation est prête à accueillir ses premiers étudiants. Programme, rythme, tarifs : ce qu'il faut savoir avant de s'inscrire.",
+    excerptEn: "Our training platform is ready to welcome its first students. Programme, pace, fees: what to know before you enrol.",
+  },
+  {
+    id: 9,
+    title: "Accepter Airtel Money et Moov Money sur votre site : les étapes",
+    titleEn: "Accepting Airtel Money and Moov Money on your website: the steps",
+    category: "Tutoriels",
+    categoryEn: "Tutorials",
+    date: "29 décembre 2026",
+    dateEn: "December 29, 2026",
+    read: "1",
+    featured: false,
+    url: "https://ngoubadjambo-richard.github.io/CodeWave/blog.html?article=9",
+    excerpt: "Du choix du prestataire au remboursement, les points à régler avant d'encaisser votre premier paiement en ligne.",
+    excerptEn: "From choosing a provider to handling refunds, what to settle before you take your first online payment.",
+  },
+  {
+    id: 10,
+    title: "Préparer le brief de votre site web : 6 questions à se poser",
+    titleEn: "Preparing your website brief: 6 questions to ask yourself",
+    category: "Conseils",
+    categoryEn: "Tips",
+    date: "29 décembre 2026",
+    dateEn: "December 29, 2026",
+    read: "1",
+    featured: false,
+    url: "https://ngoubadjambo-richard.github.io/CodeWave/blog.html?article=10",
+    excerpt: "Un brief clair évite les allers-retours et donne un devis juste. Six questions pour préparer le vôtre en une demi-heure.",
+    excerptEn: "A clear brief avoids back and forth and leads to an accurate quote. Six questions to prepare yours in half an hour.",
+  },
+  {
     id: 1,
     title:
-      "10 raisons de créer un site web pour votre entreprise au Gabon en 2025",
+      "10 raisons de créer un site web pour votre entreprise au Gabon",
     titleEn:
-      "10 reasons to create a website for your business in Gabon in 2025",
+      "10 reasons to create a website for your business in Gabon",
     category: "Conseils",
     categoryEn: "Tips",
     date: "10 décembre 2024",
     dateEn: "December 10, 2024",
-    read: "5",
-    featured: true,
+    read: "2",
+    featured: false,
     url: "https://ngoubadjambo-richard.github.io/CodeWave/blogs/10-raisons-creer-site-web-gabon.html",
     excerpt:
       "Dans un monde de plus en plus numérique, avoir une présence en ligne n'est plus un luxe mais une nécessité.",
@@ -811,7 +870,7 @@ const blogPosts = [
     categoryEn: "Tutorials",
     date: "8 décembre 2024",
     dateEn: "December 8, 2024",
-    read: "6",
+    read: "1",
     featured: false,
     url: "https://ngoubadjambo-richard.github.io/CodeWave/blogs/optimiser-seo-gabon.html",
     excerpt:
@@ -827,7 +886,7 @@ const blogPosts = [
     categoryEn: "Tips",
     date: "5 décembre 2024",
     dateEn: "December 5, 2024",
-    read: "4",
+    read: "1",
     featured: false,
     url: "https://ngoubadjambo-richard.github.io/CodeWave/blogs/erreurs-site-ecommerce.html",
     excerpt:
@@ -837,13 +896,13 @@ const blogPosts = [
   },
   {
     id: 4,
-    title: "Les tendances web design 2025 à adopter au Gabon",
-    titleEn: "Web design trends 2025 to adopt in Gabon",
+    title: "5 tendances web design à adopter au Gabon",
+    titleEn: "5 web design trends to adopt in Gabon",
     category: "Actualités",
     categoryEn: "News",
     date: "1er décembre 2024",
     dateEn: "December 1, 2024",
-    read: "5",
+    read: "1",
     featured: false,
     url: "https://ngoubadjambo-richard.github.io/CodeWave/blogs/tendances-web-design-2025.html",
     excerpt:
@@ -858,7 +917,7 @@ const blogPosts = [
     categoryEn: "Entrepreneurship",
     date: "28 novembre 2024",
     dateEn: "November 28, 2024",
-    read: "7",
+    read: "1",
     featured: false,
     url: "https://ngoubadjambo-richard.github.io/CodeWave/blogs/monetiser-site-web.html",
     excerpt:
@@ -874,7 +933,7 @@ const blogPosts = [
     categoryEn: "Tutorials",
     date: "25 novembre 2024",
     dateEn: "November 25, 2024",
-    read: "8",
+    read: "1",
     featured: false,
     url: "https://ngoubadjambo-richard.github.io/CodeWave/blogs/strategie-contenu-blog.html",
     excerpt:
@@ -890,7 +949,7 @@ const blogPosts = [
     categoryEn: "Tips",
     date: "20 novembre 2024",
     dateEn: "November 20, 2024",
-    read: "5",
+    read: "1",
     featured: false,
     url: "https://ngoubadjambo-richard.github.io/CodeWave/blogs/vitesse-chargement-site-web.html",
     excerpt:

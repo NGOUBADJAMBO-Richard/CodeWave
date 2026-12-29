@@ -213,6 +213,7 @@ function renderBlogDetail(postId) {
   const relatedIds = Object.keys(blogDetails)
     .map(Number)
     .filter((id) => id !== postId)
+    .sort((a, b) => b - a)
     .slice(0, 3);
 
   return `
@@ -231,9 +232,10 @@ function renderBlogDetail(postId) {
     <div class="max-w-4xl mx-auto px-4 md:px-8">
       <!-- Article Header -->
       <div class="mb-10">
-        <div class="flex items-center gap-3 mb-5">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5">
           <span class="badge" style="background:${catColor}18;color:${catColor};color:color-mix(in srgb, ${catColor} 50%, var(--fg))">${cat}</span>
           <span class="text-sm" style="color:var(--muted)">${isEn ? post.dateEn : post.date}</span>
+          ${post.updated ? `<span class="text-sm" style="color:var(--muted)">· ${isEn ? `updated ${post.updatedEn}` : `mis à jour le ${post.updated}`}</span>` : ""}
           <span class="text-sm" style="color:var(--muted)">· ${post.read} ${isEn ? "min read" : "min de lecture"}</span>
         </div>
         <h1 class="font-display font-700 leading-tight mb-5" style="font-size:clamp(1.8rem,4vw,2.8rem);color:var(--fg)">${title}</h1>
@@ -304,17 +306,7 @@ function renderBlogDetail(postId) {
         </button>
       </div>
 
-      <!-- Partage : l'URL réelle de l'article, pour que le partage ramène du trafic ici. -->
-      <div class="flex flex-wrap items-center gap-3 mb-12 p-5 card reveal">
-        <p class="font-display font-700 text-sm flex-shrink-0" style="color:var(--fg)">${isEn ? "Share:" : "Partager :"}</p>
-        <a href="https://wa.me/?text=${encodeURIComponent(title + " — M.G.N CodeWave")}%20${encodeURIComponent(articleUrl)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm px-4 py-2 hover:opacity-80 transition-opacity" style="background:#25D366;color:#0f172a">
-          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          WhatsApp
-        </a>
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm px-4 py-2 hover:opacity-80 transition-opacity" style="background:#0077b5;color:white">
-          LinkedIn
-        </a>
-      </div>
+      ${shareLinks(title, articleUrl, isEn)}
 
       <!-- Related articles -->
       <div>
@@ -348,12 +340,24 @@ function navigateToBlogDetail(id) {
 }
 
 // ==================== CAREERS PAGE ====================
+// Partage d'une fiche (article, offre d'emploi).
+function shareLinks(title, url, isEn) {
+  return `
+      <!-- Partage : l'URL réelle de la fiche, pour que le partage ramène du trafic ici. -->
+      <div class="flex flex-wrap items-center gap-3 mb-12 p-5 card reveal">
+        <p class="font-display font-700 text-sm flex-shrink-0" style="color:var(--fg)">${isEn ? "Share:" : "Partager :"}</p>
+        <a href="https://wa.me/?text=${encodeURIComponent(title + " — M.G.N CodeWave")}%20${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm px-4 py-2 hover:opacity-80 transition-opacity" style="background:#25D366;color:#0f172a">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm px-4 py-2 hover:opacity-80 transition-opacity" style="background:#0077b5;color:white">
+          LinkedIn
+        </a>
+      </div>`;
+}
+
 function renderCareers() {
   const isEn = state.lang === "en";
-  const activeJob = state.activeJob || null;
-
-  if (activeJob) return renderJobDetail(activeJob);
-
   return `
   <div class="page pb-16">
     ${renderPageHero({ label: isEn ? "Careers" : "Recrutement", title: isEn ? "Join our\nTeam" : "Rejoignez\nnotre équipe", path: "careers", facts: [[String(Object.values(careersData).flat().length), isEn ? "open positions" : "postes ouverts"], [String(careersData.freelance.length), isEn ? "freelance missions" : "missions freelance"], [isEn ? "Remote" : "Télétravail", isEn ? "work from anywhere in Gabon" : "depuis tout le Gabon"]], sub: isEn ? "We're a growing digital startup based in Libreville. We're looking for motivated, autonomous talents ready to grow with us." : "Nous sommes une start-up digitale en croissance basée à Libreville. Nous cherchons des talents motivés et autonomes, prêts à grandir avec nous." })}
@@ -454,15 +458,8 @@ function renderCareers() {
         </div>
       </div>
 
-      <!-- Spontaneous application -->
-      <div class="p-8 text-center reveal" style="background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #334155">
-        <div class="mb-4 flex justify-center" style="color:var(--primary-fg)">${lineIcon("mail", 40)}</div>
-        <h3 class="font-display font-700 text-white text-2xl mb-3">${isEn ? "Don't see the right position?" : "Vous ne trouvez pas le poste idéal ?"}</h3>
-        <p class="mb-6" style="color:#94a3b8">${isEn ? "Send us a spontaneous application! We're always looking for motivated talent." : "Envoyez-nous une candidature spontanée ! Nous sommes toujours à la recherche de talents motivés."}</p>
-        <a href="mailto:mgncodewave18@gmail.com?subject=Candidature Spontanée CodeWave" class="btn-primary" style="background:#0B5FFF;border-color:var(--primary-fg)">
-          ${isEn ? "Send My Application" : "Envoyer Ma Candidature"} ${iconFromEmoji("✉", 16)} 
-        </a>
-      </div>
+      <!-- Candidature : une offre précise ou spontanée -->
+      ${renderApplyForm(null)}
     </div>
   </div>`;
 }
@@ -496,13 +493,14 @@ function renderJobDetail(jobId) {
   const allJobs = [...careersData.freelance, ...careersData.cdi];
   const job = allJobs.find((j) => j.id === jobId);
   if (!job) {
-    state.activeJob = null;
+    state.page = "careers";
     return renderCareers();
   }
 
   const reqs = isEn ? job.requirementsEn : job.requirements;
   const missions = isEn ? job.missionsEn : job.missions;
   const desc = isEn ? job.descriptionEn : job.description;
+  const title = isEn ? job.titleEn || job.title : job.title;
 
   return `
   <div class="page pt-28 pb-16">
@@ -511,7 +509,7 @@ function renderJobDetail(jobId) {
       <nav class="flex items-center gap-2 text-sm mb-8" style="color:var(--muted)">
         <button onclick="navigate('careers')" class="hover:text-blue-500">${isEn ? "Careers" : "Recrutement"}</button>
         <span>/</span>
-        <span style="color:var(--fg)">${job.title}</span>
+        <span style="color:var(--fg)" aria-current="page">${title}</span>
       </nav>
 
       <!-- Header -->
@@ -539,6 +537,7 @@ function renderJobDetail(jobId) {
             </div>
           </div>
           <p class="mt-5 leading-relaxed" style="color:var(--muted)">${desc}</p>
+          <a href="#apply-form" class="btn-primary mt-6">${isEn ? "Apply" : "Postuler"} ${lineIcon("arrow", 16)}</a>
         </div>
       </div>
 
@@ -579,21 +578,11 @@ function renderJobDetail(jobId) {
         </div>
       </div>
 
-      <!-- Apply CTA -->
-      <div class="card p-8 text-center reveal" style="background:linear-gradient(135deg,${job.color}18,${job.color}08);border-color:${job.color}30">
-        <h3 class="font-display font-700 text-xl mb-3" style="color:var(--fg)">${isEn ? "Interested in this position?" : "Ce poste vous intéresse ?"}</h3>
-        <p class="mb-6" style="color:var(--muted)">${isEn ? "Send your application to our email with your CV and portfolio (if applicable)." : "Envoyez votre candidature par email avec votre CV et portfolio (si applicable)."}</p>
-        <div class="flex flex-wrap gap-3 justify-center">
-          <a href="mailto:mgncodewave18@gmail.com?subject=Candidature — ${job.title}" class="btn-primary">
-            ${isEn ? "Apply Now" : "Postuler Maintenant"} ${iconFromEmoji("✉", 16)} 
-          </a>
-          <a href="https://wa.me/24166198918?text=Bonjour, je souhaite postuler au poste ${job.title}" target="_blank" rel="noopener noreferrer" class="btn-outline">
-            WhatsApp →
-          </a>
-        </div>
-      </div>
+      ${shareLinks(title, `${SITE_ROOT}careers.html?poste=${job.id}`, isEn)}
 
-      <button onclick="state.activeJob=null; render();" class="mt-8 flex items-center gap-2 text-sm hover:text-blue-500 transition-colors" style="color:var(--muted)">
+      ${renderApplyForm(job)}
+
+      <button onclick="navigate('careers')" class="mt-8 flex items-center gap-2 text-sm hover:text-blue-500 transition-colors" style="color:var(--muted)">
         ← ${isEn ? "Back to all positions" : "Retour aux offres"}
       </button>
     </div>
@@ -601,9 +590,62 @@ function renderJobDetail(jobId) {
 }
 
 function openJobDetail(jobId) {
-  state.activeJob = jobId;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  render();
+  openDetail("careers", jobId);
+}
+
+// Candidature : poste imposé depuis une offre, au choix (ou spontanée) depuis la liste.
+function renderApplyForm(job) {
+  const isEn = state.lang === "en";
+  const titleOf = (j) => (isEn ? j.titleEn || j.title : j.title);
+  const field = (options) => formField({ prefix: "apply", ...options });
+  return `
+      <section id="apply-form" class="max-w-3xl mx-auto" aria-labelledby="apply-form-title">
+        <div class="card p-6 md:p-8 quote-card">
+          <div class="quote-head">
+            <div>
+              <p class="section-label mb-2">${isEn ? "Application" : "Candidature"}</p>
+              <h2 id="apply-form-title" class="font-display font-700 text-xl" style="color:var(--fg)">${job ? `${isEn ? "Apply:" : "Postuler :"} ${titleOf(job)}` : isEn ? "Send your application" : "Envoyez votre candidature"}</h2>
+            </div>
+          </div>
+          <p class="text-sm mb-6" style="color:var(--muted)">${isEn ? "Fields marked with * are required." : "Les champs marqués d'une * sont obligatoires."}</p>
+          <form onsubmit="handleApplySubmit(event)" class="space-y-4">
+            ${formHiddenFields("application", "Candidature (site web)")}
+            ${
+              job
+                ? `<input type="hidden" name="position" value="${titleOf(job)} (${job.type})">`
+                : field({
+                    name: "position",
+                    label: isEn ? "Position" : "Poste souhaité",
+                    required: true,
+                    options: [...Object.values(careersData).flat().map((j) => `${titleOf(j)} (${j.type})`), isEn ? "Spontaneous application" : "Candidature spontanée"],
+                  })
+            }
+            ${field({ name: "name", label: isEn ? "Full name" : "Nom complet", required: true, autocomplete: "name", maxlength: 120 })}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${field({ name: "email", label: "Email", type: "email", required: true, autocomplete: "email" })}
+              ${field({ name: "phone", label: isEn ? "Phone / WhatsApp" : "Téléphone / WhatsApp", type: "tel", required: true, autocomplete: "tel", placeholder: "+241…", maxlength: 40 })}
+            </div>
+            <div>
+              ${field({ name: "cv_link", label: isEn ? "Link to your CV, LinkedIn or portfolio" : "Lien vers votre CV, LinkedIn ou portfolio", type: "url", maxlength: 300, placeholder: "https://…" })}
+              <p class="quote-note">${isEn ? "Google Drive: share the file with “Anyone with the link”. No link? We will ask you for your CV." : "Google Drive : partagez le fichier avec « Tous les utilisateurs disposant du lien ». Pas de lien ? Nous vous demanderons votre CV."}</p>
+            </div>
+            ${field({ name: "message", label: isEn ? "Your motivation" : "Votre motivation", required: true, rows: 5, maxlength: 5000, placeholder: isEn ? "Your experience, what you want to do with us, your availability…" : "Votre expérience, ce que vous voulez faire avec nous, vos disponibilités…" })}
+            <button type="submit" class="btn-primary w-full justify-center">${isEn ? "Send my application" : "Envoyer ma candidature"} ${lineIcon("arrow", 16)}</button>
+            <p class="quote-note">${isEn ? "Your details are only used to review your application." : "Vos informations servent uniquement à étudier votre candidature."} <a href="./privacy.html" class="underline">${isEn ? "Privacy policy" : "Politique de confidentialité"}</a></p>
+          </form>
+          <div id="apply-status" role="status" aria-live="polite" class="mt-4"></div>
+        </div>
+      </section>`;
+}
+
+function handleApplySubmit(e) {
+  e.preventDefault();
+  const isEn = state.lang === "en";
+  submitForm(e.target, document.getElementById("apply-status"), {
+    sending: isEn ? "Sending…" : "Envoi en cours…",
+    success: isEn ? "✓ Application sent! We will get back to you." : "✓ Candidature envoyée ! Nous revenons vers vous.",
+    error: isEn ? "Your application could not be sent (connection or server issue). Your text is still here: try again, or write to us on" : "Votre candidature n'a pas pu partir (connexion ou serveur). Votre texte est conservé : réessayez, ou écrivez-nous sur",
+  });
 }
 
 // ==================== LEGAL & SOCIAL PAGES ====================
@@ -842,7 +884,7 @@ function renderPrivacy() {
         <div>
           <p class="font-600 mb-2" style="color:var(--fg)">2.1 Données que vous nous fournissez directement</p>
           <ul class="space-y-1 ml-4">
-            ${["Informations d'identité : nom, prénom, raison sociale", "Coordonnées : email, téléphone, adresse postale", "Informations professionnelles : entreprise, secteur, fonction", "Informations de projet : description, budget, délais", "Données de paiement : informations de facturation (sécurisées)"].map((i) => `<li class="flex items-start gap-2"><span style="color:var(--primary-fg)">•</span>${i}</li>`).join("")}
+            ${["Informations d'identité : nom, prénom, raison sociale", "Coordonnées : email, téléphone, adresse postale", "Informations professionnelles : entreprise, secteur, fonction", "Informations de projet : description, budget, délais", "Candidature : poste visé, lien vers votre CV ou portfolio, motivation", "Données de paiement : informations de facturation (sécurisées)"].map((i) => `<li class="flex items-start gap-2"><span style="color:var(--primary-fg)">•</span>${i}</li>`).join("")}
           </ul>
         </div>
         <div>
@@ -863,6 +905,11 @@ function renderPrivacy() {
             "🛠️",
             "Gestion des services",
             "Traiter vos devis, gérer vos commandes, assurer le suivi de vos projets",
+          ],
+          [
+            "🤝",
+            "Recrutement",
+            "Étudier votre candidature et vous répondre",
           ],
           [
             "💬",
@@ -904,9 +951,9 @@ function renderPrivacy() {
         <p class="font-700 text-sm mb-1" aria-hidden="true" style="color:#00C896">✓ Nous ne vendons jamais vos données personnelles.</p>
         <p>Nous pouvons les partager uniquement avec :</p>
       </div>
-      <p class="mb-3"><strong style="color:var(--fg)">Transferts hors Union européenne :</strong> Formspree et GitHub sont établis aux États-Unis. En nous écrivant via ce site, vos données y transitent. Si vous préférez l'éviter, écrivez-nous directement sur WhatsApp au +241 66 19 89 18 ou par e-mail.</p>
+      <p class="mb-3"><strong style="color:var(--fg)">Transferts hors Union européenne :</strong> ${FORMS_ENDPOINT ? "Google" : "Formspree, Google"} et GitHub sont établis aux États-Unis. En nous écrivant via ce site, vos données y transitent. Si vous préférez l'éviter, écrivez-nous directement sur WhatsApp au +241 66 19 89 18 ou par e-mail.</p>
       <ul class="space-y-2 ml-4">
-        ${["<strong>Formspree, Inc.</strong> (États-Unis) — reçoit et nous transmet le contenu des formulaires de devis et d'inscription à la newsletter : nom, e-mail, téléphone, entreprise, budget indicatif et description de votre projet", "<strong>GitHub, Inc.</strong> (États-Unis) — héberge les pages de ce site et journalise techniquement les accès", "<strong>Google Ireland Ltd.</strong> — fournit les polices de caractères affichées sur ce site, ainsi que les formulaires de candidature et de partenariat (Google Forms)", "<strong>Partenaires de paiement</strong> (Airtel Money, Moov Money, banques) — uniquement pour exécuter un paiement que vous initiez", "<strong>Autorités légales</strong> — si la loi l'exige ou pour protéger nos droits"].map((i) => `<li class="flex items-start gap-2"><span style="color:var(--primary-fg)">•</span>${i}</li>`).join("")}
+        ${[...(FORMS_ENDPOINT ? [] : ["<strong>Formspree, Inc.</strong> (États-Unis) — nous transmet le contenu des formulaires du site"]), `<strong>Google</strong> (Gmail${FORMS_ENDPOINT ? " et Apps Script" : ""}) — reçoit le contenu des formulaires de devis, de partenariat, de candidature et de newsletter : nom, e-mail, téléphone, entreprise, budget indicatif, description de votre projet ou de votre proposition, poste visé, lien vers votre CV et motivation`, "<strong>GitHub, Inc.</strong> (États-Unis) — héberge les pages de ce site et journalise techniquement les accès", "<strong>Partenaires de paiement</strong> (Airtel Money, Moov Money, banques) — uniquement pour exécuter un paiement que vous initiez", "<strong>Autorités légales</strong> — si la loi l'exige ou pour protéger nos droits"].map((i) => `<li class="flex items-start gap-2"><span style="color:var(--primary-fg)">•</span>${i}</li>`).join("")}
       </ul>`,
     ),
     legalSection(
@@ -920,6 +967,7 @@ function renderPrivacy() {
             ${[
               ["Données clients actifs", "Durée relation + 5 ans"],
               ["Devis non convertis", "3 ans maximum"],
+              ["Candidatures", "Le temps de leur étude, ou jusqu'à votre demande de suppression"],
               ["Newsletter", "Jusqu'à désabonnement"],
               ["Mesure d'audience, si vous l'acceptez", "13 mois maximum"],
               ["Préférences d'affichage (votre navigateur)", "Jusqu'à effacement par vos soins"],
@@ -1049,7 +1097,7 @@ function renderPrivacy() {
     "🔒",
     "Politique de confidentialité",
     "Comment nous protégeons et utilisons vos données personnelles",
-    "23 Septembre 2026",
+    "29 Décembre 2026",
     sections,
     [
       ["Mentions légales", "legal"],
@@ -1065,7 +1113,7 @@ function renderCGU() {
     legalSection("1", "Objet", `<p>Les présentes conditions générales d'utilisation (CGU) encadrent l'accès et l'utilisation du site M.G.N CodeWave (agence web de Libreville, Gabon). Naviguer sur le site vaut acceptation des CGU. Les conditions de vente des prestations sont distinctes : voir les <button onclick="navigate('cgv')" class="text-blue-500 underline">CGV</button>.</p>`),
     legalSection("2", "Accès au site", `<p>Le site est accessible gratuitement, 24 h/24, sauf maintenance ou panne. M.G.N CodeWave ne garantit pas une disponibilité continue et peut modifier ou suspendre tout ou partie du site sans préavis. Les frais de connexion restent à la charge de l'utilisateur.</p>`),
     legalSection("3", "Usage autorisé", `<p>L'utilisateur s'engage à un usage conforme à la loi et à ces CGU. Sont interdits : tenter de perturber ou d'accéder sans droit au site, y envoyer du contenu illicite ou des messages automatisés (spam), collecter les données d'autres personnes, ou usurper une identité.</p>`),
-    legalSection("4", "Formulaires et messages", `<p>Les formulaires (devis, contact, newsletter) servent uniquement à répondre aux demandes. Les informations transmises doivent être exactes. Des protections anti-spam peuvent bloquer certains envois. Le traitement des données est décrit dans la <button onclick="navigate('privacy')" class="text-blue-500 underline">politique de confidentialité</button>.</p>`),
+    legalSection("4", "Formulaires et messages", `<p>Les formulaires (devis, contact, partenariat, candidature, newsletter) servent uniquement à répondre aux demandes. Les informations transmises doivent être exactes. Des protections anti-spam peuvent bloquer certains envois. Le traitement des données est décrit dans la <button onclick="navigate('privacy')" class="text-blue-500 underline">politique de confidentialité</button>.</p>`),
     legalSection("5", "Propriété intellectuelle", `<p>Le logo, les textes, visuels, maquettes et le code du site sont la propriété de M.G.N CodeWave ou utilisés avec autorisation. Toute reproduction, même partielle, sans accord écrit préalable est interdite. Les projets présentés dans le portfolio restent la propriété de leurs clients respectifs.</p>`),
     legalSection("6", "Liens externes", `<p>Le site peut renvoyer vers des sites tiers (WhatsApp, réseaux sociaux, GitHub). M.G.N CodeWave n'en contrôle pas le contenu et décline toute responsabilité à leur égard.</p>`),
     legalSection("7", "Responsabilité", `<p>Les informations du site sont fournies à titre indicatif et peuvent évoluer. M.G.N CodeWave ne peut être tenue responsable des dommages indirects liés à l'utilisation du site. Seul un devis signé engage l'agence sur une prestation et un prix.</p>`),
@@ -1271,7 +1319,7 @@ function renderCGV() {
     legalSection(
       "12",
       "Formations CodeWave Academy",
-      `<p>Les formations proposées sous l'enseigne <strong style="color:var(--fg)">CodeWave Academy</strong> (bootcamp, modules, ateliers, formations en entreprise et abonnements) sont présentées avec leurs tarifs en XAF sur la page <button onclick="navigate('formations')" class="underline" style="color:var(--primary-fg)">Formations</button>.</p>
+      `<p>Les formations proposées sous l'enseigne <strong style="color:var(--fg)">CodeWave Academy</strong> sont présentées sur la page <button onclick="navigate('formations')" class="underline" style="color:var(--primary-fg)">Formations</button>, avec leurs tarifs en XAF pour celles qui sont ouvertes aux inscriptions.</p>
       <p>L'inscription, le paiement, les conditions d'annulation et de remboursement ainsi que la résiliation des abonnements font l'objet de conditions spécifiques, communiquées au moment de l'inscription sur la plateforme de formation. Les présentes CGV s'appliquent aux prestations de développement web et aux services associés.</p>`,
     ),
   ].join("");
@@ -1317,8 +1365,8 @@ function renderSitemap() {
         {
           label: isEn ? "Training" : "Formations",
           desc: isEn
-            ? "CodeWave Academy: bootcamp, modules and workshops with prices"
-            : "CodeWave Academy : bootcamp, modules et ateliers avec leurs prix",
+            ? "CodeWave Academy: 9-month programme open, other courses coming soon"
+            : "CodeWave Academy : formation de 9 mois ouverte, autres formations à venir",
           page: "formations",
         },
         {
@@ -1654,7 +1702,20 @@ function renderSocial() {
     },
     {
       name: "GitHub",
-      handle: "ngoubadjambo-richard",
+      handle: "@mgncodewave",
+      desc: isEn
+        ? "The studio's official GitHub account."
+        : "Le compte GitHub officiel du studio.",
+      url: "https://github.com/mgncodewave",
+      color: "#333",
+      bg: "rgba(51,51,51,0.06)",
+      icon: `<svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>`,
+      cta: isEn ? "View profile" : "Voir le profil",
+      badge: "Studio",
+    },
+    {
+      name: isEn ? "Founder's GitHub" : "GitHub du fondateur",
+      handle: "@NGOUBADJAMBO-Richard",
       desc: isEn
         ? "Explore our open-source projects and technical contributions."
         : "Explorez nos projets open-source et contributions techniques.",
@@ -1663,7 +1724,7 @@ function renderSocial() {
       bg: "rgba(51,51,51,0.06)",
       icon: `<svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>`,
       cta: isEn ? "View profile" : "Voir le profil",
-      badge: isEn ? "Open source" : "Open source",
+      badge: "Open source",
     },
     {
       name: "LinkedIn",
@@ -1693,7 +1754,7 @@ function renderSocial() {
     },
     {
       name: "Instagram",
-      handle: "@mgn.codewave",
+      handle: "@mgn_codewave",
       desc: isEn
         ? "Behind the scenes, work in progress and visual portfolio."
         : "Coulisses, travaux en cours et portfolio visuel de nos réalisations.",
@@ -1719,28 +1780,11 @@ function renderSocial() {
     },
   ];
 
-  return `
-  <div class="page pb-16">
-    ${renderPageHero({
-      label: isEn ? "Community & networks" : "Communauté & réseaux",
-      title: isEn ? "Find us\neverywhere" : "Retrouvez-nous\npartout",
-      sub: isEn
-        ? "Follow our digital adventure on every platform and stay connected with the M.G.N CodeWave community."
-        : "Suivez notre aventure digitale sur toutes les plateformes et restez connecté avec la communauté M.G.N CodeWave.",
-      path: "reseaux",
-      facts: [
-        [String(networks.length), isEn ? "channels to follow us" : "canaux pour nous suivre"],
-        ["WhatsApp", isEn ? "our most responsive channel" : "notre canal le plus réactif"],
-        ["Libreville", isEn ? "a studio based in Gabon" : "un studio basé au Gabon"],
-      ],
-    })}
-
-    <div class="max-w-6xl mx-auto px-4 md:px-8">
-      <!-- Networks grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
-        ${networks
-          .map(
-            (n, i) => `
+  // Deux intentions distinctes : écrire à l'équipe, ou suivre son actualité.
+  const isContact = (n) => ["WhatsApp", "Email"].includes(n.name);
+  const contacts = networks.filter(isContact);
+  const follows = networks.filter((n) => !isContact(n));
+  const networkCard = (n, i) => `
           <a href="${n.url}" target="_blank" rel="noopener noreferrer"
              class="card block p-6 group reveal" style="transition-delay:${i * 70}ms; transition: all 0.25s">
             <div class="flex items-start justify-between mb-5">
@@ -1749,7 +1793,7 @@ function renderSocial() {
               </div>
               <span class="badge" style="background:${n.bg};color:${n.color};color:color-mix(in srgb, ${n.color} 50%, var(--fg));font-size:10px">${n.badge}</span>
             </div>
-            <h2 class="font-display font-700 text-xl mb-0.5" style="color:var(--fg)">${n.name}</h2>
+            <h3 class="font-display font-700 text-xl mb-0.5" style="color:var(--fg)">${n.name}</h3>
             <p class="text-sm mb-3 font-600" style="color:${n.color};color:color-mix(in srgb, ${n.color} 50%, var(--fg))">${n.handle}</p>
             <p class="text-sm leading-relaxed mb-5" style="color:var(--muted)">${n.desc}</p>
             <div class="flex items-center justify-between pt-4" style="border-top:1px solid var(--border)">
@@ -1761,10 +1805,43 @@ function renderSocial() {
                 <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
               </div>
             </div>
-          </a>
-        `,
-          )
-          .join("")}
+          </a>`;
+
+  return `
+  <div class="page pb-16">
+    ${renderPageHero({
+      label: isEn ? "Community & networks" : "Communauté & réseaux",
+      title: isEn ? "Find us\neverywhere" : "Retrouvez-nous\npartout",
+      sub: isEn
+        ? "Follow our digital adventure on every platform and stay connected with the M.G.N CodeWave community."
+        : "Suivez notre aventure digitale sur toutes les plateformes et restez connecté avec la communauté M.G.N CodeWave.",
+      path: "reseaux",
+      facts: [
+        [String(follows.length), isEn ? "channels to follow us" : "canaux pour nous suivre"],
+        ["WhatsApp", isEn ? "our most responsive channel" : "notre canal le plus réactif"],
+        ["Libreville", isEn ? "a studio based in Gabon" : "un studio basé au Gabon"],
+      ],
+    })}
+
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+      ${sectionHead({
+        index: "01",
+        label: isEn ? "Write to us" : "Nous écrire",
+        title: isEn ? "Talk to\nthe team" : "Parlez à\nl'équipe",
+        lead: isEn ? "A question, a quote, a partnership: you write, we answer." : "Une question, un devis, un partenariat : vous écrivez, nous répondons.",
+      })}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-24">
+        ${contacts.map(networkCard).join("")}
+      </div>
+
+      ${sectionHead({
+        index: "02",
+        label: isEn ? "Follow us" : "Nous suivre",
+        title: isEn ? "See what\nwe build" : "Suivez ce que\nnous créons",
+        lead: isEn ? "News, tips and projects, on the network you already use." : "Actualités, conseils et réalisations, sur le réseau que vous utilisez déjà.",
+      })}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+        ${follows.map(networkCard).join("")}
       </div>
 
       <!-- Community CTA banner -->

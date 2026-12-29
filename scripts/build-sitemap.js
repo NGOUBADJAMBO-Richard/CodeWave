@@ -1,5 +1,5 @@
-// Génère sitemap.xml : pages du site + une URL par projet du portfolio et par article du blog.
-// Usage : npm run build:sitemap   (à relancer après l'ajout d'une page, d'un projet ou d'un article)
+// Génère sitemap.xml : pages du site + une URL par projet du portfolio, article du blog et offre d'emploi.
+// Usage : npm run build:sitemap   (à relancer après l'ajout d'une page, d'un projet, d'un article ou d'une offre)
 "use strict";
 
 const fs = require("fs");
@@ -14,13 +14,14 @@ const PAGES = [
   "legal.html", "privacy.html", "cgv.html", "cgu.html",
 ];
 const DETAILS = [
-  { file: "assets/js/data/content-portfolio.js", symbol: "portfolioDetails", page: "portfolio.html", param: "projet" },
-  { file: "assets/js/data/content-blog.js", symbol: "blogDetails", page: "blog.html", param: "article" },
+  { file: "assets/js/data/content-portfolio.js", ids: "Object.keys(portfolioDetails)", page: "portfolio.html", param: "projet" },
+  { file: "assets/js/data/content-blog.js", ids: "Object.keys(blogDetails)", page: "blog.html", param: "article" },
+  { file: "assets/js/data/content-careers.js", ids: "Object.values(careersData).flat().map((job) => job.id)", page: "careers.html", param: "poste" },
 ];
 
-function detailIds({ file, symbol }) {
+function detailIds({ file, ids }) {
   const context = vm.createContext({});
-  vm.runInContext(`${fs.readFileSync(path.join(ROOT, file), "utf8")}\n;globalThis.__ids = Object.keys(${symbol});`, context);
+  vm.runInContext(`${fs.readFileSync(path.join(ROOT, file), "utf8")}\n;globalThis.__ids = ${ids};`, context);
   return context.__ids;
 }
 
