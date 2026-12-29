@@ -662,17 +662,20 @@ function renderQuoteMethod() {
       </section>`;
 }
 
-// Les formations ont leur propre page : un simple renvoi, sans dupliquer les prix.
+// Les formations ont leur page et leur plateforme : un simple renvoi, sans dupliquer les prix.
 function renderServicesTrainings() {
   const isEn = state.lang === "en";
   return `
       <div class="card p-6 md:p-8 mb-12 reveal flex flex-col md:flex-row md:items-center justify-between gap-6" style="border-top:3px solid var(--primary)">
         <div>
           <p class="section-label mb-2">CodeWave Academy</p>
-          <h3 class="font-display font-700 text-xl mb-2" style="color:var(--fg)">${isEn ? "Want to learn instead?" : "Envie d'apprendre à le faire vous-même ?"}</h3>
-          <p class="text-sm" style="color:var(--muted)">${isEn ? "FullStack MERN bootcamp, React and Node.js modules, WordPress, SEO and AI workshops — small groups, hands-on." : "Bootcamp FullStack MERN, modules React et Node.js, ateliers WordPress, SEO et IA — petits groupes, 70 % de pratique."}</p>
+          <h3 class="font-display font-700 text-xl mb-2" style="color:var(--fg)">${isEn ? "Our training platform is open" : "Notre plateforme de formation est ouverte"}</h3>
+          <p class="text-sm" style="color:var(--muted)">${isEn ? "Become an application developer in 9 months, 100% online and starting from scratch: web, Flutter and AI. Also available: a FullStack MERN bootcamp, modules and workshops." : "Devenez développeur d'applications en 9 mois, 100 % en ligne et en partant de zéro : web, Flutter et IA. Aussi au catalogue : bootcamp FullStack MERN, modules et ateliers."}</p>
         </div>
-        <button onclick="navigate('formations')" class="btn-primary whitespace-nowrap">${isEn ? "See our courses" : "Voir les formations"} →</button>
+        <div class="flex flex-col gap-3">
+          <a href="${ACADEMY_PLATFORM_URL}" target="_blank" rel="noopener noreferrer" class="btn-primary justify-center whitespace-nowrap">${isEn ? "Discover the Academy" : "Découvrir l'Academy"}</a>
+          <button onclick="navigate('formations')" class="btn-outline justify-center whitespace-nowrap">${isEn ? "See our courses" : "Voir les formations"}</button>
+        </div>
       </div>`;
 }
 

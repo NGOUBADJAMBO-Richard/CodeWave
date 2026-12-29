@@ -1271,7 +1271,7 @@ function renderCGV() {
     legalSection(
       "12",
       "Formations CodeWave Academy",
-      `<p>Les formations proposées sous l'enseigne <strong style="color:var(--fg)">CodeWave Academy</strong> (bootcamp, modules, ateliers, formations en entreprise et abonnements) sont présentées avec leurs tarifs en XAF sur la page <button onclick="navigate('formations')" class="underline" style="color:var(--primary-fg)">Formations</button>.</p>
+      `<p>Les formations proposées sous l'enseigne <strong style="color:var(--fg)">CodeWave Academy</strong> (formation de 9 mois, bootcamp, modules, ateliers, formations en entreprise et abonnements) sont présentées avec leurs tarifs en XAF sur la page <button onclick="navigate('formations')" class="underline" style="color:var(--primary-fg)">Formations</button>.</p>
       <p>L'inscription, le paiement, les conditions d'annulation et de remboursement ainsi que la résiliation des abonnements font l'objet de conditions spécifiques, communiquées au moment de l'inscription sur la plateforme de formation. Les présentes CGV s'appliquent aux prestations de développement web et aux services associés.</p>`,
     ),
   ].join("");
@@ -1317,8 +1317,8 @@ function renderSitemap() {
         {
           label: isEn ? "Training" : "Formations",
           desc: isEn
-            ? "CodeWave Academy: bootcamp, modules and workshops with prices"
-            : "CodeWave Academy : bootcamp, modules et ateliers avec leurs prix",
+            ? "CodeWave Academy: 9-month programme, bootcamp, modules and workshops with prices"
+            : "CodeWave Academy : formation de 9 mois, bootcamp, modules et ateliers avec leurs prix",
           page: "formations",
         },
         {

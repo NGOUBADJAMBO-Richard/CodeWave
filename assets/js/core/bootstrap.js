@@ -133,7 +133,7 @@ function pageStructuredData() {
         {
           "@context": "https://schema.org",
           "@type": "ItemList",
-          itemListElement: [bootcampMern, ...formationsCatalog].map((f, i) => ({
+          itemListElement: [academyProgram, bootcampMern, ...formationsCatalog].map((f, i) => ({
             "@type": "ListItem",
             position: i + 1,
             item: {

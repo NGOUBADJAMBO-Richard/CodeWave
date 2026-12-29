@@ -1,11 +1,9 @@
 // ==================== CODEWAVE ACADEMY — CATALOGUE DES FORMATIONS ====================
 // Vitrine des formations : titre, durée, prix et une ligne de description.
-// Les formations elles-mêmes se déroulent sur une plateforme dédiée ; les demandes passent par WhatsApp.
+// La formation de 9 mois se suit et se demande sur la plateforme (ACADEMY_PLATFORM_URL, dans content.js) ;
+// les demandes pour les autres formations passent par WhatsApp.
 // Chaque texte est un objet { fr, en }. Montants en XAF (nombres), totaux calculés.
 // Vérification : `npm run check:content`.
-
-// Adresse de la plateforme de formation, quand elle sera en ligne. null = boutons WhatsApp uniquement.
-const ACADEMY_PLATFORM_URL = null;
 
 const formationGroups = [
   { id: "mern", title: { fr: "Modules du bootcamp, à l'unité", en: "Bootcamp modules, one at a time" } },
@@ -49,6 +47,31 @@ const inCompanyOffers = [
   { id: "intra-sur-mesure", amount: null, maxParticipants: null, title: { fr: "Parcours sur mesure", en: "Tailored programme" } },
 ].map((o) => ({ ...o, group: "intra" }));
 
+// Formation ouverte sur la plateforme : chiffres et tarifs repris de sa page d'accueil, à garder alignés.
+const academyProgram = {
+  id: "developpeur-applications",
+  months: 9,
+  weeks: 36,
+  hours: 432,
+  sessionsPerWeek: 3,
+  practiceShare: 70,
+  amount: 250000,
+  title: { fr: "Développeur d'applications en 9 mois", en: "Application developer in 9 months" },
+  summary: {
+    fr: "Du premier programme en Python à votre application en ligne : web, Flutter, intelligence artificielle et gestion de projet, en partant de zéro.",
+    en: "From your first Python program to your own app online: web, Flutter, artificial intelligence and project management, starting from scratch.",
+  },
+  outcome: {
+    fr: "Un livrable chaque mois, un projet final avec soutenance, et une attestation si le parcours est validé.",
+    en: "One deliverable every month, a final project with a defence, and a certificate of completion if you pass the programme.",
+  },
+  pricingOptions: [
+    { id: "lancement", installments: 9, installmentAmount: 24000, enrolment: 0, highlight: true, label: { fr: "Offre de lancement (20 premiers inscrits), inscription offerte", en: "Launch offer (first 20 enrolments), no enrolment fee" } },
+    { id: "mensuel", installments: 9, installmentAmount: 30000, enrolment: 12000, label: { fr: "Paiement mensuel, plus 12 000 XAF d'inscription", en: "Monthly payment, plus a 12,000 XAF enrolment fee" } },
+    { id: "comptant", amount: 250000, label: { fr: "En une fois, inscription comprise", en: "Paid in full, enrolment included" } },
+  ],
+};
+
 const bootcampMern = {
   id: "bootcamp-mern",
   modules: mernModules.map((m) => m.id),
@@ -84,15 +107,15 @@ const subscriptionPlans = [
 const academyFaq = [
   {
     q: { fr: "Faut-il savoir programmer pour commencer ?", en: "Do I need to know how to code to start?" },
-    a: { fr: "Non. Le bootcamp et le module M1 partent de zéro : il suffit de savoir utiliser un ordinateur.", en: "No. The bootcamp and module M1 start from scratch: you just need to know how to use a computer." },
+    a: { fr: "Non. La formation de 9 mois, le bootcamp et le module M1 partent de zéro : il suffit de savoir utiliser un ordinateur.", en: "No. The 9-month programme, the bootcamp and module M1 start from scratch: you just need to know how to use a computer." },
   },
   {
     q: { fr: "Où se déroulent les formations ?", en: "Where does training take place?" },
-    a: { fr: "Sur notre plateforme de formation en ligne, avec des sessions en présentiel à Libreville. Contactez-nous sur WhatsApp pour connaître les prochaines dates.", en: "On our online training platform, with on-site sessions in Libreville. Contact us on WhatsApp for upcoming dates." },
+    a: { fr: "La formation de 9 mois se suit 100 % en ligne, sur la plateforme CodeWave Academy. Les autres formations combinent la plateforme et des sessions en présentiel à Libreville. Contactez-nous sur WhatsApp pour connaître les prochaines dates.", en: "The 9-month programme is 100% online, on the CodeWave Academy platform. Other courses combine the platform with on-site sessions in Libreville. Contact us on WhatsApp for upcoming dates." },
   },
   {
     q: { fr: "Comment payer ?", en: "How can I pay?" },
-    a: { fr: "Airtel Money, Moov Money, virement ou espèces contre reçu. Le bootcamp peut se payer en 5 fois.", en: "Airtel Money, Moov Money, bank transfer or cash against receipt. The bootcamp can be paid in 5 instalments." },
+    a: { fr: "Airtel Money, Moov Money, virement ou espèces contre reçu. La formation de 9 mois peut se payer chaque mois, le bootcamp en 5 fois.", en: "Airtel Money, Moov Money, bank transfer or cash against receipt. The 9-month programme can be paid monthly, the bootcamp in 5 instalments." },
   },
   {
     q: { fr: "Pourquoi choisir le bootcamp plutôt que les modules ?", en: "Why choose the bootcamp over single modules?" },

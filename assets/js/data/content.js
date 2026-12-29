@@ -1,3 +1,6 @@
+// Plateforme CodeWave Academy, liée depuis l'accueil, Services et Formations.
+const ACADEMY_PLATFORM_URL = "https://codewave-academy.mgncodewave18.workers.dev/";
+
 // ==================== GRILLE TARIFAIRE (XAF) ====================
 // Source unique des prix des prestations : cartes, grille complète et messages WhatsApp en dérivent.
 // Pour changer un prix, modifier uniquement `amount` ici.
