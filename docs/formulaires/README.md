@@ -6,6 +6,8 @@ Tant que `FORMS_ENDPOINT` est vide dans `assets/js/data/content.js`, les formula
 
 ## Mise en service (une seule fois, environ 5 minutes)
 
+Fait le 29/12/2026. À refaire seulement pour changer de compte Google.
+
 1. Connectez-vous au compte Gmail qui doit recevoir les messages, puis ouvrez <https://script.new>.
 2. Effacez le contenu, collez tout le fichier `Code.gs`, nommez le projet « Formulaires site CodeWave » et enregistrez.
 3. Dans la liste des fonctions, choisissez `envoyerUnEssai`, puis **Exécuter**. Acceptez les autorisations. Google affiche « application non validée » parce que le script est le vôtre : **Paramètres avancés**, puis **Accéder au projet**.
@@ -20,7 +22,7 @@ Après une modification de `Code.gs` : **Déployer > Gérer les déploiements > 
 
 ## Ranger les messages et éviter les indésirables
 
-Dans Gmail, créez un filtre avec `subject:"[Site ·"` dans « Contient les mots », puis cochez **Ne jamais envoyer dans le spam** et **Appliquer le libellé** « Site web ».
+Fait le 29/12/2026 pour la boîte de l'entreprise. Pour un autre compte, créez un filtre Gmail avec, dans « De », l'adresse du compte lui-même, et dans « Objet », `"Site Devis" OR "Site Partenariat" OR "Site Newsletter"`. Gmail ignore la ponctuation : un filtre sur « [Site · » seul attraperait tous les e-mails dont l'objet contient « site ». Cochez ensuite **Ne jamais envoyer dans le spam** et **Appliquer le libellé** « Site web ».
 
 ## Protections
 

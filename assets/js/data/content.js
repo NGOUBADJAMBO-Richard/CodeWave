@@ -3,7 +3,7 @@ const ACADEMY_PLATFORM_URL = "https://codewave-academy.mgncodewave18.workers.dev
 
 // Adresse publique (/exec) du script Google qui transmet les formulaires à Gmail : docs/formulaires/README.md.
 // Vide : les formulaires passent par Formspree.
-const FORMS_ENDPOINT = "";
+const FORMS_ENDPOINT = "https://script.google.com/macros/s/AKfycbybKMqDjQ3uk0JNLmDbh9G659A6jm7iwC6VLJJs7SQLs-wu_hzob4Ze2QtfwkIswiaE/exec";
 
 // ==================== GRILLE TARIFAIRE (XAF) ====================
 // Source unique des prix des prestations : cartes, grille complète et messages WhatsApp en dérivent.
