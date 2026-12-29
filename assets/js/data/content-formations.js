@@ -1,7 +1,7 @@
 // ==================== CODEWAVE ACADEMY — CATALOGUE DES FORMATIONS ====================
 // Vitrine des formations : titre, durée, prix et une ligne de description.
 // La formation de 9 mois se suit et se demande sur la plateforme (ACADEMY_PLATFORM_URL, dans content.js) ;
-// les demandes pour les autres formations passent par WhatsApp.
+// les autres formations sont affichées « À venir » : leurs montants sont conservés ici mais pas affichés.
 // Chaque texte est un objet { fr, en }. Montants en XAF (nombres), totaux calculés.
 // Vérification : `npm run check:content`.
 
@@ -107,19 +107,15 @@ const subscriptionPlans = [
 const academyFaq = [
   {
     q: { fr: "Faut-il savoir programmer pour commencer ?", en: "Do I need to know how to code to start?" },
-    a: { fr: "Non. La formation de 9 mois, le bootcamp et le module M1 partent de zéro : il suffit de savoir utiliser un ordinateur.", en: "No. The 9-month programme, the bootcamp and module M1 start from scratch: you just need to know how to use a computer." },
+    a: { fr: "Non. La formation de 9 mois part de zéro : il suffit de savoir utiliser un ordinateur.", en: "No. The 9-month programme starts from scratch: you just need to know how to use a computer." },
   },
   {
     q: { fr: "Où se déroulent les formations ?", en: "Where does training take place?" },
-    a: { fr: "La formation de 9 mois se suit 100 % en ligne, sur la plateforme CodeWave Academy. Les autres formations combinent la plateforme et des sessions en présentiel à Libreville. Contactez-nous sur WhatsApp pour connaître les prochaines dates.", en: "The 9-month programme is 100% online, on the CodeWave Academy platform. Other courses combine the platform with on-site sessions in Libreville. Contact us on WhatsApp for upcoming dates." },
+    a: { fr: "La formation de 9 mois se suit 100 % en ligne, sur la plateforme CodeWave Academy. Les autres formations sont à venir. Contactez-nous sur WhatsApp pour connaître la date de la prochaine rentrée.", en: "The 9-month programme is 100% online, on the CodeWave Academy platform. Other courses are coming soon. Contact us on WhatsApp for the next start date." },
   },
   {
     q: { fr: "Comment payer ?", en: "How can I pay?" },
-    a: { fr: "Airtel Money, Moov Money, virement ou espèces contre reçu. La formation de 9 mois peut se payer chaque mois, le bootcamp en 5 fois.", en: "Airtel Money, Moov Money, bank transfer or cash against receipt. The 9-month programme can be paid monthly, the bootcamp in 5 instalments." },
-  },
-  {
-    q: { fr: "Pourquoi choisir le bootcamp plutôt que les modules ?", en: "Why choose the bootcamp over single modules?" },
-    a: { fr: "Les 7 modules pris séparément coûtent 360 000 XAF ; le bootcamp les réunit pour 300 000 XAF, soit 60 000 XAF d'économie, avec un suivi sur toute la durée.", en: "The 7 modules cost 360,000 XAF separately; the bootcamp bundles them for 300,000 XAF, saving 60,000 XAF, with support throughout." },
+    a: { fr: "Airtel Money, Moov Money, virement ou espèces contre reçu. La formation de 9 mois se paie chaque mois ou en une fois.", en: "Airtel Money, Moov Money, bank transfer or cash against receipt. The 9-month programme is paid monthly or in full." },
   },
 ];
 
@@ -129,10 +125,6 @@ const academyUI = {
   sub: {
     fr: "Des formations pratiques pour devenir développeur ou gagner en autonomie numérique, à des prix adaptés au Gabon.",
     en: "Hands-on training to become a developer or gain digital independence, at prices suited to Gabon.",
-  },
-  offers: {
-    fr: ["Abonnement annuel : 2 mois offerts", "Étudiants et demandeurs d'emploi : −20 % sur justificatif", "Paiement en 2 à 5 fois selon le montant", "Airtel Money, Moov Money, virement, espèces"],
-    en: ["Annual subscription: 2 months free", "Students and job seekers: −20% with proof of status", "Pay in 2 to 5 instalments depending on the amount", "Airtel Money, Moov Money, bank transfer, cash"],
   },
 };
 

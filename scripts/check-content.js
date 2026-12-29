@@ -104,15 +104,6 @@ function checkFormations(d) {
     if (plan.monthly) expectEqual(plan.yearly, plan.monthly * 10, `Annuel de ${plan.id} = 10 mois (2 mois offerts)`);
   }
 
-  // La FAQ cite les totaux en toutes lettres : ils doivent rester alignés sur les données.
-  const faqSavings = d.academyFaq.find((f) => f.q.fr.includes("bootcamp plutôt")).a;
-  for (const lang of ["fr", "en"]) {
-    const text = faqSavings[lang].replace(/[\s  ,]/g, "");
-    expect(text.includes(String(d.mernModulesTotal())), `FAQ bootcamp (${lang}) : total des modules désaligné`);
-    expect(text.includes(String(d.bootcampMern.amount)), `FAQ bootcamp (${lang}) : prix du bootcamp désaligné`);
-    expect(text.includes(String(d.bootcampSavings())), `FAQ bootcamp (${lang}) : économie désalignée`);
-  }
-
   const ids = d.formationsCatalog.map((f) => f.id);
   expectEqual(new Set(ids).size, ids.length, "Identifiants du catalogue uniques");
   const groups = new Set(d.formationGroups.map((g) => g.id));

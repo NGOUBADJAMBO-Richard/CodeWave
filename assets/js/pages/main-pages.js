@@ -670,7 +670,7 @@ function renderServicesTrainings() {
         <div>
           <p class="section-label mb-2">CodeWave Academy</p>
           <h3 class="font-display font-700 text-xl mb-2" style="color:var(--fg)">${isEn ? "Our training platform is open" : "Notre plateforme de formation est ouverte"}</h3>
-          <p class="text-sm" style="color:var(--muted)">${isEn ? "Become an application developer in 9 months, 100% online and starting from scratch: web, Flutter and AI. Also available: a FullStack MERN bootcamp, modules and workshops." : "Devenez développeur d'applications en 9 mois, 100 % en ligne et en partant de zéro : web, Flutter et IA. Aussi au catalogue : bootcamp FullStack MERN, modules et ateliers."}</p>
+          <p class="text-sm" style="color:var(--muted)">${isEn ? "Become an application developer in 9 months, 100% online and starting from scratch: web, Flutter and AI. Coming soon: a FullStack MERN bootcamp, modules and workshops." : "Devenez développeur d'applications en 9 mois, 100 % en ligne et en partant de zéro : web, Flutter et IA. À venir : bootcamp FullStack MERN, modules et ateliers."}</p>
         </div>
         <div class="flex flex-col gap-3">
           <a href="${ACADEMY_PLATFORM_URL}" target="_blank" rel="noopener noreferrer" class="btn-primary justify-center whitespace-nowrap">${isEn ? "Discover the Academy" : "Découvrir l'Academy"}</a>

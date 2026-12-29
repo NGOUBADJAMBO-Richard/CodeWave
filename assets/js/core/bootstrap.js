@@ -142,7 +142,8 @@ function pageStructuredData() {
               description: (f.summary || f.title).fr,
               provider: ORG_REF,
               inLanguage: "fr",
-              offers: offer(f.amount),
+              // Seule la formation ouverte annonce un prix aux moteurs de recherche.
+              offers: f === academyProgram ? offer(f.amount) : undefined,
             },
           })),
         },
