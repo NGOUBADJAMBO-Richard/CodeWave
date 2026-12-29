@@ -178,6 +178,9 @@ function updateScrollProgress() {
   el.style.width = scrollable > 0 ? (doc.scrollTop / scrollable) * 100 + "%" : "0%";
   document.querySelector(".site-nav")?.classList.toggle("nav-scrolled", doc.scrollTop > 24);
   doc.style.setProperty("--scroll", String(Math.round(doc.scrollTop)));
+  const ring = document.querySelector(".scroll-ring");
+  ring?.style.setProperty("--read", String(scrollable > 0 ? doc.scrollTop / scrollable : 0));
+  ring?.classList.toggle("is-visible", doc.scrollTop > 600);
 }
 window.addEventListener(
   "scroll",

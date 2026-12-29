@@ -3,20 +3,22 @@
 const blogDetails = {
   1: {
     title:
-      "10 raisons de créer un site web pour votre entreprise au Gabon en 2025",
+      "10 raisons de créer un site web pour votre entreprise au Gabon",
     titleEn:
-      "10 reasons to create a website for your business in Gabon in 2025",
+      "10 reasons to create a website for your business in Gabon",
     category: "Conseils",
     categoryEn: "Tips",
     date: "10 décembre 2024",
     dateEn: "December 10, 2024",
-    read: "8",
+    updated: "29 décembre 2026",
+    updatedEn: "December 29, 2026",
+    read: "2",
     author: "M.G.N CodeWave",
     color: "#004AAD",
     intro:
-      "En 2025, avoir un site web n'est plus un luxe, mais une nécessité pour toute entreprise gabonaise souhaitant prospérer dans un monde de plus en plus digital.",
+      "Vos clients cherchent, comparent et vous contactent depuis leur téléphone. Un site web leur donne une réponse claire, même quand votre boutique est fermée.",
     introEn:
-      "In 2025, having a website is no longer a luxury, but a necessity for any Gabonese business wishing to thrive in an increasingly digital world.",
+      "Your customers search, compare and contact you from their phone. A website gives them a clear answer, even when your shop is closed.",
     sections: [
       {
         icon: "🚀",
@@ -30,33 +32,33 @@ const blogDetails = {
         icon: "🤝",
         title: "Crédibilité et Confiance Professionnelle",
         titleEn: "Credibility and Professional Trust",
-        body: "Au Gabon, 78% des consommateurs vérifient en ligne avant d'acheter un produit ou service. Sans site web, vous perdez instantanément en crédibilité face à vos concurrents qui en ont un. Un site professionnel rassure vos clients et montre que vous êtes une entreprise sérieuse.",
+        body: "Avant de vous appeler, un client veut savoir qui vous êtes, ce que vous faites et où vous trouver. Un site à votre nom, avec vos réalisations et vos coordonnées, le rassure bien plus qu'une simple page sur un réseau social.",
         bodyEn:
-          "In Gabon, 78% of consumers check online before purchasing a product or service. Without a website, you instantly lose credibility against competitors who have one.",
+          "Before calling you, a customer wants to know who you are, what you do and where to find you. A website in your name, with your work and contact details, reassures them far more than a social media page alone.",
       },
       {
         icon: "🌍",
-        title: "Atteindre 2,5 Millions d'Internautes Gabonais",
-        titleEn: "Reach 2.5 Million Gabonese Internet Users",
-        body: "Avec plus de 2,5 millions d'internautes au Gabon et un taux de pénétration mobile de 170%, votre audience potentielle en ligne dépasse largement celle que vous pouvez atteindre physiquement. 70% des Gabonais recherchent des produits et services en ligne avant d'acheter.",
+        title: "Atteindre 1,83 Million d'Internautes",
+        titleEn: "Reach 1.83 Million Internet Users",
+        body: "Fin 2026, le Gabon comptait 1,83 million d'internautes, soit 68,7 % de la population (source : <a href=\"https://datareportal.com/reports/digital-2027-gabon\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline\">DataReportal, Digital 2027</a>). Aucune vitrine physique ne touche autant de monde.",
         bodyEn:
-          "With over 2.5 million internet users in Gabon and a mobile penetration rate of 170%, your potential online audience far exceeds what you can reach physically. 70% of Gabonese search for products and services online before buying.",
+          "At the end of 2026, Gabon had 1.83 million internet users, or 68.7% of the population (source: <a href=\"https://datareportal.com/reports/digital-2027-gabon\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline\">DataReportal, Digital 2027</a>). No physical storefront reaches that many people.",
       },
       {
         icon: "🏆",
         title: "Vous Démarquer de Vos Concurrents",
         titleEn: "Stand Out From Your Competitors",
-        body: "Actuellement, seulement 15% des PME gabonaises ont un site web professionnel. C'est votre opportunité de prendre l'avantage sur vos concurrents qui n'ont pas encore franchi le pas digital.",
+        body: "Beaucoup de petites entreprises n'ont encore qu'une page sur les réseaux sociaux. Un site clair, rapide et trouvable sur Google vous distingue au moment où le client compare.",
         bodyEn:
-          "Currently, only 15% of Gabonese SMEs have a professional website. This is your opportunity to gain an advantage over competitors who haven't yet taken the digital step.",
+          "Many small businesses still only have a social media page. A clear, fast website that can be found on Google sets you apart when customers compare.",
       },
       {
         icon: "💰",
         title: "Réduire Vos Coûts Marketing",
         titleEn: "Reduce Your Marketing Costs",
-        body: "Un site web bien référencé coûte beaucoup moins cher que la publicité traditionnelle (radio, affichage, flyers) et génère des résultats mesurables et durables. Un site professionnel démarre à 90 000 XAF, puis 12 000 XAF/mois de maintenance, contre 300 000+ FCFA pour un spot radio.",
+        body: "Une publicité s'arrête quand vous cessez de la payer ; un site bien référencé continue d'amener des visiteurs. Chez CodeWave, un site vitrine démarre à 90 000 XAF, avec une maintenance facultative à 12 000 XAF par mois.",
         bodyEn:
-          "A well-ranked website costs much less than traditional advertising (radio, billboards, flyers) and generates measurable, lasting results.",
+          "An advert stops when you stop paying; a well-ranked website keeps bringing visitors. At CodeWave, a business website starts at 90,000 XAF, with optional maintenance at 12,000 XAF per month.",
       },
       {
         icon: "📊",
@@ -86,9 +88,9 @@ const blogDetails = {
         icon: "🔮",
         title: "Préparer l'Avenir Digital du Gabon",
         titleEn: "Prepare for Gabon's Digital Future",
-        body: "Le Gabon investit massivement dans la transformation digitale avec le Plan Stratégique Gabon Numérique. Les entreprises sans présence en ligne risquent d'être laissées pour compte.",
+        body: "Recherches, commandes et paiements passent de plus en plus par le téléphone. Un site que vous possédez vous permet d'ajouter ces services au fur et à mesure, sans dépendre d'un seul réseau social.",
         bodyEn:
-          "Gabon is investing massively in digital transformation. Businesses without an online presence risk being left behind.",
+          "Searches, orders and payments increasingly happen on the phone. A website you own lets you add these services over time, without depending on a single social network.",
       },
       {
         icon: "📞",
@@ -100,9 +102,9 @@ const blogDetails = {
       },
     ],
     conclusion:
-      "Créer un site web pour votre entreprise au Gabon en 2025 n'est plus une option mais une nécessité stratégique. Avec des coûts abordables (dès 90 000 XAF chez CodeWave) et des bénéfices considérables, c'est un investissement qui se rentabilise rapidement.",
+      "Commencez simple : une page claire, vos services, vos preuves et un bouton WhatsApp. Un site vitrine démarre à 90 000 XAF chez CodeWave, et il peut grandir avec votre activité.",
     conclusionEn:
-      "Creating a website for your business in Gabon in 2025 is no longer optional but a strategic necessity. With affordable costs (from 90,000 XAF at CodeWave) and considerable benefits, it's an investment that pays off quickly.",
+      "Start simple: one clear page, your services, your proof and a WhatsApp button. A business website starts at 90,000 XAF at CodeWave, and it can grow with your business.",
   },
   2: {
     title: "Comment optimiser le référencement de votre site web au Gabon",
@@ -111,7 +113,9 @@ const blogDetails = {
     categoryEn: "Tutorials",
     date: "8 décembre 2024",
     dateEn: "December 8, 2024",
-    read: "6",
+    updated: "29 décembre 2026",
+    updatedEn: "December 29, 2026",
+    read: "1",
     author: "M.G.N CodeWave",
     color: "#0d9488",
     intro:
@@ -129,35 +133,35 @@ const blogDetails = {
       },
       {
         icon: "📍",
-        title: "Optimiser Google My Business",
-        titleEn: "Optimize Google My Business",
-        body: "Créez et optimisez votre fiche Google My Business avec des photos, horaires, description et catégories précises. C'est gratuit et essentiel pour apparaître dans les recherches locales.",
+        title: "Optimiser votre Fiche d'Établissement Google",
+        titleEn: "Optimize your Google Business Profile",
+        body: "Créez et optimisez votre fiche d'établissement Google (Google Business Profile, ex-Google My Business) avec des photos, horaires, description et catégories précises. C'est gratuit et essentiel pour apparaître dans les recherches locales.",
         bodyEn:
-          "Create and optimize your Google My Business listing with photos, hours, description and precise categories. It's free and essential for appearing in local searches.",
+          "Create and optimize your Google Business Profile (formerly Google My Business) with photos, hours, description and precise categories. It's free and essential for appearing in local searches.",
       },
       {
         icon: "⚡",
         title: "Améliorer la Vitesse de Chargement",
         titleEn: "Improve Loading Speed",
-        body: "Google pénalise les sites lents. Avec les connexions internet en Gabon, la vitesse est doublement importante. Compressez vos images, utilisez un CDN et minimisez vos scripts.",
+        body: "La vitesse et la stabilité d'affichage comptent dans l'évaluation d'une page par Google. Avec des connexions parfois lentes, elles comptent surtout pour vos visiteurs. Compressez vos images, utilisez un CDN et minimisez vos scripts.",
         bodyEn:
-          "Google penalizes slow sites. With internet connections in Gabon, speed is doubly important. Compress your images, use a CDN and minimize your scripts.",
+          "Loading speed and visual stability are part of how Google assesses a page. With connections that are sometimes slow, they matter even more to your visitors. Compress your images, use a CDN and minimize your scripts.",
       },
       {
         icon: "📱",
         title: "Prioriser le Mobile-First",
         titleEn: "Prioritize Mobile-First",
-        body: "Plus de 70% du trafic web au Gabon provient de smartphones. Google indexe en priorité la version mobile. Assurez-vous que votre site est parfaitement optimisé pour mobile.",
+        body: "Google explore et indexe la version mobile de votre site, et vos clients vous découvrent souvent sur un téléphone. Assurez-vous que votre site est parfaitement optimisé pour mobile.",
         bodyEn:
-          "More than 70% of web traffic in Gabon comes from smartphones. Google indexes the mobile version first. Make sure your site is perfectly optimized for mobile.",
+          "Google crawls and indexes the mobile version of your site, and customers often discover you on a phone. Make sure your site is perfectly optimized for mobile.",
       },
       {
         icon: "✍️",
         title: "Créer du Contenu Régulièrement",
         titleEn: "Create Regular Content",
-        body: "Un blog avec des articles liés à votre secteur au Gabon améliore votre autorité SEO. Publiez au moins 2 articles par mois avec des mots-clés pertinents.",
+        body: "Un blog avec des articles liés à votre secteur au Gabon améliore votre autorité SEO. Mieux vaut un article utile par mois, tenu dans la durée, que dix articles vides.",
         bodyEn:
-          "A blog with articles related to your sector in Gabon improves your SEO authority. Publish at least 2 articles per month with relevant keywords.",
+          "A blog with articles related to your sector in Gabon improves your SEO authority. One useful article a month, kept up over time, beats ten empty ones.",
       },
       {
         icon: "🔗",
@@ -177,9 +181,9 @@ const blogDetails = {
       },
     ],
     conclusion:
-      "Le SEO est un marathon, pas un sprint. Avec ces 7 pratiques appliquées régulièrement, vous positionnerez votre entreprise en tête des résultats Google au Gabon dans les 3 à 6 mois.",
+      "Le SEO est un marathon, pas un sprint. Personne ne peut garantir la première place sur Google, mais ces 7 pratiques, appliquées régulièrement, améliorent votre visibilité et se mesurent dans Search Console.",
     conclusionEn:
-      "SEO is a marathon, not a sprint. With these 7 practices applied consistently, you'll position your business at the top of Google results in Gabon within 3 to 6 months.",
+      "SEO is a marathon, not a sprint. Nobody can guarantee the top spot on Google, but these 7 practices, applied consistently, improve your visibility, and you can measure it in Search Console.",
   },
   3: {
     title: "5 erreurs à éviter lors de la création de votre site e-commerce",
@@ -188,7 +192,9 @@ const blogDetails = {
     categoryEn: "Tips",
     date: "5 décembre 2024",
     dateEn: "December 5, 2024",
-    read: "4",
+    updated: "29 décembre 2026",
+    updatedEn: "December 29, 2026",
+    read: "1",
     author: "M.G.N CodeWave",
     color: "#ea580c",
     intro:
@@ -200,25 +206,25 @@ const blogDetails = {
         icon: "❌",
         title: "Négliger les Paiements Mobiles Locaux",
         titleEn: "Neglecting Local Mobile Payments",
-        body: "Au Gabon, la majorité des achats en ligne se font via Airtel Money ou Moov Money. Ne pas intégrer ces solutions dès le départ est la principale cause d'échec des e-commerces locaux.",
+        body: "Beaucoup de clients paient déjà avec Airtel Money ou Moov Money et n'ont pas de carte bancaire. Si votre boutique n'accepte que la carte, ils abandonnent leur panier. Prévoyez le Mobile Money dès le départ.",
         bodyEn:
-          "In Gabon, most online purchases are made via Airtel Money or Moov Money. Not integrating these solutions from the start is the main cause of failure for local e-commerces.",
+          "Many customers already pay with Airtel Money or Moov Money and have no bank card. If your store only accepts cards, they abandon their basket. Plan for Mobile Money from the start.",
       },
       {
         icon: "📸",
         title: "Des Photos de Mauvaise Qualité",
         titleEn: "Poor Quality Photos",
-        body: "Les photos de produits floues ou mal éclairées tuent les conversions. Investissez dans de bonnes photos ou utilisez un fond blanc simple avec un bon éclairage naturel. C'est l'investissement marketing le plus rentable.",
+        body: "Les photos de produits floues ou mal éclairées tuent les conversions. Investissez dans de bonnes photos ou utilisez un fond blanc simple avec un bon éclairage naturel. Montrez le produit sous plusieurs angles, avec sa taille réelle.",
         bodyEn:
-          "Blurry or poorly lit product photos kill conversions. Invest in good photos or use a simple white background with good natural lighting. It's the most profitable marketing investment.",
+          "Blurry or poorly lit product photos kill conversions. Invest in good photos or use a simple white background with good natural lighting. Show the product from several angles, with its real size.",
       },
       {
         icon: "🐌",
         title: "Un Site Trop Lent",
         titleEn: "A Too Slow Website",
-        body: "Avec les connexions 3G répandues au Gabon, chaque seconde de chargement supplémentaire coûte des clients. Les études montrent qu'un délai de 3 secondes fait fuir 53% des visiteurs mobiles.",
+        body: "Sur une connexion lente, chaque seconde d'attente coûte des clients et consomme leur forfait. Testez votre boutique sur un téléphone d'entrée de gamme, en données mobiles, pas seulement sur le Wi-Fi du bureau.",
         bodyEn:
-          "With widespread 3G connections in Gabon, every extra second of loading costs customers. Studies show a 3-second delay drives away 53% of mobile visitors.",
+          "On a slow connection, every second of waiting costs you customers and eats into their data plan. Test your store on an entry-level phone, on mobile data, not only on the office Wi-Fi.",
       },
       {
         icon: "🔒",
@@ -232,9 +238,9 @@ const blogDetails = {
         icon: "📱",
         title: "Oublier l'Optimisation Mobile",
         titleEn: "Forgetting Mobile Optimization",
-        body: "80% des achats en ligne au Gabon se font sur smartphone. Un site non optimisé pour mobile signifie perdre 4 clients sur 5. Testez votre boutique sur plusieurs types de téléphones avant le lancement.",
+        body: "Vos clients découvrent votre boutique sur leur téléphone. Boutons trop petits, texte illisible ou formulaire interminable, et la vente est perdue. Testez votre boutique sur plusieurs types de téléphones avant le lancement.",
         bodyEn:
-          "80% of online purchases in Gabon are made on smartphones. A site not optimized for mobile means losing 4 out of 5 customers. Test your store on several types of phones before launch.",
+          "Your customers discover your store on their phone. Tiny buttons, unreadable text or an endless form, and the sale is lost. Test your store on several types of phones before launch.",
       },
     ],
     conclusion:
@@ -243,27 +249,29 @@ const blogDetails = {
       "Avoiding these 5 mistakes will give you a considerable head start over your competitors. At MGN CodeWave, we integrate all these best practices from the design stage of your store.",
   },
   4: {
-    title: "Les tendances web design 2025 à adopter au Gabon",
-    titleEn: "Web design trends 2025 to adopt in Gabon",
+    title: "5 tendances web design à adopter au Gabon",
+    titleEn: "5 web design trends to adopt in Gabon",
     category: "Actualités",
     categoryEn: "News",
     date: "1er décembre 2024",
     dateEn: "December 1, 2024",
-    read: "5",
+    updated: "29 décembre 2026",
+    updatedEn: "December 29, 2026",
+    read: "1",
     author: "M.G.N CodeWave",
     color: "#7c3aed",
     intro:
-      "Découvrez les nouvelles tendances de design web qui vont dominer 2025 et comment les appliquer intelligemment à votre site gabonais.",
+      "Cinq tendances de design web, et comment les appliquer sans alourdir votre site ni perdre vos visiteurs.",
     introEn:
-      "Discover the new web design trends that will dominate 2025 and how to intelligently apply them to your Gabonese website.",
+      "Five web design trends, and how to apply them without weighing down your site or losing your visitors.",
     sections: [
       {
         icon: "🌙",
         title: "Le Dark Mode en Standard",
         titleEn: "Dark Mode as Standard",
-        body: "Le mode sombre n'est plus une option : c'est attendu. Proposer les deux thèmes (clair et sombre) est désormais un signal de qualité que les utilisateurs apprécient, surtout sur mobile pour économiser la batterie.",
+        body: "Proposer un thème clair et un thème sombre laisse chacun choisir son confort de lecture. Sur les écrans OLED, le thème sombre consomme aussi moins de batterie.",
         bodyEn:
-          "Dark mode is no longer optional: it's expected. Offering both themes (light and dark) is now a quality signal users appreciate, especially on mobile to save battery.",
+          "Offering a light and a dark theme lets everyone choose what is comfortable to read. On OLED screens, the dark theme also uses less battery.",
       },
       {
         icon: "🌊",
@@ -277,17 +285,17 @@ const blogDetails = {
         icon: "✏️",
         title: "La Typographie Expressive",
         titleEn: "Expressive Typography",
-        body: "Les grandes typographies qui prennent tout l'écran, les polices variables animées et les contrastes de tailles dramatiques domineront 2025. La typo devient le design.",
+        body: "Les grandes typographies qui prennent tout l'écran, les polices variables animées et les contrastes de tailles marqués donnent du caractère à une page, sans image lourde. La typo devient le design.",
         bodyEn:
-          "Large typography filling the screen, animated variable fonts and dramatic size contrasts will dominate 2025. Typography becomes the design.",
+          "Large typography filling the screen, animated variable fonts and strong size contrasts give a page character, without heavy images. Typography becomes the design.",
       },
       {
         icon: "⚡",
         title: "Le Design Minimaliste Ultra-Rapide",
         titleEn: "Ultra-Fast Minimalist Design",
-        body: "Moins de fioritures, plus d'impact. Les sites qui chargent en moins d'une seconde avec un design épuré gagneront la bataille du SEO et de l'expérience utilisateur, crucial en Gabon.",
+        body: "Moins de fioritures, plus d'impact. Un design épuré se charge plus vite, coûte moins de données à vos visiteurs et met votre message en avant.",
         bodyEn:
-          "Fewer frills, more impact. Sites that load in under a second with clean design will win the SEO and user experience battle, crucial in Gabon.",
+          "Fewer frills, more impact. A clean design loads faster, costs your visitors less data and puts your message first.",
       },
       {
         icon: "🤖",
@@ -299,9 +307,9 @@ const blogDetails = {
       },
     ],
     conclusion:
-      "Ces tendances ne sont pas juste esthétiques : elles répondent à des besoins utilisateurs réels. Chez MGN CodeWave, nous intégrons les meilleures pratiques 2025 dans chaque projet pour vous donner une longueur d'avance.",
+      "Ces tendances ne sont pas juste esthétiques : elles répondent à des besoins utilisateurs réels. Choisissez celles qui servent vos clients, et laissez les autres de côté.",
     conclusionEn:
-      "These trends aren't just aesthetic: they respond to real user needs. At MGN CodeWave, we integrate the best 2025 practices into every project to give you a competitive edge.",
+      "These trends aren't just aesthetic: they respond to real user needs. Pick the ones that serve your customers, and leave the others aside.",
   },
   5: {
     title: "Comment monétiser votre site web : 8 stratégies efficaces",
@@ -310,13 +318,15 @@ const blogDetails = {
     categoryEn: "Entrepreneurship",
     date: "28 novembre 2024",
     dateEn: "November 28, 2024",
-    read: "7",
+    updated: "29 décembre 2026",
+    updatedEn: "December 29, 2026",
+    read: "1",
     author: "M.G.N CodeWave",
     color: "#d97706",
     intro:
-      "Transformez votre site web en source de revenus passive avec ces 8 stratégies de monétisation adaptées au marché gabonais.",
+      "Transformez votre site web en source de revenus avec ces 8 stratégies de monétisation adaptées au marché gabonais.",
     introEn:
-      "Transform your website into a passive income source with these 8 monetization strategies adapted to the Gabonese market.",
+      "Transform your website into a source of income with these 8 monetization strategies adapted to the Gabonese market.",
     sections: [
       {
         icon: "🛒",
@@ -330,25 +340,25 @@ const blogDetails = {
         icon: "📚",
         title: "Vendre des Formations en Ligne",
         titleEn: "Sell Online Courses",
-        body: "Le marché de la formation en ligne au Gabon est en pleine explosion. Si vous avez une expertise (comptabilité, cuisine, langues, dev web...), créez des cours vidéo et vendez-les via votre site.",
+        body: "Si vous avez une expertise (comptabilité, cuisine, langues, dev web...), créez des cours vidéo et vendez-les via votre site.",
         bodyEn:
-          "The online training market in Gabon is booming. If you have expertise (accounting, cooking, languages, web dev...), create video courses and sell them through your site.",
+          "If you have expertise (accounting, cooking, languages, web dev...), create video courses and sell them through your site.",
       },
       {
         icon: "💼",
         title: "Services de Freelance et Consulting",
         titleEn: "Freelance and Consulting Services",
-        body: "Votre site vitrine peut devenir une machine à générer des leads de consulting. Un portfolio bien construit et des témoignages clients suffisent pour attirer des missions bien rémunérées.",
+        body: "Votre site vitrine peut devenir une machine à générer des leads de consulting. Un portfolio bien construit et de vrais témoignages clients aident à décrocher des missions.",
         bodyEn:
-          "Your showcase site can become a consulting lead generation machine. A well-built portfolio and client testimonials are enough to attract well-paid assignments.",
+          "Your showcase site can become a consulting lead generation machine. A well-built portfolio and genuine client testimonials help you win assignments.",
       },
       {
         icon: "📰",
         title: "Contenu Sponsorisé et Partenariats",
         titleEn: "Sponsored Content and Partnerships",
-        body: "Une fois que votre site génère du trafic, les marques locales paieront pour y être mentionnées. Proposez des articles sponsorisés, des revues de produits ou des bannières publicitaires.",
+        body: "Une fois que votre site génère du trafic, des marques locales peuvent payer pour y être mentionnées. Signalez toujours clairement qu'un contenu est sponsorisé. Proposez des articles sponsorisés, des revues de produits ou des bannières publicitaires.",
         bodyEn:
-          "Once your site generates traffic, local brands will pay to be mentioned. Offer sponsored articles, product reviews or advertising banners.",
+          "Once your site generates traffic, local brands may pay to be mentioned. Always state clearly that content is sponsored. Offer sponsored articles, product reviews or advertising banners.",
       },
       {
         icon: "🎫",
@@ -370,17 +380,17 @@ const blogDetails = {
         icon: "📊",
         title: "Données et Insights Sectoriels",
         titleEn: "Sector Data and Insights",
-        body: "Si votre site collecte des données pertinentes sur votre secteur, vous pouvez vendre des rapports d'analyse ou des études de marché à des entreprises et décideurs.",
+        body: "Si votre site collecte des données pertinentes sur votre secteur, vous pouvez vendre des analyses ou des études de marché. Utilisez uniquement des données anonymes, jamais les données personnelles de vos visiteurs.",
         bodyEn:
-          "If your site collects relevant sector data, you can sell analysis reports or market studies to companies and decision-makers.",
+          "If your site collects relevant sector data, you can sell analyses or market studies. Only use anonymous data, never your visitors' personal data.",
       },
       {
         icon: "🎯",
         title: "Publicité Display et Adsense",
         titleEn: "Display Advertising and Adsense",
-        body: "Avec suffisamment de trafic, Google Adsense et d'autres régies publicitaires africaines peuvent générer des revenus passifs. Visez 10 000 visiteurs/mois comme seuil minimal.",
+        body: "Google AdSense et d'autres régies affichent des publicités sur votre site. Les revenus dépendent du trafic : gardez cette piste pour plus tard, car les publicités ralentissent aussi vos pages.",
         bodyEn:
-          "With enough traffic, Google Adsense and other African ad networks can generate passive income. Aim for 10,000 visitors/month as a minimum threshold.",
+          "Google AdSense and other networks display adverts on your site. Income depends on traffic: keep this option for later, because adverts also slow your pages down.",
       },
     ],
     conclusion:
@@ -395,7 +405,9 @@ const blogDetails = {
     categoryEn: "Tutorials",
     date: "25 novembre 2024",
     dateEn: "November 25, 2024",
-    read: "8",
+    updated: "29 décembre 2026",
+    updatedEn: "December 29, 2026",
+    read: "1",
     author: "M.G.N CodeWave",
     color: "#0891b2",
     intro:
@@ -407,17 +419,17 @@ const blogDetails = {
         icon: "🎯",
         title: "Définir Votre Audience Cible",
         titleEn: "Define Your Target Audience",
-        body: "Avant d'écrire un seul article, définissez précisément qui vous écrivez. Créez des personas : âge, profession, problèmes, plateformes utilisées. Au Gabon, votre audience est probablement urbaine, 25-45 ans, sur mobile.",
+        body: "Avant d'écrire un seul article, définissez précisément qui vous écrivez. Créez des personas : âge, profession, problèmes, plateformes utilisées. Interrogez cinq vrais clients : leurs mots valent mieux que vos suppositions.",
         bodyEn:
-          "Before writing a single article, precisely define who you're writing for. Create personas: age, profession, problems, platforms used. In Gabon, your audience is likely urban, 25-45 years old, on mobile.",
+          "Before writing a single article, precisely define who you're writing for. Create personas: age, profession, problems, platforms used. Ask five real customers: their words are worth more than your assumptions.",
       },
       {
         icon: "🔍",
         title: "Recherche de Mots-Clés Locaux",
         titleEn: "Local Keyword Research",
-        body: 'Utilisez Google Keyword Planner avec la géolocalisation Gabon. Cherchez des volumes de recherche locaux : "créer site web Libreville", "devis site internet Gabon". Même 100 recherches/mois peuvent générer des leads précieux.',
+        body: 'Utilisez Google Keyword Planner avec la géolocalisation Gabon. Cherchez des volumes de recherche locaux : "créer site web Libreville", "devis site internet Gabon". Une recherche peu fréquente mais précise peut amener un client prêt à acheter.',
         bodyEn:
-          "Use Google Keyword Planner with Gabon geolocation. Look for local search volumes. Even 100 searches/month can generate valuable leads.",
+          "Use Google Keyword Planner with Gabon geolocation. Look for local search volumes. A rare but precise search can bring a customer who is ready to buy.",
       },
       {
         icon: "📅",
@@ -439,9 +451,9 @@ const blogDetails = {
         icon: "📣",
         title: "Promouvoir sur les Bons Canaux",
         titleEn: "Promote on the Right Channels",
-        body: "Au Gabon, Facebook, WhatsApp et LinkedIn sont les canaux de distribution de contenu les plus efficaces. Partagez chaque article dans des groupes professionnels gabonais actifs.",
+        body: "Partagez chaque article là où se trouvent déjà vos clients : Facebook, WhatsApp ou LinkedIn selon votre métier. Publiez-le aussi dans des groupes professionnels gabonais actifs.",
         bodyEn:
-          "In Gabon, Facebook, WhatsApp and LinkedIn are the most effective content distribution channels. Share each article in active Gabonese professional groups.",
+          "Share each article where your customers already are: Facebook, WhatsApp or LinkedIn depending on your trade. Post it too in active Gabonese professional groups.",
       },
       {
         icon: "📊",
@@ -453,9 +465,9 @@ const blogDetails = {
       },
     ],
     conclusion:
-      "Une stratégie de contenu cohérente peut multiplier votre trafic par 5 en 12 mois. C'est l'investissement marketing le plus rentable à long terme pour une PME gabonaise.",
+      "Une stratégie de contenu demande de la patience. Fixez-vous un rythme tenable, mesurez chaque mois et améliorez d'abord les articles qui amènent déjà des contacts.",
     conclusionEn:
-      "A consistent content strategy can multiply your traffic by 5 in 12 months. It's the most profitable long-term marketing investment for a Gabonese SME.",
+      "A content strategy takes patience. Set a pace you can keep, measure every month, and first improve the articles that already bring you contacts.",
   },
   7: {
     title: "L'importance de la vitesse de chargement pour votre site web",
@@ -464,7 +476,9 @@ const blogDetails = {
     categoryEn: "Tips",
     date: "20 novembre 2024",
     dateEn: "November 20, 2024",
-    read: "5",
+    updated: "29 décembre 2026",
+    updatedEn: "December 29, 2026",
+    read: "1",
     author: "M.G.N CodeWave",
     color: "#0284c7",
     intro:
@@ -476,17 +490,17 @@ const blogDetails = {
         icon: "📊",
         title: "Pourquoi la Vitesse est Critique au Gabon",
         titleEn: "Why Speed is Critical in Gabon",
-        body: "53% des visites mobiles sont abandonnées si la page prend plus de 3 secondes à charger. En Gabon, où la 3G est encore largement utilisée, ce chiffre monte à 68%. Chaque seconde perdue = clients perdus.",
+        body: "Quand une page tarde à s'afficher, le visiteur revient en arrière et choisit un concurrent. Sur une connexion lente ou un forfait limité, une page légère est aussi une marque de respect.",
         bodyEn:
-          "53% of mobile visits are abandoned if the page takes more than 3 seconds to load. In Gabon, where 3G is still widely used, this figure rises to 68%. Every lost second = lost customers.",
+          "When a page is slow to appear, visitors go back and pick a competitor. On a slow connection or a limited data plan, a light page is also a mark of respect.",
       },
       {
         icon: "🖼️",
         title: "Optimiser Vos Images",
         titleEn: "Optimize Your Images",
-        body: "Les images représentent 60-80% du poids d'une page. Utilisez le format WebP (30% plus léger que JPEG), compressez avec TinyPNG avant upload, et chargez les images en lazy loading.",
+        body: "Les images sont souvent la partie la plus lourde d'une page. Utilisez les formats WebP ou AVIF, plus légers que le JPEG à qualité comparable, redimensionnez-les à leur taille d'affichage et chargez en différé celles du bas de page.",
         bodyEn:
-          "Images represent 60-80% of a page's weight. Use WebP format (30% lighter than JPEG), compress with TinyPNG before upload, and load images with lazy loading.",
+          "Images are often the heaviest part of a page. Use WebP or AVIF, lighter than JPEG at comparable quality, resize them to their display size and lazy-load the ones further down the page.",
       },
       {
         icon: "💾",
@@ -500,22 +514,185 @@ const blogDetails = {
         icon: "🌐",
         title: "Utiliser un CDN",
         titleEn: "Use a CDN",
-        body: "Un CDN (Content Delivery Network) distribue vos fichiers depuis des serveurs proches de vos visiteurs. Cloudflare (gratuit) peut réduire votre temps de chargement de 50% au Gabon.",
+        body: "Un CDN (Content Delivery Network) distribue vos fichiers depuis des serveurs proches de vos visiteurs. Cloudflare propose une offre gratuite. Mesurez avant et après pour vérifier le gain depuis Libreville.",
         bodyEn:
-          "A CDN distributes your files from servers close to your visitors. Cloudflare (free) can reduce your loading time by 50% in Gabon.",
+          "A CDN distributes your files from servers close to your visitors. Cloudflare has a free plan. Measure before and after to check the gain from Libreville.",
       },
       {
         icon: "🧹",
         title: "Minifier CSS, JS et HTML",
         titleEn: "Minify CSS, JS and HTML",
-        body: "Supprimez les espaces, commentaires et caractères inutiles de votre code. Des outils comme UglifyJS et CSSNano font ça automatiquement et peuvent réduire la taille de vos fichiers de 20-40%.",
+        body: "Supprimez les espaces, commentaires et caractères inutiles de votre code. Des outils comme esbuild, Terser ou cssnano le font automatiquement. Supprimez surtout les scripts que vous n'utilisez plus.",
         bodyEn:
-          "Remove spaces, comments and unnecessary characters from your code. Tools like UglifyJS and CSSNano do this automatically and can reduce file size by 20-40%.",
+          "Remove spaces, comments and unnecessary characters from your code. Tools like esbuild, Terser or cssnano do this automatically. Above all, remove the scripts you no longer use.",
       },
     ],
     conclusion:
-      "Un site rapide n'est pas un luxe, c'est un prérequis business au Gabon. Visez un score PageSpeed de 80+ sur mobile. Chez MGN CodeWave, tous nos sites sont livrés avec un score PageSpeed optimisé.",
+      "Testez votre site gratuitement avec PageSpeed Insights, en regardant d'abord le résultat mobile. Corrigez un point à la fois, en commençant par les images.",
     conclusionEn:
-      "A fast site is not a luxury, it's a business prerequisite in Gabon. Aim for a PageSpeed score of 80+ on mobile. At MGN CodeWave, all our sites are delivered with an optimized PageSpeed score.",
+      "Test your site for free with PageSpeed Insights, looking at the mobile result first. Fix one thing at a time, starting with images.",
+  },
+  8: {
+    title: "CodeWave Academy ouvre : devenir développeur d'applications en 9 mois",
+    titleEn: "CodeWave Academy is open: become an app developer in 9 months",
+    category: "Actualités",
+    categoryEn: "News",
+    date: "29 décembre 2026",
+    dateEn: "December 29, 2026",
+    read: "1",
+    author: "M.G.N CodeWave",
+    color: "#ea580c",
+    intro: "CodeWave Academy, notre plateforme de formation, est en ligne. Elle continue d'évoluer, mais elle peut déjà accueillir des étudiants, avec une première formation : Développeur d'applications en 9 mois.",
+    introEn: "CodeWave Academy, our training platform, is online. It is still evolving, but it can already welcome students, with a first programme: Application developer in 9 months.",
+    sections: [
+      {
+        icon: "🎓",
+        title: "Pour qui ?",
+        titleEn: "Who is it for?",
+        body: "La formation part de zéro : aucun niveau en programmation n'est demandé. Elle s'adresse aux étudiants, aux personnes en reconversion et à celles et ceux qui veulent créer leur propre application.",
+        bodyEn: "The programme starts from scratch: no programming experience is required. It is for students, career changers and anyone who wants to build their own app.",
+      },
+      {
+        icon: "📚",
+        title: "Ce que vous allez apprendre",
+        titleEn: "What you will learn",
+        body: "Vous commencez par un premier programme en Python, puis vous avancez vers le web, Flutter pour les applications mobiles, l'intelligence artificielle et la gestion de projet, jusqu'à la mise en ligne de votre application.",
+        bodyEn: "You start with a first Python program, then move on to the web, Flutter for mobile apps, artificial intelligence and project management, up to putting your own app online.",
+      },
+      {
+        icon: "📅",
+        title: "Le rythme",
+        titleEn: "The pace",
+        body: "36 semaines, 432 heures, 3 séances par semaine, entièrement en ligne. 70 % du temps est consacré à la pratique. Réservez ces créneaux dans votre semaine avant de vous inscrire : la régularité fait la différence.",
+        bodyEn: "36 weeks, 432 hours, 3 sessions a week, fully online. 70% of the time is spent on practice. Block those slots in your week before enrolling: regularity makes the difference.",
+      },
+      {
+        icon: "🏆",
+        title: "Un livrable chaque mois",
+        titleEn: "One deliverable every month",
+        body: "Chaque mois se termine par un livrable. La formation s'achève par un projet final avec soutenance, et une attestation si le parcours est validé.",
+        bodyEn: "Each month ends with a deliverable. The programme finishes with a final project and its defence, and a certificate of completion if you pass.",
+      },
+      {
+        icon: "💰",
+        title: "Combien ça coûte ?",
+        titleEn: "How much does it cost?",
+        body: "Offre de lancement pour les 20 premiers inscrits : 24 000 XAF par mois pendant 9 mois, inscription offerte. Ensuite : 30 000 XAF par mois plus 12 000 XAF d'inscription, ou 250 000 XAF en une fois, inscription comprise.",
+        bodyEn: "Launch offer for the first 20 enrolments: 24,000 XAF a month for 9 months, no enrolment fee. After that: 30,000 XAF a month plus a 12,000 XAF enrolment fee, or 250,000 XAF paid in full, enrolment included.",
+      },
+    ],
+    conclusion: "Le programme détaillé et la demande d'inscription sont sur <a href=\"https://codewave-academy.mgncodewave18.workers.dev/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline\">la plateforme CodeWave Academy</a>. Les autres formations arrivent plus tard.",
+    conclusionEn: "The detailed programme and the enrolment request are on <a href=\"https://codewave-academy.mgncodewave18.workers.dev/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline\">the CodeWave Academy platform</a>. The other courses will follow later.",
+  },
+  9: {
+    title: "Accepter Airtel Money et Moov Money sur votre site : les étapes",
+    titleEn: "Accepting Airtel Money and Moov Money on your website: the steps",
+    category: "Tutoriels",
+    categoryEn: "Tutorials",
+    date: "29 décembre 2026",
+    dateEn: "December 29, 2026",
+    read: "1",
+    author: "M.G.N CodeWave",
+    color: "#0d9488",
+    intro: "Vos clients paient déjà au quotidien avec leur téléphone. Voici comment leur proposer la même chose sur votre site, sans mauvaise surprise.",
+    introEn: "Your customers already pay with their phone every day. Here is how to offer them the same on your website, without unpleasant surprises.",
+    sections: [
+      {
+        icon: "🎯",
+        title: "Commencer par le bon niveau",
+        titleEn: "Start at the right level",
+        body: "Peu de commandes ? Un bouton WhatsApp et un paiement confirmé à la main suffisent pour débuter. L'automatisation devient utile quand vérifier chaque paiement vous prend trop de temps.",
+        bodyEn: "Only a few orders? A WhatsApp button and a payment confirmed by hand are enough to start. Automation becomes useful when checking each payment takes too much of your time.",
+      },
+      {
+        icon: "🤝",
+        title: "Choisir un prestataire",
+        titleEn: "Choose a provider",
+        body: "Un agrégateur de paiement relie votre site à plusieurs opérateurs avec un seul contrat. Comparez les opérateurs couverts au Gabon, les frais, le délai de versement et la qualité du support. Demandez ces réponses par écrit.",
+        bodyEn: "A payment aggregator connects your site to several operators under a single contract. Compare the operators covered in Gabon, the fees, the payout time and the quality of support. Ask for the answers in writing.",
+      },
+      {
+        icon: "📱",
+        title: "Un parcours simple pour le client",
+        titleEn: "A simple flow for the customer",
+        body: "Le client choisit son opérateur, saisit son numéro, puis valide sur son téléphone avec son code secret. Votre site ne doit jamais demander ce code. Affichez clairement le montant en FCFA et l'étape en cours.",
+        bodyEn: "The customer picks their operator, enters their number, then approves on their phone with their secret code. Your website must never ask for that code. Show the amount in FCFA and the current step clearly.",
+      },
+      {
+        icon: "🔒",
+        title: "Vérifier côté serveur",
+        titleEn: "Verify on the server",
+        body: "Une commande n'est payée que lorsque le prestataire le confirme à votre serveur, jamais parce que le navigateur l'affiche. Le montant est calculé par votre serveur, et les clés d'accès n'apparaissent jamais dans la page.",
+        bodyEn: "An order is only paid when the provider confirms it to your server, never because the browser says so. The amount is calculated by your server, and access keys never appear in the page.",
+      },
+      {
+        icon: "🔄",
+        title: "Prévoir les cas difficiles",
+        titleEn: "Plan for the difficult cases",
+        body: "Connexion coupée, solde insuffisant, double clic : gardez la commande « en attente » et vérifiez son état avant d'en créer une autre. Affichez aussi vos conditions de remboursement avant le paiement.",
+        bodyEn: "Lost connection, insufficient balance, double click: keep the order \"pending\" and check its status before creating another. Also show your refund terms before payment.",
+      },
+    ],
+    conclusion: "Testez avec de petits montants, sur plusieurs téléphones et chez chaque opérateur, avant d'ouvrir à tous. Besoin d'aide ? Décrivez-nous votre projet depuis la page Contact.",
+    conclusionEn: "Test with small amounts, on several phones and with each operator, before opening to everyone. Need help? Tell us about your project on the Contact page.",
+  },
+  10: {
+    title: "Préparer le brief de votre site web : 6 questions à se poser",
+    titleEn: "Preparing your website brief: 6 questions to ask yourself",
+    category: "Conseils",
+    categoryEn: "Tips",
+    date: "29 décembre 2026",
+    dateEn: "December 29, 2026",
+    read: "1",
+    author: "M.G.N CodeWave",
+    color: "#0B5FFF",
+    intro: "Un devis imprécis vient souvent d'une demande imprécise. Répondez à ces six questions avant de contacter une agence, la nôtre ou une autre.",
+    introEn: "A vague quote often comes from a vague request. Answer these six questions before contacting an agency, ours or any other.",
+    sections: [
+      {
+        icon: "🎯",
+        title: "Que doit faire le visiteur ?",
+        titleEn: "What should the visitor do?",
+        body: "Vous appeler, demander un devis, acheter, prendre rendez-vous ? Choisissez une action principale. Toute la page d'accueil sera construite autour d'elle.",
+        bodyEn: "Call you, ask for a quote, buy, book an appointment? Choose one main action. The whole home page will be built around it.",
+      },
+      {
+        icon: "👤",
+        title: "À qui parlez-vous ?",
+        titleEn: "Who are you talking to?",
+        body: "Décrivez votre client habituel : son besoin, ses questions, ce qui le fait hésiter. Notez les phrases qu'il emploie vraiment, elles serviront à écrire vos textes.",
+        bodyEn: "Describe your usual customer: their need, their questions, what makes them hesitate. Note the words they really use, they will help write your copy.",
+      },
+      {
+        icon: "📋",
+        title: "Quelles pages et quels contenus ?",
+        titleEn: "Which pages and content?",
+        body: "Listez les pages indispensables et ce que vous avez déjà : logo, photos, textes, tarifs. Des contenus manquants retardent souvent un site : prévoyez qui les prépare.",
+        bodyEn: "List the essential pages and what you already have: logo, photos, copy, prices. Missing content often delays a website, so decide who will prepare it.",
+      },
+      {
+        icon: "✨",
+        title: "Quels sites aimez-vous ?",
+        titleEn: "Which websites do you like?",
+        body: "Donnez deux ou trois exemples et dites ce qui vous plaît : les couleurs, la clarté, un détail. Ajoutez un exemple que vous n'aimez pas, c'est tout aussi utile.",
+        bodyEn: "Give two or three examples and say what you like: the colours, the clarity, a detail. Add one you dislike, it is just as useful.",
+      },
+      {
+        icon: "💰",
+        title: "Quel budget et quelle échéance ?",
+        titleEn: "What budget and deadline?",
+        body: "Un ordre de grandeur suffit pour orienter la proposition. Indiquez aussi la vraie date limite : une ouverture, un salon, une campagne.",
+        bodyEn: "A rough figure is enough to guide the proposal. Also give the real deadline: an opening, a trade fair, a campaign.",
+      },
+      {
+        icon: "⚙️",
+        title: "Et après la mise en ligne ?",
+        titleEn: "And after launch?",
+        body: "Qui mettra à jour les textes ? Qui renouvelle le nom de domaine et l'hébergement ? Vérifiez que le nom de domaine est bien enregistré à votre nom.",
+        bodyEn: "Who will update the content? Who renews the domain name and hosting? Make sure the domain name is registered in your name.",
+      },
+    ],
+    conclusion: "Vos réponses tiennent sur une page. Vous pouvez les recopier dans notre <a href=\"./contact.html\" class=\"underline\">fiche devis</a> : elle suit le même ordre d'idées.",
+    conclusionEn: "Your answers fit on one page. You can copy them into our <a href=\"./contact.html\" class=\"underline\">quote form</a>: it follows the same logic.",
   },
 };

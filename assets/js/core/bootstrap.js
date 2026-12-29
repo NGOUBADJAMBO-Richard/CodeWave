@@ -158,6 +158,7 @@ function pageStructuredData() {
       if (!post) return [];
       const url = `${SITE_ROOT}blog.html?article=${state.currentBlogId}`;
       const published = isoDateFromEnglish(post.dateEn);
+      const modified = isoDateFromEnglish(post.updatedEn);
       return [
         {
           "@context": "https://schema.org",
@@ -168,6 +169,7 @@ function pageStructuredData() {
           author: { "@type": "Organization", name: post.author || "M.G.N CodeWave" },
           publisher: ORG_REF,
           ...(published ? { datePublished: published } : {}),
+          ...(modified ? { dateModified: modified } : {}),
           image: `${SITE_ROOT}assets/images/codewave-share-1200x630.jpg`,
         },
         breadcrumb([home, ["Blog", `${SITE_ROOT}blog.html`], [fr ? post.title : post.titleEn, url]]),

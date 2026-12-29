@@ -213,6 +213,7 @@ function renderBlogDetail(postId) {
   const relatedIds = Object.keys(blogDetails)
     .map(Number)
     .filter((id) => id !== postId)
+    .sort((a, b) => b - a)
     .slice(0, 3);
 
   return `
@@ -231,9 +232,10 @@ function renderBlogDetail(postId) {
     <div class="max-w-4xl mx-auto px-4 md:px-8">
       <!-- Article Header -->
       <div class="mb-10">
-        <div class="flex items-center gap-3 mb-5">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5">
           <span class="badge" style="background:${catColor}18;color:${catColor};color:color-mix(in srgb, ${catColor} 50%, var(--fg))">${cat}</span>
           <span class="text-sm" style="color:var(--muted)">${isEn ? post.dateEn : post.date}</span>
+          ${post.updated ? `<span class="text-sm" style="color:var(--muted)">· ${isEn ? `updated ${post.updatedEn}` : `mis à jour le ${post.updated}`}</span>` : ""}
           <span class="text-sm" style="color:var(--muted)">· ${post.read} ${isEn ? "min read" : "min de lecture"}</span>
         </div>
         <h1 class="font-display font-700 leading-tight mb-5" style="font-size:clamp(1.8rem,4vw,2.8rem);color:var(--fg)">${title}</h1>
@@ -904,9 +906,9 @@ function renderPrivacy() {
         <p class="font-700 text-sm mb-1" aria-hidden="true" style="color:#00C896">✓ Nous ne vendons jamais vos données personnelles.</p>
         <p>Nous pouvons les partager uniquement avec :</p>
       </div>
-      <p class="mb-3"><strong style="color:var(--fg)">Transferts hors Union européenne :</strong> Formspree et GitHub sont établis aux États-Unis. En nous écrivant via ce site, vos données y transitent. Si vous préférez l'éviter, écrivez-nous directement sur WhatsApp au +241 66 19 89 18 ou par e-mail.</p>
+      <p class="mb-3"><strong style="color:var(--fg)">Transferts hors Union européenne :</strong> ${FORMS_ENDPOINT ? "Google" : "Formspree, Google"} et GitHub sont établis aux États-Unis. En nous écrivant via ce site, vos données y transitent. Si vous préférez l'éviter, écrivez-nous directement sur WhatsApp au +241 66 19 89 18 ou par e-mail.</p>
       <ul class="space-y-2 ml-4">
-        ${["<strong>Formspree, Inc.</strong> (États-Unis) — reçoit et nous transmet le contenu des formulaires de devis et d'inscription à la newsletter : nom, e-mail, téléphone, entreprise, budget indicatif et description de votre projet", "<strong>GitHub, Inc.</strong> (États-Unis) — héberge les pages de ce site et journalise techniquement les accès", "<strong>Google Ireland Ltd.</strong> — fournit les polices de caractères affichées sur ce site, ainsi que les formulaires de candidature et de partenariat (Google Forms)", "<strong>Partenaires de paiement</strong> (Airtel Money, Moov Money, banques) — uniquement pour exécuter un paiement que vous initiez", "<strong>Autorités légales</strong> — si la loi l'exige ou pour protéger nos droits"].map((i) => `<li class="flex items-start gap-2"><span style="color:var(--primary-fg)">•</span>${i}</li>`).join("")}
+        ${[...(FORMS_ENDPOINT ? [] : ["<strong>Formspree, Inc.</strong> (États-Unis) — nous transmet le contenu des formulaires du site"]), `<strong>Google</strong> (Gmail${FORMS_ENDPOINT ? " et Apps Script" : ""}) — reçoit le contenu des formulaires de devis, de partenariat et de newsletter : nom, e-mail, téléphone, entreprise, budget indicatif et description de votre projet ou de votre proposition`, "<strong>GitHub, Inc.</strong> (États-Unis) — héberge les pages de ce site et journalise techniquement les accès", "<strong>Partenaires de paiement</strong> (Airtel Money, Moov Money, banques) — uniquement pour exécuter un paiement que vous initiez", "<strong>Autorités légales</strong> — si la loi l'exige ou pour protéger nos droits"].map((i) => `<li class="flex items-start gap-2"><span style="color:var(--primary-fg)">•</span>${i}</li>`).join("")}
       </ul>`,
     ),
     legalSection(
