@@ -639,6 +639,16 @@ const portfolioProjects = [
     color: "#0B5FFF",
   },
   {
+    id: 19,
+    image: "./assets/images/portfolio/cabinet-dentaire.webp",
+    title: "Cabinet Dentaire",
+    subtitle: "Logiciel de gestion dentaire",
+    category: "Application",
+    tags: ["Application web (PWA)", "Santé"],
+    url: "https://cabinet-dentaire-ecru.vercel.app/",
+    color: "#0f9f6e",
+  },
+  {
     id: 1,
     title: "Waz'UP",
     subtitle: "Super-app Flutter",
